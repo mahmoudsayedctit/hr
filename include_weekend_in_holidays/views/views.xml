@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="include_weekend_in_holidays.list">
+      <field name="name">include_weekend_in_holidays list</field>
+      <field name="model">include_weekend_in_holidays.include_weekend_in_holidays</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="include_weekend_in_holidays.action_window">
+      <field name="name">include_weekend_in_holidays window</field>
+      <field name="res_model">include_weekend_in_holidays.include_weekend_in_holidays</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="include_weekend_in_holidays.action_server">
+      <field name="name">include_weekend_in_holidays server</field>
+      <field name="model_id" ref="model_include_weekend_in_holidays_include_weekend_in_holidays"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="include_weekend_in_holidays" id="include_weekend_in_holidays.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="include_weekend_in_holidays.menu_1" parent="include_weekend_in_holidays.menu_root"/>
+    <menuitem name="Menu 2" id="include_weekend_in_holidays.menu_2" parent="include_weekend_in_holidays.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="include_weekend_in_holidays.menu_1_list" parent="include_weekend_in_holidays.menu_1"
+              action="include_weekend_in_holidays.action_window"/>
+    <menuitem name="Server to list" id="include_weekend_in_holidays" parent="include_weekend_in_holidays.menu_2"
+              action="include_weekend_in_holidays.action_server"/>
+-->
+  </data>
+</odoo>
