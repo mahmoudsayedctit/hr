@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="structure_type_attendance"
+                model="hr.payroll.structure.type">
+            <field name="name">Attendance</field>
+            <field name="country_id" eval="False"/>
+        </record>
+
+        <record id="work_entry_type_overtime"
+                model="hr.work.entry.type">
+            <field name="name">Overtime Attendance</field>
+            <field name="code">OTATT</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="work_entry_type_late"
+                model="hr.work.entry.type">
+            <field name="name">Late Attendance</field>
+            <field name="code">LAATT</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+        <record id="work_entry_type_check"
+                model="hr.work.entry.type">
+            <field name="name">Check Out Attendance</field>
+            <field name="code">CHOATT</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="work_entry_type_abs"
+                model="hr.work.entry.type">
+            <field name="name">Absence</field>
+            <field name="code">ABSENT</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="work_entry_type_penalties"
+                model="hr.work.entry.type">
+            <field name="name">Penalties</field>
+            <field name="code">ATTPE</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="structure_attendance" model="hr.payroll.structure">
+            <field name="name">Attendance Salary Structure</field>
+            <field name="type_id"
+                   ref="policy_group_ctit.structure_type_attendance"/>
+            <field name="country_id" eval="False"/>
+            <field name="unpaid_work_entry_type_ids"
+                   eval="[
+                   (4, ref('policy_group_ctit.work_entry_type_overtime')),
+                   (4, ref('policy_group_ctit.work_entry_type_late')),
+                   (4, ref('policy_group_ctit.work_entry_type_check')),
+                   (4, ref('policy_group_ctit.work_entry_type_abs')),
+                   (4, ref('policy_group_ctit.work_entry_type_penalties')),
+                   ]"/>
+        </record>
+
+        <record id="policy_group_ctit.structure_type_attendance"
+                model="hr.payroll.structure.type">
+            <field name="default_struct_id" ref="policy_group_ctit.structure_attendance"/>
+        </record>
+
+
+        <record id="hr_salary_rule_overtime" model="hr.salary.rule">
+            <field name="code">OVT</field>
+            <field name="name">Overtime</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id"
+                   ref="policy_group_ctit.structure_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'OTATT').mapped("amount")) if payslip.attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="30"/>
+            <field name="note">Over time</field>
+        </record>
+
+        <record id="hr_salary_rule_late" model="hr.salary.rule">
+            <field name="code">LATE</field>
+            <field name="name">Late In</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="policy_group_ctit.structure_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'LAATT').mapped("amount")) if payslip.attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="35"/>
+            <field name="note">deduction of late in</field>
+        </record>
+
+        <record id="hr_salary_rule_check_out" model="hr.salary.rule">
+            <field name="code">CHECKOUT</field>
+            <field name="name">Check Out Early</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="policy_group_ctit.structure_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'CHOATT').mapped("amount")) if payslip.attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="35"/>
+            <field name="note">deduction of check out early</field>
+        </record>
+
+        <record id="hr_salary_rule_abs" model="hr.salary.rule">
+            <field name="code">ABS</field>
+            <field name="name">Absence</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="policy_group_ctit.structure_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ABSENT').mapped("amount")) if payslip.attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="40"/>
+            <field name="note">deduction of absence</field>
+        </record>
+
+        <record id="hr_salary_rule_penalties" model="hr.salary.rule">
+            <field name="code">PENALT</field>
+            <field name="name">Penalties</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="policy_group_ctit.structure_attendance"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ATTPE').mapped("amount")) if payslip.attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="45"/>
+            <field name="note">deduction of Penalties</field>
+        </record>
+
+    </data>
+</odoo>

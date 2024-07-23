@@ -1,0 +1,412 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* applicant_salary_details
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0-20221205\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-22 14:36+0000\n"
+"PO-Revision-Date: 2023-11-22 14:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_needaction
+msgid "Action Needed"
+msgstr "الإجراءات اللازمة"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_ids
+msgid "Activities"
+msgstr "أنشطة"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "رمز نوع النشاط"
+
+#. module: applicant_salary_details
+#: model:ir.model,name:applicant_salary_details.model_hr_applicant_allowance
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__allowance_id
+msgid "Allowance"
+msgstr "البدل"
+
+#. module: applicant_salary_details
+#: code:addons/applicant_salary_details/models/hr_applicant_allowances.py:0
+#: model:ir.model.constraint,message:applicant_salary_details.constraint_hr_applicant_allowance_unique_code
+#, python-format
+msgid "Allowance Code must be unique!"
+msgstr "يجب أن يكون رمز البدل فريدًا!"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__name
+msgid "Allowance Name"
+msgstr "اسم البدل"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__allowance_type
+msgid "Allowance Type"
+msgstr "نوع البدل"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__allowances_ids
+msgid "Allowances"
+msgstr "البدلات"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__allowances_amount
+msgid "Allowances Amount"
+msgstr "مبلغ البدلات"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__amount
+#: model:ir.model.fields.selection,name:applicant_salary_details.selection__hr_applicant_allowance_line__allowance_type__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: applicant_salary_details
+#: model:ir.model,name:applicant_salary_details.model_hr_applicant
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__applicant_id
+msgid "Applicant"
+msgstr "المتقدم للوظيفة "
+
+#. module: applicant_salary_details
+#: model:ir.model,name:applicant_salary_details.model_hr_applicant_allowance_line
+msgid "Applicant Allowance Line"
+msgstr "خط بدل مقدم الطلب"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__ar_name
+msgid "Arabic Name"
+msgstr "الاسم العربي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__basic_salary
+msgid "Basic Salary"
+msgstr "راتب اساسي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__code
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__code
+msgid "Code"
+msgstr "كود"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__create_uid
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__create_date
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__display_name
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__employee_gosi
+msgid "Employee Gosi"
+msgstr "تأمينات الموظف"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_follower_ids
+msgid "Followers"
+msgstr "التابعين"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "التابعين(الشركاء)"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__gosi
+msgid "Gosi"
+msgstr "التأمينات الاجتماعية"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__gosi_rate
+msgid "Gosi Rate"
+msgstr "معدل التأمينات"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__employee_total_salary
+msgid "Gross Salary"
+msgstr "إجمالي الراتب"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__has_message
+msgid "Has Message"
+msgstr "لديه رسالة"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields.selection,name:applicant_salary_details.selection__hr_applicant_allowance__type__housing
+msgid "Housing"
+msgstr "سكن"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__id
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_exception_icon
+msgid "Icon"
+msgstr "ايقونة"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط الاستثناء."
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_needaction
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم تحديدها، فإن الرسائل الجديدة تتطلب انتباهك."
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_has_error
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم تحديده، فإن بعض الرسائل تحتوي على خطأ في التسليم."
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_is_follower
+msgid "Is Follower"
+msgstr "هو تابع"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance____last_update
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__write_uid
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__write_date
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "المرفق الرئيسي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields.selection,name:applicant_salary_details.selection__hr_applicant_allowance__type__mobile
+msgid "Mobile"
+msgstr "المحمول"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__employee_net_salary
+msgid "Net Salary"
+msgstr "صافي الراتب"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث تقويم النشاط التالي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields.selection,name:applicant_salary_details.selection__hr_applicant_allowance__type__other
+msgid "Other"
+msgstr "اخري"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__percent
+#: model:ir.model.fields.selection,name:applicant_salary_details.selection__hr_applicant_allowance_line__allowance_type__percent
+msgid "Percentage"
+msgstr "نسبة مئوية"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__saned_rate
+msgid "SANED Rate"
+msgstr "معدل سنيد"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant__saned
+msgid "Saned"
+msgstr "سنيد"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance_line__total
+msgid "Total"
+msgstr "إجمالي"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields.selection,name:applicant_salary_details.selection__hr_applicant_allowance__type__transportation
+msgid "Transportation"
+msgstr "المواصلات"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__type
+msgid "Type"
+msgstr "النوع"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: applicant_salary_details
+#: model_terms:ir.ui.view,arch_db:applicant_salary_details.view_hr_allowance_form
+msgid "Units"
+msgstr "وحدات"
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,field_description:applicant_salary_details.field_hr_applicant_allowance__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: applicant_salary_details
+#: model:ir.model.fields,help:applicant_salary_details.field_hr_applicant_allowance__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: applicant_salary_details
+#: code:addons/applicant_salary_details/models/hr_applicant_allowances.py:0
+#, python-format
+msgid "You can not delete that allowance is it used in employee contracts"
+msgstr "ولا يمكنك حذف هذا البدل إذا تم استخدامه في عقود الموظفين"
+
+#. module: applicant_salary_details
+#: model_terms:ir.ui.view,arch_db:applicant_salary_details.view_hr_allowance_form
+msgid "e.g. Retail"
+msgstr "مثال. بيع بالتجزئة"
+
+#. module: applicant_salary_details
+#: model_terms:ir.ui.view,arch_db:applicant_salary_details.view_hr_allowance_form
+msgid "مثال. بدل السكن"
+msgstr ""

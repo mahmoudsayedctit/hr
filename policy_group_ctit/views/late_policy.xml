@@ -1,0 +1,48 @@
+<odoo>
+    <data>
+
+        <!-- Late Attendance Policy Views -->
+        <record id="view_late_attendance_policy_form" model="ir.ui.view">
+            <field name="name">late.attendance.policy.form</field>
+            <field name="model">late.attendance.policy</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="employee_late"  widget="many2many_tags"/>
+                            <field name="allow_sign_in"/>
+                        </group>
+                        <notebook>
+                            <page string="Late Policy">
+                                <field name="late_policy_ids" mode="tree,kanban">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="from_time"/>
+                                        <field name="to_time"/>
+                                        <field name="apply"/>
+                                        <field name="action"/>
+                                        <field name="amount"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+  <!-- Late Attendance Policy Actions -->
+        <record id="action_late_attendance_policy_form" model="ir.actions.act_window">
+            <field name="name">Late Policy</field>
+            <field name="res_model">late.attendance.policy</field>
+            <field name="view_mode">tree,form</field>
+         </record>
+        <!-- Late Attendance Policy Menus -->
+        <menuitem id="policy_group_main_menu" name="Policy Group" web_icon="policy_group_ctit,static/description/icon.png"   sequence="10"/>
+        <menuitem id="menu_late_attendance_policy_form" name="Late Policy" parent="policy_group_main_menu"
+                  action="action_late_attendance_policy_form" sequence="1"/>
+
+
+
+    </data>
+</odoo>

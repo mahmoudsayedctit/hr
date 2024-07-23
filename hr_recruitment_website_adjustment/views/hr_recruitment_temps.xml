@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="website_hr_recruitment_apply_adjust" inherit_id="website_hr_recruitment.apply">
+            <xpath expr="//div[@data-name='Submit Button']" position="before">
+                <t t-set="lang_level_selection" t-value="env['hr.applicant'].sudo().lang_level_selection" />
+                <t t-set="degree_id_selection" t-value="env['hr.applicant'].get_degree_id_selection()" />
+                <t t-set="nationality_id_selection" t-value="env['hr.applicant'].get_nationality_id_selection()" />
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment8">
+                            <span class="s_website_form_label_content">English Level</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <select id="recruitment8" type="text" class="form-control s_website_form_input" name="en_level" required="1">
+                                <t t-foreach="lang_level_selection" t-as="l_s">
+                                    <option t-att-value="l_s[0]">
+                                        <span t-esc="l_s[1]" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment9">
+                            <span class="s_website_form_label_content">Arabic Level</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <select id="recruitment9" type="text" class="form-control s_website_form_input" name="ar_level" required="1">
+                                <t t-foreach="lang_level_selection" t-as="l_s">
+                                    <option t-att-value="l_s[0]">
+                                        <span t-esc="l_s[1]" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment13">
+                            <span class="s_website_form_label_content">Marital Status</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <select id="recruitment13" type="text" class="form-control s_website_form_input" name="marital_status" required="1">
+                                <option value="single">
+                                    Single
+                                </option>
+                                <option value="married">
+                                    Married
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment10">
+                            <span class="s_website_form_label_content">Number Of Years Of Experience</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment10" type="integer" class="form-control s_website_form_input" name="experience_years_no" required="1" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment14">
+                            <span class="s_website_form_label_content">Birth Date</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment14" type="date" class="form-control s_website_form_input" name="birthdate" required="1" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment11">
+                            <span class="s_website_form_label_content">Degree</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <select id="recruitment11" type="text" class="form-control s_website_form_input" name="type_id" required="1">
+                                <t t-foreach="degree_id_selection" t-as="d_s">
+                                    <option t-att-value="d_s[0]">
+                                        <span t-esc="d_s[1]" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment15">
+                            <span class="s_website_form_label_content">Nationality</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <select id="recruitment15" type="text" class="form-control s_website_form_input" name="country_id" required="1">
+                                <t t-foreach="nationality_id_selection" t-as="n_s">
+                                    <option t-att-value="n_s[0]">
+                                        <span t-esc="n_s[1]" />
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment12">
+                            <span class="s_website_form_label_content">Expected Salary</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment12" type="float" class="form-control s_website_form_input" name="salary_expected" required="1" />
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//section[@id='forms']/div/form[@id='hr_recruitment_form']/div/div[1]" position="replace">
+                <div class="form-group col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment1">
+                            <span class="s_website_form_label_content">En First Name</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment1" type="text" class="form-control s_website_form_input" name="en_first_name" required="" data-fill-with="name" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment2">
+                            <span class="s_website_form_label_content">En Second Name</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment2" type="text" class="form-control s_website_form_input" name="en_sec_name" required="" data-fill-with="name" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment3">
+                            <span class="s_website_form_label_content">En Last Name</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment3" type="text" class="form-control s_website_form_input" name="en_last_name" required="" data-fill-with="name" />
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group col-12 s_website_form_field s_website_form_required s_website_form_model_required" data-type="char" data-name="Field">
+                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                        <label class="col-form-label col-sm-auto s_website_form_label" style="width: 200px" for="recruitment4">
+                            <span class="s_website_form_label_content">Arabic Name</span>
+                            <span class="s_website_form_mark">*</span>
+                        </label>
+                        <div class="col-sm">
+                            <input id="recruitment4" type="text" class="form-control s_website_form_input" name="ar_name" required="" data-fill-with="name" />
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//section[@id='forms']/div/form[@id='hr_recruitment_form']/div/div/div/div/input[@name='Resume']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+        </template>
+        <template id="website_hr_recruitment_index" inherit_id="website_hr_recruitment.index">
+            <xpath expr="//div[@class='o_job_infos d-flex flex-column']" position="replace">
+                <div class="o_job_infos mt16">
+                    <div class="d-flex">
+                        <div>
+                            <span t-field="job.address_id" t-options="{&quot;widget&quot;: &quot;contact&quot;,&quot;fields&quot;: [&quot;address&quot;],&quot;no_tag_br&quot;: true}" />
+                            <div>
+                                <i class="fa fa-fw fa-clock-o" title="Publication date" role="img" aria-label="Publication date" />
+                                <span t-field="job.write_date" />
+                            </div>
+                        </div>
+                        <div class="ml-auto">
+                            <img t-if="job.address_id" class="img" t-att-src="image_data_uri(job.address_id.image_1920)" style="width:120px; height:100px;" alt="logo" />
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

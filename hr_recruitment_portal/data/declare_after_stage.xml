@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="declare_after_stage_template" model="mail.template">
+            <field name="name">Declare After Stage</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="subject">The Application {{ object.name }} Last Update</field>
+            <field name="email_from">{{ object.department_id.email }}</field>
+            <field name="email_to">{{ object.department_id.manager_id.work_email }}</field>
+            <!--            <field name="partner_to">{{ object.partner_id.id }}</field>-->
+            <field name="body_html" type="html">
+                <div>
+                    Dear <t t-out="object.department_id.manager_id.name or ''">Marc Demo</t>,
+                </div>
+                <div>
+                    This Email Is To Declare You That The Application <t t-out="object.name or ''">Test</t> Is <t t-out="object.stage_id.name or ''">State</t>
+                </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

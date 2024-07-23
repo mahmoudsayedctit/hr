@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit Form View to Modify it -->
+        <record id="hr_recruitment_stage_form_inherit" model="ir.ui.view">
+            <field name="name">hr.recruitment.stage.form</field>
+            <field name="model">hr.recruitment.stage</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='hired_stage']" position="after">
+                    <field name="stage_type_help" required="1" />
+                    <field name="available_in_portal" />
+                </xpath>
+                <xpath expr="//field[@name='template_id']" position="after">
+                    <field name="extra_mail_temps" widget="many2many_tags" />
+                </xpath>
+                
+            </field>
+        </record>
+        <record id="hr_recruitment_stage_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.recruitment.stage.tree</field>
+            <field name="model">hr.recruitment.stage</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='hired_stage']" position="after">
+                    <field name="available_in_portal" />
+                </xpath>
+            </field>
+        </record>
+        <record id="hr_applicant_view_form_survey_inherit" model="ir.ui.view">
+            <field name="name">hr.applicant.form</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment_survey.hr_applicant_view_form_inherit" />
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_send_survey']" position="before">
+                    <field name="stage_type_help" invisible="1" />
+                </xpath>
+                <xpath expr="//button[@name='action_send_survey']" position="attributes">
+                    <attribute name="invisible">stage_type_help == 'is_accept_state'</attribute></xpath>
+            </field>
+        </record>
+
+        <record id="hr_applicant_view_form_inherit" model="ir.ui.view">
+            <field name="name">hr.applicant.form</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page name="job_offer_report" string="Job Offer">
+                        <group name="salary_det" string="Salary Details">
+                            <group name="salary">
+                                <field name="currency_id" invisible="1" />
+                                <label for="basic_salary" />
+                                <div class="o_row" name="basic_salary">
+                                    <field name="basic_salary" widget="monetary" options="{'currency_field': 'currency_id'}" nolabel="1" />
+                                    <span>/ month</span>
+                                </div>
+                            </group>
+                            <group style="width:90%;">
+                                <field name="allowances_ids">
+                                    <tree editable="bottom">
+                                        <field name="allowance_id" required="True" />
+                                        <field name="code" />
+                                        <field name="allowance_type" />
+                                        <field name="percent" invisible="allowance_type != 'percent'" />
+                                        <field name="amount" invisible="allowance_type != 'amount'" />
+                                        <field name="total" sum="Total" />
+                                    </tree>
+                                </field>
+                                <field name="employee_total_salary" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                <field name="employee_net_salary" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                            </group>
+                            <group colspan="8" col="8">
+                                <group>
+                                    <field name="employee_gosi" />
+                                </group>
+                                <group>
+                                    <field name="gosi" class="oe_inline" invisible="employee_gosi == False" />
+                                </group>
+                                <group>
+                                    <field name="saned" class="oe_inline" invisible="employee_gosi == False" />
+                                </group>
+                            </group>
+                        </group>
+                        <group name="other_report_infor" string="General Info">
+                            <group>
+                                <!--                                <field name="work_location"/>-->
+                                <field name="work_location" context="{                                                 'show_address': 1,                                                 'default_type': 'private',                                                 'form_view_ref': 'base.res_partner_view_form_private'}" options="{&quot;always_reload&quot;: True, &quot;highlight_first_line&quot;: True}" />
+                                <field name="work_hours" />
+                                <field name="work_days" />
+                                <field name="weekend" />
+                                <field name="contract_type" />
+                                <field name="probation_period" />
+                                <field name="air_tickets_policy" />
+                            </group>
+                            <group>
+                                <field name="join_date" />
+                                <field name="annual_leave" />
+                                <field name="job_offer_validity" />
+                                <field name="contract_period_year" />
+                                <field name="contract_period_month" />
+                                <field name="ticket_routes" />
+                                <field name="medical_services" />
+                                <field name="disclaimer" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="offer_notes" />
+                        </group>
+                    </page>
+                    <page name="signature" string="Signature">
+                        <group>
+                            <field name="signed_by" />
+                            <field name="signed_on" />
+                            <field name="signature" />
+                            <field name="welcome_message" />
+                            <field name="applicant_user_id" />
+                            <field name="partner_id" />
+                            <field name="stage_type_help" invisible="1" />
+                            <field name="it_department_email" />
+                            <field name="cant_edit_again" invisible="1" />
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='source_id']" position="after">
+                    <field name="employee_status" />
+                    <field name="last_salary" />
+                    <field name="employee_category" />
+                    <field name="approved_budget" />
+                    <field name="recruit_justification" invisible="approved_budget != 'no'" />
+                </xpath>
+
+                <xpath expr="//field[@name='email_from']" position="before">
+                    <label for="country_id" />
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="country_id" />
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;" src="/hr_recruitment_portal/static/description/website.png" alt=" " />
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <field name="age" />
+                    <field name="gender" />
+                    <label for="marital_status" />
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="marital_status" />
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;" src="/hr_recruitment_portal/static/description/website.png" alt=" " />
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='department_id']" position="after">
+                    <field name="current_employee" />
+                </xpath>
+                <xpath expr="//button[@name='create_employee_from_applicant']" position="attributes">
+                    <attribute name="invisible">stage_type_help != 'is_accept_state' or emp_id != False</attribute></xpath>
+                <xpath expr="//button[@name='archive_applicant']" position="attributes">
+                    <attribute name="invisible">stage_type_help == 'is_accept_state'</attribute></xpath>
+                <xpath expr="//header" position="inside">
+                    <field name="stage_type_help" invisible="1" />
+                    <button id="initial" name="action_update_stage" type="object" string="Initial Qualify" class="oe_highlight" context="{'to_update_stage_key':'is_initail_qualify'}" invisible="stage_type_help != False" />
+                    <button id="first" name="action_update_stage" type="object" string="First Interview" class="oe_highlight" context="{'to_update_stage_key':'is_first_interview'}" invisible="stage_type_help != 'is_initail_qualify'" />
+                    <button id="second" name="action_update_stage" type="object" string="Second Interview" class="oe_highlight" context="{'to_update_stage_key':'is_second_interview'}" invisible="stage_type_help != 'is_first_interview'" />
+                    <button id="send_offer" name="action_update_stage" type="object" string="Send Job Offer" class="oe_highlight" context="{'to_update_stage_key':'is_job_offer_state'}" invisible="stage_type_help != 'is_second_interview'" />
+                    <button id="accept" name="action_update_stage" type="object" string="Accept Job Offer" class="oe_highlight" context="{'to_update_stage_key':'is_accept_state'}" invisible="stage_type_help != 'is_job_offer_state'" />
+                    <button id="reject" name="action_update_stage" type="object" string="Reject Job Offer" context="{'to_update_stage_key':'is_reject_state'}" invisible="stage_type_help != 'is_job_offer_state'" />
+                </xpath>
+                <xpath expr="//div[@class='oe_button_box']" position="inside">
+                    <button name="preview_application" type="object" class="oe_stat_button" icon="fa-globe icon">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Job Offer</span>
+                            <span class="o_stat_text">Preview</span>
+                        </div>
+                    </button>
+                    <button name="preview_employee" type="object" class="oe_stat_button" icon="fa-users" invisible="emp_id == False">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Employee</span>
+                            <span class="o_stat_text">Preview</span>
+                        </div>
+                    </button>
+                </xpath>
+                <xpath expr="//field[@name='stage_id']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="options">{'clickable': 0, 'fold_field': 'fold'}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='email_from']" position="after">
+                    <field name="ext" />
+                    <field name="work_email" widget="email" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_department_form_inherit" model="ir.ui.view">
+            <field name="name">hr.department.form</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.view_department_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="email" widget="email" />
+                </xpath>
+            </field>
+        </record>
+        <record id="view_department_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.department.tree</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.view_department_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="email" widget="email" />
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

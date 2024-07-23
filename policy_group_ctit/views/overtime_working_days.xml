@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="overtime_working_days_form_view" model="ir.ui.view">
+            <field name="name">overtime.working.days.form</field>
+            <field name="model">overtime.working.days</field>
+            <field name="arch" type="xml">
+                <form string="Overtime Working Days">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="emp_rules" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="rules" string="Overtime Rules">
+                                <field name="overtime_rules">
+                                    <tree editable="bottom">
+                                        <field name="status" width="25%;"/>
+                                        <field name="compensation" width="25%;"/>
+                                        <field name="rate_per" width="25%;"/>
+                                        <field name="rate" width="25%;"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="overtime_working_days_tree_view" model="ir.ui.view">
+            <field name="name">overtime.working.days.tree</field>
+            <field name="model">overtime.working.days</field>
+            <field name="arch" type="xml">
+                <tree string="Overtime Working Days">
+                    <field name="name"/>
+                    <field name="emp_rules"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="overtime_working_days_search_view" model="ir.ui.view">
+            <field name="name">overtime.working.days.search</field>
+            <field name="model">overtime.working.days</field>
+            <field name="arch" type="xml">
+                <search string="Overtime Working Days">
+                    <group expand="1" string="Group By">
+                        <filter string="Employee Rules" name="emp_rules" domain="[]"
+                                context="{'group_by':'emp_rules'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="overtime_working_days_act_window" model="ir.actions.act_window">
+            <field name="name">Overtime Working Days</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">overtime.working.days</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Overtime Working Days.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Overtime" id="overtime_category" parent="policy_group_main_menu"
+                  sequence="5"/>
+        <menuitem name="Overtime Working Days" id="overtime_working_days_menu" parent="overtime_category"
+                  action="overtime_working_days_act_window" sequence="1"/>
+
+    </data>
+</odoo>

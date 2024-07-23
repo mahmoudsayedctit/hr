@@ -1,0 +1,7 @@
+# -*- coding: utf-8 -*-
+
+from . import models
+from . import hr_applicant
+from . import res_config_settings
+from . import hr_employee
+from . import calender_event

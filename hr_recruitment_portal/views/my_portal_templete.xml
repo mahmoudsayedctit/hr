@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_layout" name="Portal layout: application menu entry" inherit_id="portal.portal_breadcrumbs" priority="0">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'applicant' or applicant" t-attf-class="breadcrumb-item #{'active ' if not applicant else ''}">
+                <a t-if="app" t-attf-href="/my/apps?{{ keep_query() }}">Applications
+                </a>
+                <t t-else="">Applications</t>
+            </li>
+            <li t-if="app" class="breadcrumb-item active">
+                <t t-esc="app.name" />
+            </li>
+        </xpath>
+    </template>
+    <template id="portal_my_home" name="Portal My Home : app entries" inherit_id="portal.portal_my_home" priority="10">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Applications</t>
+                <t t-set="url" t-value="'/my/apps'" />
+                <t t-set="placeholder_count" t-value="'applications_count'" />
+            </t>
+        </xpath>
+    </template>
+    <template id="portal_my_applicants" name="My apps">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True" />
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Applications</t>
+            </t>
+            <t t-if="not applications">
+                <p>There are no applications in your account.</p>
+            </t>
+            <div t-if="applications" class="panel panel-default">
+                <div class="table-responsive">
+                    <table class="table table-hover o_portal_my_doc_table">
+                        <thead>
+                            <tr class="active">
+                                <th>Name</th>
+                                <th>Job Position</th>
+                                <th>Proposed Salary</th>
+                                <th>Stage</th>
+                                <th>Create Date</th>
+                                <th>Last Stage Update</th>
+                            </tr>
+                        </thead>
+                        <t t-foreach="applications" t-as="app">
+                            <tr>
+                                <td>
+<!--                                    <a t-attf-href="/my/apps/#{app.id}">-->
+                                    <a t-att-href="app.get_portal_url()">
+                                        <t t-esc="app.partner_name" />
+                                    </a>
+                                </td>
+                                <td>
+                                    <t t-esc="app.job_id.name" />
+                                </td>
+                                <td>
+                                    <t t-esc="app.salary_proposed" />
+                                </td>
+                                <td>
+                                    <t t-esc="app.stage_id.name" />
+                                </td>
+                                <td>
+                                    <span t-field="app.create_date" />
+                                </td>
+                                <td>
+                                    <span t-field="app.date_last_stage_update" />
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+                <div t-if="pager" class="o_portal_pager text-center">
+                    <t t-call="portal.pager" />
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="applicant_portal_template_page" name="Applicant Portal Template" inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-set="o_portal_fullwidth_alert">
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-set="backend_url" t-value="'/web#model=%s&amp;id=%s&amp;action=%s&amp;view_type=form' % (app._name, app.id, action.id)" />
+                </t>
+            </t>
+
+            <div class="row mt16 o_portal_recruitment_sidebar">
+                <!-- Sidebar -->
+                <t t-call="portal.portal_record_sidebar">
+                    <t t-set="classes" t-value="'col-lg-auto d-print-none'" />
+
+                    <t t-set="title">
+                        <h2 class="mb-0">
+                            <b t-field="app.stage_id.name" data-id="job_position" />
+                        </h2>
+                    </t>
+                    <t t-set="entries">
+                        <ul class="list-group list-group-flush flex-wrap flex-row flex-lg-column">
+                            <li class="list-group-item flex-grow-1">
+                                <a t-if="app.has_to_be_signed() == True" role="button" class="btn btn-primary btn-block mb8" data-toggle="modal" data-target="#modalaccept" href="#">
+                                    <i class="fa fa-check" />
+                                    <t>Accept &amp; Sign</t>
+                                </a>
+                                <div class="o_download_pdf btn-toolbar flex-sm-nowrap">
+                                    <div class="btn-group flex-grow-1 mr-1 mb-1">
+                                        <a class="btn btn-secondary btn-block o_download_btn" t-attf-href="/my/apps/download/{{app.id}}" title="Download">
+                                            <i class="fa fa-download" />
+                                            Download
+                                        </a>
+                                    </div>
+                                    <div class="btn-group flex-grow-1 mb-1">
+                                        <a class="btn btn-secondary btn-block o_print_btn o_portal_application_print" t-attf-href="/my/apps/print/{{app.id}}" id="print_application_report" title="Print" target="_blank">
+                                            <i class="fa fa-print" />
+                                            Print
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="navspy list-group-item pl-0 flex-grow-1" t-ignore="true" role="complementary">
+                                <ul class="nav flex-column bs-sidenav" />
+                            </li>
+
+                            
+
+                            <li t-if="app.user_id" class="list-group-item flex-grow-1">
+                                <div class="small mb-1">
+                                    <strong class="text-muted">Recruiter</strong>
+                                </div>
+                                <div class="row flex-nowrap">
+                                    <div class="col flex-grow-0 pr-2">
+                                        <img class="rounded-circle mr4 float-left o_portal_contact_img" t-att-src="image_data_uri(app.user_id.avatar_1024)" alt="Contact" />
+                                    </div>
+                                    <div class="col pl-0" style="min-width: 150px">
+                                        <span t-field="app.user_id" t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True}" />
+                                        <a href="#discussion" class="small">
+                                            <i class="fa fa-comment" />
+                                            Send message
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </t>
+                </t>
+
+                <!-- Page content -->
+                <div id="app_content" class="col-12 col-lg justify-content-end">
+
+                    <!-- modal relative to the actions sign and pay -->
+                    <div role="dialog" class="modal fade" id="modalaccept">
+                        <div class="modal-dialog" t-if="app.has_to_be_signed() == True">
+                            <form id="accept" method="POST" t-att-data-order-id="app.id" t-att-data-token="app.access_token" class="js_accept_json modal-content js_website_submit_form">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                                <header class="modal-header">
+                                    <h4 class="modal-title">Validate Offer</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&#215;
+                                    </button>
+                                </header>
+                                <main class="modal-body" id="sign-dialog">
+                                    <p>
+                                        <span>By signing this proposal, I agree to the following terms:</span>
+                                        <ul>
+                                            <li>
+                                                <span>Accepted on the behalf of:</span>
+                                                <b t-field="app.partner_name" />
+                                            </li>
+                                            <li>
+                                                <span>For The Job Position Of:</span>
+                                                <b data-id="job_position" t-field="app.job_id.name" />
+                                            </li>
+                                            <li t-if="app.salary_proposed">
+                                                <span>With Proposed Salary:</span>
+                                                <b t-field="app.salary_proposed" />
+                                            </li>
+                                        </ul>
+                                    </p>
+                                    <t t-call="portal.signature_form">
+                                        <t t-set="call_url" t-attf-value="/my/apps/{app.id}/accept" />
+                                        <t t-set="default_name" t-value="app.partner_name" />
+                                    </t>
+                                </main>
+                            </form>
+                        </div>
+
+                        <div class="modal-dialog" t-if="not app.has_to_be_signed() == True">
+                            <div class="modal-content">
+                                <header class="modal-header">
+                                    <h4 class="modal-title">Validate Offer</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&#215;
+                                    </button>
+                                </header>
+                                <main class="modal-body" id="sign-dialog">
+                                    <p>
+                                        <span>By signing this proposal, I agree to the following terms:</span>
+                                        <ul>
+                                            <li>
+                                                <span>Accepted on the behalf of:</span>
+                                                <b t-field="app.partner_id.commercial_partner_id" />
+                                            </li>
+                                            <li>
+                                                <span>For The Job Position Of:</span>
+                                                <b data-id="job_position" t-field="app.job_id.name" />
+                                            </li>
+                                            <li t-if="app.salary_proposed">
+                                                <span>With Proposed Salary:</span>
+                                                <b t-field="app.salary_proposed" />
+                                            </li>
+                                        </ul>
+                                    </p>
+                                </main>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- modal relative to the action reject -->
+                    <div role="dialog" class="modal fade" id="modaldecline">
+                        <div class="modal-dialog">
+                            <form id="decline" method="POST" t-attf-action="/my/orders/#{app.id}/decline?access_token=#{app.access_token}" class="modal-content">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                                <header class="modal-header">
+                                    <h4 class="modal-title">Reject This Job Offer</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">&#215;
+                                    </button>
+                                </header>
+                                <main class="modal-body">
+                                    <p>
+                                        Tell us why you are refusing this Offer, this will help us improve our services.
+                                    </p>
+                                    <textarea rows="4" name="decline_message" required="" placeholder="Your feedback..." class="form-control" />
+                                </main>
+                                <footer class="modal-footer">
+                                    <button type="submit" t-att-id="app.id" class="btn btn-danger">
+                                        <i class="fa fa-times" />
+                                        Reject
+                                    </button>
+                                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancel</button>
+                                </footer>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- status messages -->
+                    <div t-if="message == 'sign_ok'" class="alert alert-success alert-dismissable d-print-none" role="status">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">&#215;</button>
+                        <strong>Thank You!</strong>
+                        <br />
+                        <t t-if="message == 'sign_ok' and app.stage_id.state == 'accepted'">Your job offer has
+                            been accepted.
+                        </t>
+                        <t t-else="">Your offer has been signed.</t>
+                    </div>
+
+                    <div t-if="message == 'cant_reject'" class="alert alert-danger alert-dismissable d-print-none" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">&#215;</button>
+                        Your offer is not in a state to be rejected.
+                    </div>
+
+                    <div t-if="app.stage_id.state == 'rejected'" class="alert alert-danger alert-dismissable d-print-none" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="close">&#215;</button>
+                        <strong>This offer has been rejected.</strong>
+                        <a role="button" href="#discussion">
+                            <i class="fa fa-comment" />
+                            Contact us to get a new offer.
+                        </a>
+                    </div>
+
+                    
+
+                    <!-- main content -->
+                    <div t-attf-class="card #{'pb-5' if report_type == 'html' else ''}" id="portal_sale_content">
+                        <div t-call="hr_recruitment_portal.app_portal_content" />
+                    </div>
+
+                    <!-- bottom actions -->
+                    <div t-if="app.has_to_be_signed() == True" class="row justify-content-center text-center d-print-none pt-1 pb-4">
+
+                        <t t-if="app.has_to_be_signed() == True">
+                            <div class="col-sm-auto mt8">
+                                <a role="button" class="btn btn-primary" data-toggle="modal" data-target="#modalaccept" href="#">
+                                    <i class="fa fa-check" />
+                                    <t>Accept &amp; Sign</t>
+                                </a>
+                            </div>
+                            <div class="col-sm-auto mt8">
+                                <a role="button" class="btn btn-secondary" href="#discussion">
+                                    <i class="fa fa-comment" />
+                                    Feedback
+                                </a>
+                            </div>
+                            <div class="col-sm-auto mt8">
+                                <a role="button" class="btn btn-danger" data-toggle="modal" data-target="#modaldecline" href="#">
+                                    <i class="fa fa-times" />
+                                    Reject
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- chatter -->
+                    <div id="app_communication" class="mt-4">
+                        <h2>History</h2>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="app" />
+                        </t>
+                    </div>
+                </div><!-- // #quote_content -->
+            </div>
+        </xpath>
+    </template>
+    <template id="app_portal_content" name="Job Offer Portal Content">
+        <!-- Intro -->
+        <div id="introduction" t-attf-class="pb-2 pt-3 #{'card-header bg-white' if report_type == 'html' else ''}">
+            <h2 class="my-0">
+                <t t-esc="app.name" />
+            </h2>
+        </div>
+
+        <div t-attf-class="#{'card-body' if report_type == 'html' else ''}">
+            <!-- Informations -->
+            <div id="informations">
+                <div class="row" id="so_date">
+                    <div class="mb-3 col-6">
+                        <t>
+                            <strong>Offer Date:</strong>
+                        </t>
+                        <span t-field="app.create_date" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                    </div>
+                    <div class="mb-3 col-6" t-if="app.availability">
+                        <strong>Availability Date:</strong>
+                        <span t-field="app.availability" t-options="{&quot;widget&quot;: &quot;date&quot;}" />
+                    </div>
+                </div>
+            </div>
+
+            <section id="details" style="page-break-inside: auto;" class="mt32">
+                <h3 id="details">Job Offer</h3>
+
+                <table t-att-data-order-id="app.id" t-att-data-token="app.access_token" class="table table-sm" id="job_offer_table" style="margin-top:5px;margin-left:2%;margin-right:3%;width:96%;margin-bottom:2px;">
+                    <tr>
+                        <td style="width:17%" class="text-left">
+                            Recruiting Type :
+                        </td>
+                        <td style="width:30%" class="text-center">
+                            <label>
+                                New Position
+                                <input type="checkbox" name="my_checkbox" value="1" t-att-checked="app.job_id.recruiting_type == 'new_position'" style="margin-left:3px;margin-right:3px;" />
+                                &#1580;&#1583;&#1610;&#1583;
+                            </label>
+                        </td>
+                        <td style="width:36%" class="text-center">
+                            <label>
+                                Replacement
+                                <input type="checkbox" name="my_checkbox" value="1" t-att-checked="app.job_id.recruiting_type == 'replacement'" style="margin-left:3px;margin-right:3px;" />
+                                &#1605;&#1608;&#1592;&#1601; &#1576;&#1583;&#1610;&#1604;
+                            </label>
+                        </td>
+                        <td style="width:17%" class="text-right" dir="rtl">
+                            &#1606;&#1608;&#1593; &#1575;&#1604;&#1578;&#1608;&#1592;&#1610;&#1601; :
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">
+                            Position Type:
+                        </td>
+                        <td class="text-center">
+                            <label>
+                                Permanent
+                                <input type="checkbox" name="my_checkbox" value="1" t-att-checked="app.job_id.position_type == 'permanent'" style="margin-left:3px;margin-right:3px;" />
+                                &#1583;&#1575;&#1574;&#1600;&#1600;&#1605;
+                            </label>
+                        </td>
+                        <td class="text-center">
+                            <label>
+                                Temporary for : _
+                                <input type="checkbox" name="my_checkbox" value="1" t-att-checked="app.job_id.position_type == 'temporary'" style="margin-left:2px;margin-right:2px;" />
+                                <span dir="rtl">&#1605;&#1572;&#1602;&#1578; &#1604;&#1605;&#1583;&#1577; : _
+                                </span>
+                            </label>
+                        </td>
+                        <td class="text-right" dir="rtl">
+                            &#1606;&#1608;&#1593; &#1575;&#1604;&#1608;&#1592;&#1610;&#1601;&#1577; :
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">
+                            Position Code:
+                        </td>
+                        <td class="text-center" colspan="2">
+                            <span t-esc="app.job_id.code" />
+                        </td>
+                        <td class="text-right" dir="rtl">
+                            &#1585;&#1605;&#1586; &#1575;&#1604;&#1608;&#1592;&#1610;&#1601;&#1577; :
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">
+                            Position Title:
+                        </td>
+                        <td class="text-center" colspan="2">
+                            <span t-esc="app.job_id.name" />
+                        </td>
+                        <td style="width:15%" class="text-right" dir="rtl">
+                            &#1605;&#1587;&#1605;&#1609; &#1575;&#1604;&#1608;&#1592;&#1610;&#1601;&#1577; :
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">
+                            Position Grade:
+                        </td>
+                        <td class="text-center" colspan="2">
+                            <span t-esc="app.job_id.grade" />
+                        </td>
+                        <td class="text-right" dir="rtl">
+                            &#1583;&#1585;&#1580;&#1577; &#1575;&#1604;&#1608;&#1592;&#1610;&#1601;&#1577; :
+                        </td>
+                    </tr>
+                </table>
+            </section>
+
+            <section t-if="app.signature" id="signature" name="Signature">
+                <div class="row mt-4" name="signature">
+                    <div t-attf-class="#{'col-3' if report_type != 'html' else 'col-sm-7 col-md-4'} ml-auto text-center">
+                        <h5>Signature</h5>
+                        <img t-att-src="image_data_uri(app.signature)" style="max-height: 6rem; max-width: 100%;" />
+                        <p t-field="app.signed_by" />
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+
+</odoo>

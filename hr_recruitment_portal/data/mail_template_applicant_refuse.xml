@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <!-- Templates for interest / refusing applicants -->
+        <record id="email_template_data_candidate_refuse" model="mail.template">
+            <field name="name">Decline Candidate Email - Refuse</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="subject">Your Job Application: {{ object.job_id.name }}</field>
+            <field name="email_to">{{ (not object.partner_id and object.email_from or '') }}</field>
+            <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+            <field name="body_html" type="html">
+                <table border="0" cellpadding="0" cellspacing="0" width="590"
+                       style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                    <tr>
+                        <td valign="top">
+                            <div style="font-size: 13px; margin: 0px; padding: 0px;">
+                                Dear [<t t-out="object.partner_id.name or ''">Marc Demo</t>],
+                                <br/>
+                                <br/>
+                                Thank you for your interest in the position of [<t t-out="object.job_id.name">demo</t>]
+                                here at [<t t-out="object.user_id.company_id.name">YourCompany</t>]. We appreciate the
+                                time and effort you took to apply and we were impressed with your credentials and
+                                experience.
+                                <br/>
+                                <br/>
+                                After careful consideration of your qualifications and comparing them with the
+                                requirements and expectations of the position, we have decided not to move your
+                                candidacy forward in the recruitment process.
+                                <br/>
+                                <br/>
+                                We appreciate your enthusiasm and interest in the role, and we encourage you to review
+                                any feedback you have received and continue developing your skills and experience. We
+                                will keep your resume in our database for future opportunities that match your
+                                experience and qualifications.
+                                <br/>
+                                <br/>
+                                Thank you again for your interest in our company and we wish you every success in your
+                                career.
+                                <br/>
+                                <div style="margin: 16px 0px 16px 0px; text-align: center;">
+                                    <p>
+                                        <strong>Best regards,</strong>
+                                    </p>
+                                    <p>
+                                        [<t t-out="object.user_id.name">demo</t>]
+                                    </p>
+                                    <p>
+                                        [<t t-out="object.user_id.company_id.name">
+                                        YourCompany</t>]
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">{{ object.partner_id.lang or '' }}</field>
+        </record>
+    </data>
+</odoo>

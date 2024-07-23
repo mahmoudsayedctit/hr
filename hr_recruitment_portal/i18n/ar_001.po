@@ -1,0 +1,2094 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_portal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0-20221205\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-22 13:42+0000\n"
+"PO-Revision-Date: 2023-11-22 13:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.second_interview_request_email_template
+msgid ""
+"<div>\n"
+"                    <t t-set=\"colors\" t-value=\"{'needsAction': 'grey', 'accepted': 'green', 'tentative': '#FFFF00', 'declined': 'red'}\"/>\n"
+"                    <t t-set=\"is_online\" t-value=\"'appointment_type_id' in object.event_id and object.event_id.appointment_type_id\"/>\n"
+"                    <t t-set=\"customer\" t-value=\" object.event_id.find_partner_customer()\"/>\n"
+"                    <t t-set=\"target_responsible\" t-value=\"object.partner_id == object.event_id.partner_id\"/>\n"
+"                    <t t-set=\"target_customer\" t-value=\"object.partner_id == customer\"/>\n"
+"                    <t t-set=\"recurrent\" t-value=\"object.recurrence_id and not ctx.get('calendar_template_ignore_recurrence')\"/>\n"
+"\n"
+"                    <div style=\"font-size: 13px; margin: 0px; padding: 0px;\">\n"
+"                        Dear [<t t-out=\"object.common_name or ''\">Marc Demo</t>],\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        I hope this message finds you well. I am writing to let you know that our\n"
+"                        hiring team\n"
+"                        has reviewed your application and is impressed with your qualifications and\n"
+"                        experience.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        We are pleased to inform you that you have been selected to move forward in\n"
+"                        our hiring\n"
+"                        process, and we would like to invite you for a Second interview. During this\n"
+"                        interview,\n"
+"                        we will discuss your experience in more detail and learn more about your\n"
+"                        potential fit\n"
+"                        with our team.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        We have set aside [\n"
+"                        <t t-out=\"format_datetime(dt=object.event_id.start) or ''\">\n"
+"                            10/22/2023 10:00:00\n"
+"                        </t>\n"
+"                        ] for the interview, and our team is looking\n"
+"                        forward to\n"
+"                        speaking with you. Please confirm your availability for this time and let us\n"
+"                        know if you\n"
+"                        have any special requirements or accommodations that we should be aware of.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        Thank you for your interest in our organization, and we look forward to\n"
+"                        getting to know\n"
+"                        you better.\n"
+"                    </div>\n"
+"                    <br/>\n"
+"                    <br/>\n"
+"                    <div style=\"text-align: center; padding: 16px 0px 16px 0px;\">\n"
+"                        <t t-if=\"not is_online or object.state != 'accepted'\">\n"
+"                            <a t-attf-href=\"/calendar/meeting/accept?token={{object.access_token}}&amp;id={{object.event_id.id}}\" style=\"padding: 5px 10px; color: #FFFFFF; text-decoration: none; background-color: #875A7B; border: 1px solid #875A7B; border-radius: 3px\">\n"
+"                                Accept\n"
+"                            </a>\n"
+"                            <a t-attf-href=\"/calendar/meeting/decline?token={{object.access_token}}&amp;id={{object.event_id.id}}\" style=\"padding: 5px 10px; color: #FFFFFF; text-decoration: none; background-color: #875A7B; border: 1px solid #875A7B; border-radius: 3px\">\n"
+"                                Decline\n"
+"                            </a>\n"
+"                        </t>\n"
+"                        <a t-attf-href=\"/calendar/meeting/view?token={{object.access_token}}&amp;id={{object.event_id.id}}\" style=\"padding: 5px 10px; color: #FFFFFF; text-decoration: none; background-color: #875A7B; border: 1px solid #875A7B; border-radius: 3px\">\n"
+"                            <t t-out=\"'Reschedule' if is_online and target_customer else 'View'\">View</t>\n"
+"                        </a>\n"
+"                    </div>\n"
+"                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n"
+"                        <tr>\n"
+"                            <td width=\"130px;\">\n"
+"                                <div style=\"border-top-left-radius: 3px; border-top-right-radius: 3px; font-size: 12px; border-collapse: separate; text-align: center; font-weight: bold; color: #ffffff; min-height: 18px; background-color: #875A7B; border: 1px solid #875A7B;\">\n"
+"                                    <t t-out=\"format_datetime(dt=object.event_id.start, tz=object.mail_tz if not object.event_id.allday else None, dt_format='EEEE', lang_code=object.env.lang) or ''\">\n"
+"                                        Tuesday\n"
+"                                    </t>\n"
+"                                </div>\n"
+"                                <div style=\"font-size: 48px; min-height: auto; font-weight: bold; text-align: center; color: #5F5F5F; background-color: #F8F8F8; border: 1px solid #875A7B;\">\n"
+"                                    <t t-out=\"str(object.event_id.start.day) or ''\">4</t>\n"
+"                                </div>\n"
+"                                <div style=\"font-size: 12px; text-align: center; font-weight: bold; color: #ffffff; background-color: #875A7B;\">\n"
+"                                    <t t-out=\"format_datetime(dt=object.event_id.start, tz=object.mail_tz if not object.event_id.allday else None, dt_format='MMMM y', lang_code=object.env.lang) or ''\">\n"
+"                                        May 2021\n"
+"                                    </t>\n"
+"                                </div>\n"
+"                                <div style=\"border-collapse: separate; color: #5F5F5F; text-align: center; font-size: 12px; border-bottom-right-radius: 3px; font-weight: bold ; border: 1px solid #875A7B; border-bottom-left-radius: 3px;\">\n"
+"                                    <t t-if=\"not object.event_id.allday\">\n"
+"                                        <div>\n"
+"                                            <t t-out=\"format_time(time=object.event_id.start, tz=object.mail_tz, time_format='short', lang_code=object.env.lang) or ''\">\n"
+"                                                11:00 AM\n"
+"                                            </t>\n"
+"                                        </div>\n"
+"                                        <t t-if=\"object.mail_tz\">\n"
+"                                            <div style=\"font-size: 10px; font-weight: normal\">\n"
+"                                                (<t t-out=\"object.mail_tz or ''\">Europe/Brussels</t>)\n"
+"                                            </div>\n"
+"                                        </t>\n"
+"                                    </t>\n"
+"                                </div>\n"
+"                            </td>\n"
+"                            <td width=\"20px;\"/>\n"
+"                            <td style=\"padding-top: 5px;\">\n"
+"                                <p>\n"
+"                                    <strong>Details of the event</strong>\n"
+"                                </p>\n"
+"                                <ul>\n"
+"                                    <t t-if=\"is_online\">\n"
+"                                        <li>Appointment Type:\n"
+"                                            <t t-out=\"object.event_id.appointment_type_id.name or ''\">Schedule a Demo\n"
+"                                            </t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"object.event_id.location\">\n"
+"                                        <li>Location:\n"
+"                                            <t t-out=\"object.event_id.location or ''\">Bruxelles</t>\n"
+"                                            (<a target=\"_blank\" t-attf-href=\"http://maps.google.com/maps?oi=map&amp;q={{object.event_id.location}}\">\n"
+"                                                View Map</a>)\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"recurrent\">\n"
+"                                        <li>When:\n"
+"                                            <t t-out=\"object.recurrence_id.name or ''\">Every 1 Weeks, for 3 events</t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"not object.event_id.allday and object.event_id.duration\">\n"
+"                                        <li>Duration:\n"
+"                                            <t t-out=\"('%dH%02d' % (object.event_id.duration,round(object.event_id.duration*60)%60)) or ''\">\n"
+"                                                0H30\n"
+"                                            </t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <li>Attendees\n"
+"                                        <ul>\n"
+"                                            <li t-foreach=\"object.event_id.attendee_ids\" t-as=\"attendee\">\n"
+"                                                <div t-attf-style=\"display: inline-block; border-radius: 50%; width: 10px; height: 10px; background:{{ colors.get(attendee.state) or 'white' }};\"/>\n"
+"                                                <t t-if=\"attendee.common_name != object.common_name\">\n"
+"                                                    <span style=\"margin-left:5px\" t-out=\"attendee.common_name or ''\">\n"
+"                                                        Mitchell Admin\n"
+"                                                    </span>\n"
+"                                                </t>\n"
+"                                                <t t-else=\"\">\n"
+"                                                    <span style=\"margin-left:5px\">You</span>\n"
+"                                                </t>\n"
+"                                            </li>\n"
+"                                        </ul>\n"
+"                                    </li>\n"
+"                                    <t t-if=\"object.event_id.videocall_location\">\n"
+"                                        <li>Meeting URL:\n"
+"                                            <a t-att-href=\"object.event_id.videocall_location\" target=\"_blank\" t-out=\"object.event_id.videocall_location or ''\">\n"
+"                                                https://meet.jit.si/odoo-xyz\n"
+"                                            </a>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"not is_html_empty(object.event_id.description)\">\n"
+"                                        <li>Description of the event:\n"
+"                                            <t t-out=\"object.event_id.description\">Internal meeting for discussion for\n"
+"                                                new pricing for product and services.\n"
+"                                            </t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                </ul>\n"
+"                            </td>\n"
+"                        </tr>\n"
+"                    </table>\n"
+"                    <br/>\n"
+"                    <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                        <p>\n"
+"                            <strong>Best regards,</strong>\n"
+"                        </p>\n"
+"                        <p>\n"
+"                            [<t t-out=\"object.env.user.name\">demo</t>]\n"
+"                        </p>\n"
+"                    </div>\n"
+"                </div>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.first_interview_request_email_template
+msgid ""
+"<div>\n"
+"                    <t t-set=\"colors\" t-value=\"{'needsAction': 'grey', 'accepted': 'green', 'tentative': '#FFFF00', 'declined': 'red'}\"/>\n"
+"                    <t t-set=\"is_online\" t-value=\"'appointment_type_id' in object.event_id and object.event_id.appointment_type_id\"/>\n"
+"                    <t t-set=\"customer\" t-value=\" object.event_id.find_partner_customer()\"/>\n"
+"                    <t t-set=\"target_responsible\" t-value=\"object.partner_id == object.event_id.partner_id\"/>\n"
+"                    <t t-set=\"target_customer\" t-value=\"object.partner_id == customer\"/>\n"
+"                    <t t-set=\"recurrent\" t-value=\"object.recurrence_id and not ctx.get('calendar_template_ignore_recurrence')\"/>\n"
+"\n"
+"                    <div style=\"font-size: 13px; margin: 0px; padding: 0px;\">\n"
+"                        Dear [<t t-out=\"object.common_name or ''\">Marc Demo</t>],\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        I hope this message finds you well. I am writing to let you know that our\n"
+"                        hiring team\n"
+"                        has reviewed your application and is impressed with your qualifications and\n"
+"                        experience.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        We are pleased to inform you that you have been selected to move forward in\n"
+"                        our hiring\n"
+"                        process, and we would like to invite you for a first interview. During this\n"
+"                        interview,\n"
+"                        we will discuss your experience in more detail and learn more about your\n"
+"                        potential fit\n"
+"                        with our team.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        We have set aside [\n"
+"                        <t t-out=\"format_datetime(dt=object.event_id.start) or ''\">\n"
+"                            10/22/2023 10:00:00\n"
+"                        </t>\n"
+"                        ] for the interview, and our team is looking\n"
+"                        forward to\n"
+"                        speaking with you. Please confirm your availability for this time and let us\n"
+"                        know if you\n"
+"                        have any special requirements or accommodations that we should be aware of.\n"
+"                        <br/>\n"
+"                        <br/>\n"
+"                        Thank you for your interest in our organization, and we look forward to\n"
+"                        getting to know\n"
+"                        you better.\n"
+"                    </div>\n"
+"                    <br/>\n"
+"                    <br/>\n"
+"                    <div style=\"text-align: center; padding: 16px 0px 16px 0px;\">\n"
+"                        <t t-if=\"not is_online or object.state != 'accepted'\">\n"
+"                            <a t-attf-href=\"/calendar/meeting/accept?token={{object.access_token}}&amp;id={{object.event_id.id}}\" style=\"padding: 5px 10px; color: #FFFFFF; text-decoration: none; background-color: #875A7B; border: 1px solid #875A7B; border-radius: 3px\">\n"
+"                                Accept\n"
+"                            </a>\n"
+"                            <a t-attf-href=\"/calendar/meeting/decline?token={{object.access_token}}&amp;id={{object.event_id.id}}\" style=\"padding: 5px 10px; color: #FFFFFF; text-decoration: none; background-color: #875A7B; border: 1px solid #875A7B; border-radius: 3px\">\n"
+"                                Decline\n"
+"                            </a>\n"
+"                        </t>\n"
+"                        <a t-attf-href=\"/calendar/meeting/view?token={{object.access_token}}&amp;id={{object.event_id.id}}\" style=\"padding: 5px 10px; color: #FFFFFF; text-decoration: none; background-color: #875A7B; border: 1px solid #875A7B; border-radius: 3px\">\n"
+"                            <t t-out=\"'Reschedule' if is_online and target_customer else 'View'\">View</t>\n"
+"                        </a>\n"
+"                    </div>\n"
+"                    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n"
+"                        <tr>\n"
+"                            <td width=\"130px;\">\n"
+"                                <div style=\"border-top-left-radius: 3px; border-top-right-radius: 3px; font-size: 12px; border-collapse: separate; text-align: center; font-weight: bold; color: #ffffff; min-height: 18px; background-color: #875A7B; border: 1px solid #875A7B;\">\n"
+"                                    <t t-out=\"format_datetime(dt=object.event_id.start, tz=object.mail_tz if not object.event_id.allday else None, dt_format='EEEE', lang_code=object.env.lang) or ''\">\n"
+"                                        Tuesday\n"
+"                                    </t>\n"
+"                                </div>\n"
+"                                <div style=\"font-size: 48px; min-height: auto; font-weight: bold; text-align: center; color: #5F5F5F; background-color: #F8F8F8; border: 1px solid #875A7B;\">\n"
+"                                    <t t-out=\"str(object.event_id.start.day) or ''\">4</t>\n"
+"                                </div>\n"
+"                                <div style=\"font-size: 12px; text-align: center; font-weight: bold; color: #ffffff; background-color: #875A7B;\">\n"
+"                                    <t t-out=\"format_datetime(dt=object.event_id.start, tz=object.mail_tz if not object.event_id.allday else None, dt_format='MMMM y', lang_code=object.env.lang) or ''\">\n"
+"                                        May 2021\n"
+"                                    </t>\n"
+"                                </div>\n"
+"                                <div style=\"border-collapse: separate; color: #5F5F5F; text-align: center; font-size: 12px; border-bottom-right-radius: 3px; font-weight: bold ; border: 1px solid #875A7B; border-bottom-left-radius: 3px;\">\n"
+"                                    <t t-if=\"not object.event_id.allday\">\n"
+"                                        <div>\n"
+"                                            <t t-out=\"format_time(time=object.event_id.start, tz=object.mail_tz, time_format='short', lang_code=object.env.lang) or ''\">\n"
+"                                                11:00 AM\n"
+"                                            </t>\n"
+"                                        </div>\n"
+"                                        <t t-if=\"object.mail_tz\">\n"
+"                                            <div style=\"font-size: 10px; font-weight: normal\">\n"
+"                                                (<t t-out=\"object.mail_tz or ''\">Europe/Brussels</t>)\n"
+"                                            </div>\n"
+"                                        </t>\n"
+"                                    </t>\n"
+"                                </div>\n"
+"                            </td>\n"
+"                            <td width=\"20px;\"/>\n"
+"                            <td style=\"padding-top: 5px;\">\n"
+"                                <p>\n"
+"                                    <strong>Details of the event</strong>\n"
+"                                </p>\n"
+"                                <ul>\n"
+"                                    <t t-if=\"is_online\">\n"
+"                                        <li>Appointment Type:\n"
+"                                            <t t-out=\"object.event_id.appointment_type_id.name or ''\">Schedule a Demo\n"
+"                                            </t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"object.event_id.location\">\n"
+"                                        <li>Location:\n"
+"                                            <t t-out=\"object.event_id.location or ''\">Bruxelles</t>\n"
+"                                            (<a target=\"_blank\" t-attf-href=\"http://maps.google.com/maps?oi=map&amp;q={{object.event_id.location}}\">\n"
+"                                                View Map</a>)\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"recurrent\">\n"
+"                                        <li>When:\n"
+"                                            <t t-out=\"object.recurrence_id.name or ''\">Every 1 Weeks, for 3 events</t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"not object.event_id.allday and object.event_id.duration\">\n"
+"                                        <li>Duration:\n"
+"                                            <t t-out=\"('%dH%02d' % (object.event_id.duration,round(object.event_id.duration*60)%60)) or ''\">\n"
+"                                                0H30\n"
+"                                            </t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <li>Attendees\n"
+"                                        <ul>\n"
+"                                            <li t-foreach=\"object.event_id.attendee_ids\" t-as=\"attendee\">\n"
+"                                                <div t-attf-style=\"display: inline-block; border-radius: 50%; width: 10px; height: 10px; background:{{ colors.get(attendee.state) or 'white' }};\"/>\n"
+"                                                <t t-if=\"attendee.common_name != object.common_name\">\n"
+"                                                    <span style=\"margin-left:5px\" t-out=\"attendee.common_name or ''\">\n"
+"                                                        Mitchell Admin\n"
+"                                                    </span>\n"
+"                                                </t>\n"
+"                                                <t t-else=\"\">\n"
+"                                                    <span style=\"margin-left:5px\">You</span>\n"
+"                                                </t>\n"
+"                                            </li>\n"
+"                                        </ul>\n"
+"                                    </li>\n"
+"                                    <t t-if=\"object.event_id.videocall_location\">\n"
+"                                        <li>Meeting URL:\n"
+"                                            <a t-att-href=\"object.event_id.videocall_location\" target=\"_blank\" t-out=\"object.event_id.videocall_location or ''\">\n"
+"                                                https://meet.jit.si/odoo-xyz\n"
+"                                            </a>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                    <t t-if=\"not is_html_empty(object.event_id.description)\">\n"
+"                                        <li>Description of the event:\n"
+"                                            <t t-out=\"object.event_id.description\">Internal meeting for discussion for\n"
+"                                                new pricing for product and services.\n"
+"                                            </t>\n"
+"                                        </li>\n"
+"                                    </t>\n"
+"                                </ul>\n"
+"                            </td>\n"
+"                        </tr>\n"
+"                    </table>\n"
+"                    <br/>\n"
+"                    <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                        <p>\n"
+"                            <strong>Best regards,</strong>\n"
+"                        </p>\n"
+"                        <p>\n"
+"                            [<t t-out=\"object.env.user.name\">demo</t>]\n"
+"                        </p>\n"
+"                    </div>\n"
+"                </div>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.declare_after_stage_template
+msgid ""
+"<div>\n"
+"                    Dear <t t-out=\"object.department_id.manager_id.name or ''\">Marc Demo</t>,\n"
+"                </div>\n"
+"                <div>\n"
+"                    This Email Is To Declare You That The Application <t t-out=\"object.name or ''\">Test</t> Is <t t-out=\"object.stage_id.name or ''\">State</t>\n"
+"                </div>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-comment\"/>\n"
+"                                            Send message"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-comment\"/>\n"
+"                                    Feedback"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-comment\"/>\n"
+"                            Contact us to get a new offer."
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-download\"/>\n"
+"                                            Download"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+msgid ""
+"<i class=\"fa fa-fw fa-remove\"/>\n"
+"                                Cancelled"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-print\"/>\n"
+"                                            Print"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-times\"/>\n"
+"                                        Reject"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<i class=\"fa fa-times\"/>\n"
+"                                    Reject"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid ""
+"<span class=\"o_stat_text\">Employee</span>\n"
+"                            <span class=\"o_stat_text\">Preview</span>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid ""
+"<span class=\"o_stat_text\">Job Offer</span>\n"
+"                            <span class=\"o_stat_text\">Preview</span>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "<span>Accepted on the behalf of:</span>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "<span>By signing this proposal, I agree to the following terms:</span>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "<span>For The Job Position Of:</span>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "<span>With Proposed Salary:</span>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "<strong class=\"text-muted\">Recruiter</strong>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.app_order_portal_content
+msgid "<strong>Availability Date:</strong>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.app_order_portal_content
+msgid "<strong>Offer Date:</strong>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"<strong>Thank You!</strong>\n"
+"                        <br/>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "<strong>This offer has been rejected.</strong>"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.mail_template_application_portal_account_invite
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <!-- HEADER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\">\n"
+"                                                        <span style=\"font-size: 10px;\">Your Account</span>\n"
+"                                                        <br/>\n"
+"                                                        <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.partner_id.name or ''\">Marc Demo\n"
+"                                                        </span>\n"
+"                                                    </td>\n"
+"                                                    <td valign=\"middle\" align=\"right\">\n"
+"                                                        <img t-attf-src=\"/logo.png?company={{ object.user_id.company_id.id }}\" style=\"padding: 0px; margin: 0px; height: auto; width: 80px;\" t-att-alt=\"object.user_id.company_id.name\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td colspan=\"2\" style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- CONTENT -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            Dear [<t t-out=\"object.partner_id.name or ''\">Marc Demo</t>],\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We are thrilled to offer you the position of [<t t-out=\"object.job_id.name\">demo</t>] at [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                                            YourCompany</t>]. Our selection process was highly\n"
+"                                                            competitive, and we are confident that you are the best\n"
+"                                                            candidate for the job. We appreciate your time and effort\n"
+"                                                            put into the application process and are excited to have you\n"
+"                                                            join our team.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We have attached the job offer letter presenting the total\n"
+"                                                            compensation package, along with benefits, vacation time,\n"
+"                                                            and other relevant details. Please review the offer\n"
+"                                                            carefully and let us know if you have any questions or need\n"
+"                                                            any further information.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            On receipt of your signed job offer, we will send you an\n"
+"                                                            employment contract outlining the terms and conditions of\n"
+"                                                            your employment. We kindly request that you sign and return\n"
+"                                                            the offer letter as soon as possible so that we may begin\n"
+"                                                            the process of onboarding you into your new role.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We thank you for your interest in joining our team and look\n"
+"                                                            forward to welcoming you aboard. Please do not hesitate to\n"
+"                                                            reach out if you have any concerns or queries.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            An account has been created for you with the following\n"
+"                                                            login:\n"
+"                                                            <t t-out=\"object.user_id.login\">demo</t>\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            Click on the button below to pick a password and activate\n"
+"                                                            your account.\n"
+"                                                            <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                                <a t-att-href=\"object.applicant_user_id.signup_url\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px; background-color: #875A7B; color: #fff; border-radius: 5px;\">\n"
+"                                                                    <strong>Activate Account</strong>\n"
+"                                                                </a>\n"
+"                                                                <a href=\"/web/login\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px;\">\n"
+"                                                                    <strong>Log in</strong>\n"
+"                                                                </a>\n"
+"                                                            </div>\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                                <p>\n"
+"                                                                    <strong>Best regards,</strong>\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.name\">demo</t>]\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                                                    YourCompany</t>]\n"
+"                                                                </p>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">YourCompany</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">+1\n"
+"                                                            650-123-4567\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@yourcompany.com\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.example.com\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.mail_template_data_job_offer_portal
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <!-- HEADER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\">\n"
+"                                                        <span style=\"font-size: 10px;\">Your Job Offer</span>\n"
+"                                                        <br/>\n"
+"                                                        <span style=\"font-size: 20px; font-weight: bold;\" t-out=\"object.partner_id.name or ''\">Marc Demo\n"
+"                                                        </span>\n"
+"                                                    </td>\n"
+"                                                    <td valign=\"middle\" align=\"right\">\n"
+"                                                        <img t-attf-src=\"/logo.png?company={{ object.user_id.company_id.id }}\" style=\"padding: 0px; margin: 0px; height: auto; width: 80px;\" t-att-alt=\"object.user_id.company_id.name\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td colspan=\"2\" style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- CONTENT -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            Dear [<t t-out=\"object.partner_id.name or ''\">Marc Demo</t>],\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We are thrilled to offer you the position of [<t t-out=\"object.job_id.name\">demo</t>] at [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                                            YourCompany</t>]. Our selection process was highly\n"
+"                                                            competitive, and we are confident that you are the best\n"
+"                                                            candidate for the job. We appreciate your time and effort\n"
+"                                                            put into the application process and are excited to have you\n"
+"                                                            join our team.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We have attached the job offer letter presenting the total\n"
+"                                                            compensation package, along with benefits, vacation time,\n"
+"                                                            and other relevant details. Please review the offer\n"
+"                                                            carefully and let us know if you have any questions or need\n"
+"                                                            any further information.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            On receipt of your signed job offer, we will send you an\n"
+"                                                            employment contract outlining the terms and conditions of\n"
+"                                                            your employment. We kindly request that you sign and return\n"
+"                                                            the offer letter as soon as possible so that we may begin\n"
+"                                                            the process of onboarding you into your new role.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We thank you for your interest in joining our team and look\n"
+"                                                            forward to welcoming you aboard. Please do not hesitate to\n"
+"                                                            reach out if you have any concerns or queries.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            Click on the button below to see the offer details.\n"
+"                                                            <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                                <a t-att-href=\"object.get_portal_url()\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px; background-color: #875A7B; color: #fff; border-radius: 5px;\">\n"
+"                                                                    <strong>Job Offer</strong>\n"
+"                                                                </a>\n"
+"                                                            </div>\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                                <p>\n"
+"                                                                    <strong>Best regards,</strong>\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.name\">demo</t>]\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                                                    YourCompany</t>]\n"
+"                                                                </p>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">YourCompany</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">+1\n"
+"                                                            650-123-4567\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@yourcompany.com\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.example.com\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.work_policy_nda_mail_template_data
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">UCAS</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">920012743</t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.department_manager_mail_employee_hiring
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            An employee has been hired:\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"margin-left:100px;\">\n"
+"                                                                <b>\n"
+"                                                                    Employee Name:<t t-out=\"object.partner_name or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Ext:<t t-out=\"object.ext or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Email:<t t-out=\"object.email_from or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Mobile:<t t-out=\"object.partner_mobile or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Job Position:<t t-out=\"object.job_id.name or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Hiring Date:<t t-out=\"object.emp_id.hiring_date or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                            </div>\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"text-align:left;\">\n"
+"                                                                <b>Thank You</b>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">UCAS</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">920012743</t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.mail_template_data_refused_job_offer_portal
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            Dear [<t t-out=\"object.partner_id.name or ''\">Marc Demo</t>],\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            I hope this message finds you well. I am writing to follow\n"
+"                                                            up on our recent discussion regarding the salary mentioned\n"
+"                                                            in the job offer. We appreciate your interest in joining our\n"
+"                                                            team and acknowledge that you are a skilled and qualified\n"
+"                                                            candidate.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            After careful consideration, we have concluded that we are\n"
+"                                                            unable to meet your requested salary. We understand that\n"
+"                                                            this may be disappointing news to receive. Please know that\n"
+"                                                            our decision is not a reflection of your abilities or\n"
+"                                                            qualifications, but rather the result of our budget and\n"
+"                                                            compensation policies.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            In light of this, we regret to inform you that we will need\n"
+"                                                            to decline your request to increase the salary from the one\n"
+"                                                            we had mentioned in the job offer. However, the offer with\n"
+"                                                            the mentioned salary still stands and we hope that you will\n"
+"                                                            reconsider and accept the position despite the salary.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            Thank you for your interest in joining our team and for the\n"
+"                                                            time and effort you put into our hiring process. We wish you\n"
+"                                                            all the best in your future endeavors.\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                                <p>\n"
+"                                                                    <strong>Best regards,</strong>\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.name\">demo</t>]\n"
+"                                                                </p>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">UCAS</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">920012743</t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.accept_offer_mail_template
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            Dear [<t t-out=\"object.partner_id.name or ''\">Marc Demo</t>],\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We are thrilled to offer you the position of [<t t-out=\"object.job_id.name\">demo</t>]\n"
+"                                                            at [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                                            YourCompany</t>]. Our selection process was highly\n"
+"                                                            competitive, and we are confident that you are the best\n"
+"                                                            candidate for the job. We appreciate your time and effort\n"
+"                                                            put into the application process and are excited to have you\n"
+"                                                            join our team.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We have attached the job offer letter presenting the total\n"
+"                                                            compensation package, along with benefits, vacation time,\n"
+"                                                            and other relevant details. Please review the offer\n"
+"                                                            carefully and let us know if you have any questions or need\n"
+"                                                            any further information.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            On receipt of your signed job offer, we will send you an\n"
+"                                                            employment contract outlining the terms and conditions of\n"
+"                                                            your employment. We kindly request that you sign and return\n"
+"                                                            the offer letter as soon as possible so that we may begin\n"
+"                                                            the process of onboarding you into your new role.\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            We thank you for your interest in joining our team and look\n"
+"                                                            forward to welcoming you aboard. Please do not hesitate to\n"
+"                                                            reach out if you have any concerns or queries.\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                                <p>\n"
+"                                                                    <strong>Best regards,</strong>\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.name\">demo</t>]\n"
+"                                                                </p>\n"
+"                                                                <p>\n"
+"                                                                    [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                                                    YourCompany</t>]\n"
+"                                                                </p>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">UCAS</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">920012743</t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.it_mail_template_data_employee_hiring
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            We Wanted To Inform You That We Have Hired A New Employee:\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"margin-left:100px;\">\n"
+"                                                                <b>\n"
+"                                                                    Employee Name:<t t-out=\"object.partner_name or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Ext:<t t-out=\"object.ext or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Email:<t t-out=\"object.email_from or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                To take the requirements and print the employee card.\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Mobile:<t t-out=\"object.partner_mobile or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Job Position:<t t-out=\"object.job_id.name or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Hiring Date:<t t-out=\"object.emp_id.hiring_date or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                            </div>\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"text-align:left;\">\n"
+"                                                                <b>Thank You</b>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">UCAS</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">920012743</t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.mail_template_data_employee_hiring
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td align=\"center\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"                                <tbody>\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                        <div>\n"
+"                                                            We Wanted To Inform You That We Have Hired A New Employee:\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"text-align:center;\">\n"
+"                                                                <b>\n"
+"                                                                    Employee Name:<t t-out=\"object.partner_name or ''\"/>\n"
+"                                                                </b>\n"
+"                                                                <br/>\n"
+"                                                                <b>\n"
+"                                                                    Job Position:<t t-out=\"object.job_id.name or ''\"/>\n"
+"                                                                </b>\n"
+"                                                            </div>\n"
+"                                                            <br/>\n"
+"                                                            <br/>\n"
+"                                                            <div style=\"text-align:left;\">\n"
+"                                                                <b>Thank You</b>\n"
+"                                                            </div>\n"
+"                                                        </div>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td style=\"text-align:center;\">\n"
+"                                                        <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                    <!-- FOOTER -->\n"
+"                                    <tr>\n"
+"                                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.name or ''\">UCAS</t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                                <tr>\n"
+"                                                    <td valign=\"middle\" align=\"left\" style=\"opacity: 0.7;\">\n"
+"                                                        <t t-out=\"object.user_id.company_id.phone or ''\">920012743</t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.email\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'mailto:%s' % {{ object.user_id.company_id.email }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.email or ''\">\n"
+"                                                                info@ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                        <t t-if=\"object.user_id.company_id.website\">\n"
+"                                                            |\n"
+"                                                            <a t-attf-href=\"'%s' % {{ object.user_id.company_id.website }}\" style=\"text-decoration:none; color: #454748;\" t-out=\"object.user_id.company_id.website or ''\">\n"
+"                                                                http://www.ucas.com.sa\n"
+"                                                            </a>\n"
+"                                                        </t>\n"
+"                                                    </td>\n"
+"                                                </tr>\n"
+"                                            </table>\n"
+"                                        </td>\n"
+"                                    </tr>\n"
+"                                </tbody>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <!-- POWERED BY -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;\">\n"
+"                                <tr>\n"
+"                                    <td style=\"text-align: center; font-size: 13px;\">\n"
+"                                        Powered by\n"
+"                                        <a target=\"_blank\" href=\"https://www.odoo.com?utm_source=db&amp;utm_medium=portalinvite\" style=\"color: #875A7B;\">CTIT\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,body_html:hr_recruitment_portal.email_template_data_candidate_refuse
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                    <tr>\n"
+"                        <td valign=\"top\">\n"
+"                            <div style=\"font-size: 13px; margin: 0px; padding: 0px;\">\n"
+"                                Dear [<t t-out=\"object.partner_id.name or ''\">Marc Demo</t>],\n"
+"                                <br/>\n"
+"                                <br/>\n"
+"                                Thank you for your interest in the position of [<t t-out=\"object.job_id.name\">demo</t>]\n"
+"                                here at [<t t-out=\"object.user_id.company_id.name\">YourCompany</t>]. We appreciate the\n"
+"                                time and effort you took to apply and we were impressed with your credentials and\n"
+"                                experience.\n"
+"                                <br/>\n"
+"                                <br/>\n"
+"                                After careful consideration of your qualifications and comparing them with the\n"
+"                                requirements and expectations of the position, we have decided not to move your\n"
+"                                candidacy forward in the recruitment process.\n"
+"                                <br/>\n"
+"                                <br/>\n"
+"                                We appreciate your enthusiasm and interest in the role, and we encourage you to review\n"
+"                                any feedback you have received and continue developing your skills and experience. We\n"
+"                                will keep your resume in our database for future opportunities that match your\n"
+"                                experience and qualifications.\n"
+"                                <br/>\n"
+"                                <br/>\n"
+"                                Thank you again for your interest in our company and we wish you every success in your\n"
+"                                career.\n"
+"                                <br/>\n"
+"                                <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                    <p>\n"
+"                                        <strong>Best regards,</strong>\n"
+"                                    </p>\n"
+"                                    <p>\n"
+"                                        [<t t-out=\"object.user_id.name\">demo</t>]\n"
+"                                    </p>\n"
+"                                    <p>\n"
+"                                        [<t t-out=\"object.user_id.company_id.name\">\n"
+"                                        YourCompany</t>]\n"
+"                                    </p>\n"
+"                                </div>\n"
+"                            </div>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            "
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_accept_state
+msgid "ACCEPT STATE"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Accept &amp; Sign"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "Accept Job Offer"
+msgstr "قبول عرض العمل"
+
+#. module: hr_recruitment_portal
+#: model:hr.recruitment.stage,name:hr_recruitment_portal.stage_job_accept
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__state__accepted
+msgid "Accepted"
+msgstr "قبلت"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__access_warning
+msgid "Access warning"
+msgstr "تحذير الوصول"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#, python-format
+msgid "All"
+msgstr "الكل"
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_hr_applicant
+msgid "Applicant"
+msgstr "المتقدم للوظيفة "
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__applicant_user_id
+msgid "Applicant User"
+msgstr "المستخدم مقدم الطلب"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+msgid "Application #"
+msgstr "طلب #"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+msgid "Application Date"
+msgstr "تاريخ التقديم"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Application signed by %s"
+msgstr "الطلب موقع من %s"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Application viewed by Applicant %s"
+msgstr "تم مشاهدة الطلب من المتقدم %s"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_home_app
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_home_menu_applicant
+msgid "Applications"
+msgstr "التطبيقات"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+msgid "Applied Job"
+msgstr "الوظيفة التطبيقية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__available_in_portal
+msgid "Available In Portal"
+msgstr "متوفر في البوابة"
+
+#. module: hr_recruitment_portal
+#: model:hr.recruitment.stage,legend_blocked:hr_recruitment_portal.stage_job_accept
+#: model:hr.recruitment.stage,legend_blocked:hr_recruitment_portal.stage_job_expire
+#: model:hr.recruitment.stage,legend_blocked:hr_recruitment_portal.stage_job_reject
+msgid "Blocked"
+msgstr "محظور"
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_calendar_attendee
+msgid "Calendar Attendee Information"
+msgstr "معلومات حاضري التقويم "
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_calendar_event
+msgid "Calendar Event"
+msgstr "فعالية التقويم "
+
+#. module: hr_recruitment_portal
+#: model:res.groups,name:hr_recruitment_portal.can_edit_application_after_create_employee
+msgid "Can Edit Application After Create Employee"
+msgstr "يمكن تحرير التطبيق بعد إنشاء الموظف"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__cant_edit_again
+msgid "Cant_edit_again"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Close"
+msgstr "غلق"
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات "
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Contact"
+msgstr "جهة إتصال"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,help:hr_recruitment_portal.field_hr_applicant__access_url
+msgid "Customer Portal URL"
+msgstr "رابط العميل للبوابة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__current_state_is
+msgid "Cuurent_state_is"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.declare_after_stage_template
+msgid "Declare After Stage"
+msgstr "أعلن بعد المرحلة"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.email_template_data_candidate_refuse
+msgid "Decline Candidate Email - Refuse"
+msgstr "رفض البريد الإلكتروني للمرشح - رفض"
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_hr_department
+msgid "Department"
+msgstr "القسم"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.department_manager_mail_employee_hiring
+msgid "Department Manager Email Employee Hiring"
+msgstr "مدير القسم البريد الإلكتروني توظيف الموظفين"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.res_config_settings_view_form
+msgid "Departments Emails Configuration"
+msgstr "تكوين رسائل البريد الإلكتروني للأقسام"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Download"
+msgstr "تحميل"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_expire_state
+msgid "EXPIRE STATE"
+msgstr "انتهاء الصلاحية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__ext
+msgid "EXT"
+msgstr "امتداد"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_department__email
+msgid "Email"
+msgstr "البريد إلكتروني"
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_hr_employee
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.mail_template_data_employee_hiring
+msgid "Employee Hiring Template"
+msgstr "نموذج توظيف الموظفين"
+
+#. module: hr_recruitment_portal
+#: model:hr.recruitment.stage,name:hr_recruitment_portal.stage_job_expire
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__extra_mail_temps
+msgid "Extra Mail Templates"
+msgstr "قوالب بريد إضافية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_first_interview
+msgid "FIRST INTERVIEW"
+msgstr "المقابلة الأولى"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "First Interview"
+msgstr "المقابلة الأولى"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.first_interview_request_email_template
+msgid "First Interview Request Email"
+msgstr "البريد الإلكتروني لطلب المقابلة الأولى"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.res_config_settings_view_form
+msgid "HR Department Email"
+msgstr "البريد الإلكتروني لقسم الموارد البشرية"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "History"
+msgstr "تاريخ"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_res_config_settings__hr_department_email
+msgid "Hr Department Email"
+msgstr "البريد الإلكتروني لقسم الموارد البشرية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_initail_qualify
+msgid "INITIAL QUALIFY"
+msgstr "التأهيل الأولي"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_invitation_state
+msgid "INVITATION STATE"
+msgstr "حالة الدعوة"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.res_config_settings_view_form
+msgid "IT Department Email"
+msgstr "البريد الإلكتروني لقسم تكنولوجيا المعلومات"
+
+#. module: hr_recruitment_portal
+#: model:hr.recruitment.stage,legend_normal:hr_recruitment_portal.stage_job_accept
+#: model:hr.recruitment.stage,legend_normal:hr_recruitment_portal.stage_job_expire
+#: model:hr.recruitment.stage,legend_normal:hr_recruitment_portal.stage_job_reject
+msgid "In Progress"
+msgstr "في تَقَدم"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "Initial Qualify"
+msgstr "التأهل الأولي"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Invalid order."
+msgstr "طلب غير صالح."
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Invalid signature data."
+msgstr "بيانات التوقيع غير صالحة."
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__welcome_message
+msgid "Invitation Message"
+msgstr "رسالة الدعوة"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,subject:hr_recruitment_portal.first_interview_request_email_template
+#: model:mail.template,subject:hr_recruitment_portal.second_interview_request_email_template
+msgid "Invitation to {{ object.event_id.name }}"
+msgstr "دعوة إلى {{object.event_id.name }}"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_accept_state
+msgid "Is The Accept State"
+msgstr "هي حالة القبول"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_expire_state
+msgid "Is The Expire State"
+msgstr "هي حالة انتهاء الصلاحية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_first_interview
+msgid "Is The First Interview State"
+msgstr "هي حالة المقابلة الاولي"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_initail_qualify
+msgid "Is The Initial Qualification State"
+msgstr "هي حالة التأهيل الأولي"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_reject_state
+msgid "Is The Reject State"
+msgstr "هي حالة الرفض"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_second_interview
+msgid "Is The Second Interview State"
+msgstr "هي حالة المقابلة الثانية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_invitation_state
+msgid "Is_invitation_state"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__is_job_offer_state
+msgid "Is_job_offer_state"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__it_department_email
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_res_config_settings__it_department_email
+msgid "It Department Email"
+msgstr "البريد الإلكتروني لقسم تكنولوجيا المعلومات"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.it_mail_template_data_employee_hiring
+msgid "It Email Employee Hiring"
+msgstr "توظيف موظفين البريد الإلكتروني لتكنولوجيا المعلومات"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_job_offer_state
+msgid "JOB OFFER STATE"
+msgstr "حالة عرض الوظيفة"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.mail_template_data_job_offer_portal
+msgid "Job Offer"
+msgstr "عرض وظيفي"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.accept_offer_mail_template
+msgid "Job Offer Accept"
+msgstr "قبول عرض الوظيفة"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Job Position"
+msgstr "منصب وظيفي"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#, python-format
+msgid "Last Stage Update"
+msgstr "تحديث المرحلة الأخيرة"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Offer Date"
+msgstr "تاريخ العرض"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__access_url
+msgid "Portal Access URL"
+msgstr "رابط دخول البوابة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__state
+msgid "Portal State"
+msgstr "حالة البوابة"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.mail_template_data_refused_job_offer_portal
+msgid "Portal: Refused Offer Template"
+msgstr "البوابة: نموذج العرض المرفوض"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.mail_template_application_portal_account_invite
+msgid "Portal: User Invite Template"
+msgstr "البوابة: نموذج دعوة المستخدم"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Print"
+msgstr "طباعة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_reject_state
+msgid "REJECT STATE"
+msgstr "حالة الرفض"
+
+#. module: hr_recruitment_portal
+#: model:hr.recruitment.stage,legend_done:hr_recruitment_portal.stage_job_accept
+#: model:hr.recruitment.stage,legend_done:hr_recruitment_portal.stage_job_expire
+#: model:hr.recruitment.stage,legend_done:hr_recruitment_portal.stage_job_reject
+msgid "Ready for Next Stage"
+msgstr "مستعد للمرحلة القادمة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model,name:hr_recruitment_portal.model_hr_recruitment_stage
+msgid "Recruitment Stages"
+msgstr "مراحل التوظيف "
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "Reject Job Offer"
+msgstr "رفض العرض الوظيفي"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__reject_reason
+msgid "Reject Reason"
+msgstr "سبب الرفض"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Reject This Job Offer"
+msgstr "رفض هذا العرض الوظيفي"
+
+#. module: hr_recruitment_portal
+#: model:hr.recruitment.stage,name:hr_recruitment_portal.stage_job_reject
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__stage_type_help__is_second_interview
+msgid "SECOND INTERVIEW"
+msgstr "المقابلة الثانية"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "Second Interview"
+msgstr "المقابلة الثانية"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.second_interview_request_email_template
+msgid "Second Interview Request Email"
+msgstr "البريد الإلكتروني لطلب المقابلة الثانية"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__access_token
+msgid "Security Token"
+msgstr "رمز الأمان"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "Send Job Offer"
+msgstr "ارسال العرض الوظيفي"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields.selection,name:hr_recruitment_portal.selection__hr_recruitment_stage__state__show_portal
+msgid "Show Portal"
+msgstr "اظهار البوابة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__signature
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.app_order_portal_content
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.hr_applicant_view_form_inherit
+msgid "Signature"
+msgstr "التوقيع"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Signature is missing."
+msgstr "التوقيع مفقود."
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__signed_by
+msgid "Signed By"
+msgstr "وقع بواسطة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__signed_on
+msgid "Signed On"
+msgstr "وقع في"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "Stage"
+msgstr "مرحلة"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__stage_type_help
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_recruitment_stage__stage_type_help
+msgid "Stage Type"
+msgstr "نوع المرحلة"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"Tell us why you are refusing this Offer, this will help us improve our "
+"services."
+msgstr "أخبرنا عن سبب رفضك للعرض، فهذا سيساعدنا على تحسين خدماتنا."
+
+#. module: hr_recruitment_portal
+#: model:mail.template,subject:hr_recruitment_portal.declare_after_stage_template
+msgid "The Application {{ object.name }} Last Update"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/controllers/myaccount.py:0
+#: code:addons/hr_recruitment_portal/controllers/portal.py:0
+#, python-format
+msgid "The application is not in a state requiring applicant signature."
+msgstr "الطلب ليس في حالة تتطلب توقيع مقدم الطلب."
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+msgid "There are currently no Applications for your account."
+msgstr "لا يوجد حاليا أي تطبيقات لحسابك."
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.res_config_settings_view_form
+msgid "This Email For HR Department"
+msgstr "هذا البريد الإلكتروني لقسم الموارد البشرية"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.res_config_settings_view_form
+msgid "This Email For IT Department"
+msgstr "هذا البريد الإلكتروني لقسم تكنولوجيا المعلومات"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,help:hr_recruitment_portal.field_hr_applicant__welcome_message
+msgid "This text is included in the email sent to new users of the portal."
+msgstr "تم تضمين هذا النص في البريد الإلكتروني المرسل إلى المستخدمين الجدد للبوابة."
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.portal_my_applications
+msgid "Valid Until"
+msgstr "صالحة حتى"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Validate Offer"
+msgstr "التحقق من صحة العرض"
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__vals_test
+msgid "Vals_test"
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model:ir.model.fields,field_description:hr_recruitment_portal.field_hr_applicant__work_email
+msgid "Work Email"
+msgstr "البريد الإلكتروني للعمل"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,name:hr_recruitment_portal.work_policy_nda_mail_template_data
+msgid "Work Policy And NDA"
+msgstr "سياسة العمل و NDA"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/models/hr_applicant.py:0
+#, python-format
+msgid "You Must Fill The EXT First"
+msgstr "يجب عليك ملء الامتداد أولاً"
+
+#. module: hr_recruitment_portal
+#: code:addons/hr_recruitment_portal/models/hr_applicant.py:0
+#, python-format
+msgid "You Must Fill The Work Email First"
+msgstr "يجب عليك ملء البريد الإلكتروني للعمل أولاً"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,subject:hr_recruitment_portal.email_template_data_candidate_refuse
+msgid "Your Job Application: {{ object.job_id.name }}"
+msgstr "طلب الوظيفة الخاص بك: {{ object.job_id.name }}"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,subject:hr_recruitment_portal.accept_offer_mail_template
+#: model:mail.template,subject:hr_recruitment_portal.department_manager_mail_employee_hiring
+#: model:mail.template,subject:hr_recruitment_portal.it_mail_template_data_employee_hiring
+#: model:mail.template,subject:hr_recruitment_portal.mail_template_application_portal_account_invite
+#: model:mail.template,subject:hr_recruitment_portal.mail_template_data_employee_hiring
+#: model:mail.template,subject:hr_recruitment_portal.mail_template_data_job_offer_portal
+#: model:mail.template,subject:hr_recruitment_portal.mail_template_data_refused_job_offer_portal
+#: model:mail.template,subject:hr_recruitment_portal.work_policy_nda_mail_template_data
+msgid "Your account at {{ object.user_id.company_id.name }}"
+msgstr "حسابك في {{ object.user_id.company_id.name }}"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Your feedback..."
+msgstr "تعليقاتك..."
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid ""
+"Your job offer has\n"
+"                            been accepted."
+msgstr ""
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Your offer has been signed."
+msgstr "لقد تم التوقيع على العرض الخاص بك"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "Your offer is not in a state to be rejected."
+msgstr "Your offer is not in a state to be rejected."
+
+#. module: hr_recruitment_portal
+#: model:ir.actions.act_window,name:hr_recruitment_portal.att_test_cal_action
+#: model:ir.ui.menu,name:hr_recruitment_portal.att_test_cal_menu
+msgid "attendees"
+msgstr "الحاضرين"
+
+#. module: hr_recruitment_portal
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_portal.applicant_portal_template
+msgid "close"
+msgstr "غلق"
+
+#. module: hr_recruitment_portal
+#: model:mail.template,report_name:hr_recruitment_portal.accept_offer_mail_template
+#: model:mail.template,report_name:hr_recruitment_portal.mail_template_application_portal_account_invite
+#: model:mail.template,report_name:hr_recruitment_portal.mail_template_data_job_offer_portal
+msgid "{{ (object.name or '').replace('/','-') }}"
+msgstr ""

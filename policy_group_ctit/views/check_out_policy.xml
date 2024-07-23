@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="check_out_view_form" model="ir.ui.view">
+            <field name="name">check_out_view_form</field>
+            <field name="model">check.out.early</field>
+            <field name="arch" type="xml">
+                <form string="check_out_form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="check_out_rule" widget="many2many_tags"/>
+                            <field name="allow_sign_out"/>
+                        </group>
+                        <notebook>
+                            <page string="Check Out Policy">
+                                <field name="check_out_policy_ids" mode="tree,kanban">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="from_time"/>
+                                        <field name="to_time"/>
+                                        <field name="apply"/>
+                                        <field name="action"/>
+                                        <field name="amount"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="action_check_out" model="ir.actions.act_window">
+            <field name="name">Check Out Policy</field>
+            <field name="res_model">check.out.early</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!-- Late Attendance Policy Menus -->
+        <!--        <menuitem id="policy_group_main_menu" name="Policy Group"-->
+        <!--                  web_icon="policy_group_ctit,static/description/icon.png" sequence="10"/>-->
+        <menuitem id="menu_action_check_out"
+                  name="Check Out Policy"
+                  parent="policy_group_ctit.policy_group_main_menu"
+                  action="action_check_out"
+                  sequence="3"/>
+
+
+    </data>
+</odoo>

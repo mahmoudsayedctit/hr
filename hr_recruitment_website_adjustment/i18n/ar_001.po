@@ -1,0 +1,287 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_recruitment_website_adjustment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0-20221205\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-18 09:16+0000\n"
+"PO-Revision-Date: 2023-11-18 09:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_recruitment_website_adjustment
+#: code:addons/hr_recruitment_website_adjustment/models/hr_applicant.py:0
+#, python-format
+msgid "%s's Application"
+msgstr ""
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_index
+msgid ""
+"<i class=\"fa fa-fw fa-clock-o\" title=\"Publication date\" role=\"img\" "
+"aria-label=\"Publication date\"/>"
+msgstr ""
+"<i class=\"fa fa-fw fa-clock-o\" title=\"تاريخ النشر\" role=\"img\" "
+"aria-label=\"تاريخ النشر\"/>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid ""
+"<span attrs=\"{'invisible':[('salary_expected_extra','=',False)]}\">+</span>"
+msgstr ""
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Arabic Level</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">مستوي العربية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Arabic Name</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الاسم بالعربية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Birth Date</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">تاريخ الميلاد</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Degree</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الشهادة</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">En First Name</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الاسم الاول بالانجليزية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">En Last Name</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الاسم الاخير بالانجليزية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">En Second Name</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الاسم الثاني بالانجليزية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">English Level</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">مستوي الانجليزية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Expected Salary</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الراتب المتوقع</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Marital Status</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الحالة الاجتماعية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Nationality</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">الجنسية</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid ""
+"<span class=\"s_website_form_label_content\">Number Of Years Of Experience</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">عدد سنوات الخبرة</span>\n"
+"                            <span class=\"s_website_form_mark\">*</span>"
+
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model,name:hr_recruitment_website_adjustment.model_hr_applicant
+msgid "Applicant"
+msgstr "المتقدم للوظيفة "
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__ar_level
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_search_bis_adjust
+msgid "Arabic Level"
+msgstr "متسوي العربية"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__ar_name
+msgid "Arabic Name"
+msgstr "الاسم بالعربية"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid "Arabic Name here..."
+msgstr "الاسم العربي هنا..."
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__birthdate
+msgid "Birth Date"
+msgstr "تاريخ الميلاد"
+
+#. module: hr_recruitment_website_adjustment
+#. openerp-web
+#: code:addons/hr_recruitment_website_adjustment/static/src/js/website_hr_recruitment_editor.js:0
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+#, python-format
+msgid "Degree"
+msgstr "الشهادة"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__en_first_name
+msgid "En First Name"
+msgstr "الاسم الاول بالانجليزية"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__en_last_name
+msgid "En Last Name"
+msgstr "الاسم الاخير بالانجليزية"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__en_sec_name
+msgid "En Second Name"
+msgstr "الاسم الثاني بالانجليزية"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid "English First Name here..."
+msgstr "الاسم الاول بالانجليزية هنا..."
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid "English Last Name here..."
+msgstr "الاسم الاخير بالانجليزية هنا"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__en_level
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_search_bis_adjust
+msgid "English Level"
+msgstr "مستوي الانجليزية"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid "English Second Name here..."
+msgstr "الاسم الثاني بالانجليزية هنا"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid "Extra advantages..."
+msgstr "مزايا اضافية..."
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields.selection,name:hr_recruitment_website_adjustment.selection__hr_applicant__ar_level__high
+#: model:ir.model.fields.selection,name:hr_recruitment_website_adjustment.selection__hr_applicant__en_level__high
+msgid "High"
+msgstr "عالي"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields.selection,name:hr_recruitment_website_adjustment.selection__hr_applicant__ar_level__low
+#: model:ir.model.fields.selection,name:hr_recruitment_website_adjustment.selection__hr_applicant__en_level__low
+msgid "Low"
+msgstr "منخفض"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid "Married"
+msgstr "متزوج"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields.selection,name:hr_recruitment_website_adjustment.selection__hr_applicant__ar_level__medium
+#: model:ir.model.fields.selection,name:hr_recruitment_website_adjustment.selection__hr_applicant__en_level__medium
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.hr_applicant_view_form_adjust
+msgid "Motivations..."
+msgstr "الدوافع..."
+
+#. module: hr_recruitment_website_adjustment
+#. openerp-web
+#: code:addons/hr_recruitment_website_adjustment/static/src/js/website_hr_recruitment_editor.js:0
+#, python-format
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: hr_recruitment_website_adjustment
+#: model:ir.model.fields,field_description:hr_recruitment_website_adjustment.field_hr_applicant__experience_years_no
+msgid "Number Of Years Of Experience"
+msgstr "عدد سنوات الخبرة"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_apply_adjust
+msgid "Single"
+msgstr "أعزب"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.view_hr_job_form_adjust
+msgid "Website Description"
+msgstr "وصف الموقع"
+
+#. module: hr_recruitment_website_adjustment
+#: model_terms:ir.ui.view,arch_db:hr_recruitment_website_adjustment.website_hr_recruitment_index
+msgid "logo"
+msgstr "الشعار"

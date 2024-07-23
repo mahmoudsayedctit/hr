@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit Form View to Modify it -->
+        <record id="hr_applicant_view_form_adjust" model="ir.ui.view">
+            <field name="name">hr.applicant.form.adjust</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='availability']" position="after">
+                    <label for="en_level"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="en_level"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <label for="ar_level"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="ar_level"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <label for="experience_years_no"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="experience_years_no"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='email_from']" position="before">
+                    <label for="birthdate"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="birthdate"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='partner_name']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_name']" position="after">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="partner_name"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <label for="ar_name" class="oe_edit_only"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="ar_name" placeholder="Arabic Name here..."/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//label[@for='partner_name']" position="before">
+                    <label for="en_first_name" class="oe_edit_only"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="en_first_name" placeholder="English First Name here..."/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <label for="en_sec_name" class="oe_edit_only"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="en_sec_name" placeholder="English Second Name here..."/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <label for="en_last_name" class="oe_edit_only"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="en_last_name" placeholder="English Last Name here..."/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='email_from']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='email_from']" position="after">
+                    <label for="email_from"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="email_from" widget="email"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='partner_mobile']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_mobile']" position="after">
+                    <label for="partner_mobile"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="partner_mobile" widget="phone"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='type_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='type_id']" position="after">
+                    <label for="type_id"/>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <field name="type_id" placeholder="Degree"/>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//group/group[4]/div" position="replace">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:90%;">
+                                <div class="o_row">
+                                    <field name="salary_expected"/>
+                                    <span invisible="salary_expected_extra == False">+</span>
+                                    <field name="salary_expected_extra" placeholder="Extra advantages..."/>
+                                </div>
+                            </td>
+                            <td style="width:10%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+                <xpath expr="//field[@name='description']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='description']" position="after">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:95%;">
+                                <field name="description" placeholder="Motivations..."/>
+                            </td>
+                            <td style="width:5%;">
+                                <span>
+                                    <img style="width:20px;height:20px;"
+                                         src="/hr_recruitment_website_adjustment/static/description/website.png"
+                                         alt=" "/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </xpath>
+            </field>
+        </record>
+
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="hr_applicant_view_search_bis_adjust" model="ir.ui.view">
+            <field name="name">hr.applicant.view.search.adjust</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_search_bis"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="en_level"/>
+                    <field name="ar_level"/>
+                    <field name="experience_years_no"/>
+                    <field name="birthdate"/>
+                </xpath>
+                <xpath expr="//group" position="inside">
+                    <filter string="English Level" name="en_level_group" context="{'group_by': 'en_level'}"/>
+                    <filter string="Arabic Level" name="ar_level_group" context="{'group_by': 'ar_level'}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <function model="ir.model.fields" name="formbuilder_whitelist">
+            <value>hr.applicant</value>
+            <value eval="['description','email_from','partner_name','partner_phone','job_id','department_id', 'en_level','ar_level','experience_years_no', 'type_id', 'salary_expected','marital_status','country_id','birthdate','en_first_name','en_sec_name','en_last_name','ar_name','partner_mobile',]"/>
+        </function>
+
+    </data>
+</odoo>

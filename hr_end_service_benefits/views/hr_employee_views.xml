@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_hr_end_service_benefit_employee_action" model="ir.actions.act_window">
+            <field name="name">End Of Service Reward</field>
+            <field name="res_model">hr.end.service.benefit</field>
+            <!--<field name="view_type">form</field>-->
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_employee_id': [active_id], 'default_employee_id': active_id}</field>
+            <field name="domain">[('employee_id','=',active_id)]</field>
+        </record>
+
+        <record id="view_employee_end_service_benefits_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(hr_end_service_benefits.view_hr_end_service_benefit_employee_action)d" type="action"
+                            class="oe_stat_button" icon="fa-money" help="End Of Service Rewards"
+                            invisible="end_service_benefits_count == 0">
+                        <field string="ES Rewards" name="end_service_benefits_count" widget="statinfo"/>
+                    </button>
+                </xpath>
+                <xpath expr="//field[@name='coach_id']" position="before">
+                    <!--                    <group string="Hiring Date">-->
+                    <field name="hiring_date" required="True"/>
+                    <!--                    </group>-->
+                </xpath>
+                <xpath expr="//label[@for='private_street']" position="before">
+                    <field name="address_home_id"
+                           context="{'supplier': 1, 'default_supplier': 1, 'show_address': 1, 'default_type': 'private', 'form_view_ref': 'base.res_partner_view_form_private'}"
+                           options="{&quot;always_reload&quot;: True, &quot;highlight_first_line&quot;: True}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

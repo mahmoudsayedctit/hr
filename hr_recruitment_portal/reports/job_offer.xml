@@ -1,0 +1,698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_job_offer" model="report.paperformat">
+            <field name="name">Report Format</field>
+            <field name="default" eval="False"/>
+            <field name="disable_shrinking" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">5</field>
+            <field name="margin_bottom">5</field>
+            <field name="margin_left">5</field>
+            <field name="margin_right">5</field>
+            <field name="dpi">96</field>
+        </record>
+
+        <record id="job_offer_main_report_id" model="ir.actions.report">
+            <field name="name">Job Offer</field>
+            <field name="model">hr.applicant</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hr_recruitment_portal.job_offer_template_id</field>
+            <field name="report_file">hr_recruitment_portal.job_offer_template_id</field>
+            <field name="paperformat_id" ref="hr_recruitment_portal.paperformat_job_offer"/>
+            <field name="binding_model_id" ref="model_hr_applicant"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <template id="job_offer_template_id">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="hr_recruitment_portal.job_offer_report_template_main"/>
+                </t>
+            </t>
+        </template>
+        <template id="get_lang_temp">
+            <div class="article o_report_layout_standard" t-att-data-oe-model="o and o._name"
+                 t-att-data-oe-id="o and o.id" t-att-data-oe-lang="'en_US'">
+                <center t-if="doc.company_id.logo">
+                    <img t-att-src="image_data_uri(doc.company_id.logo)" style="height:135px;width:216px;"
+                         alt="Logo"/>
+                </center>
+                <!--                <br/>-->
+                <t t-raw="0"/>
+            </div>
+        </template>
+        <template id="job_offer_report_template_main">
+            <t t-call="hr_recruitment_portal.get_lang_temp">
+                <t t-set="doc" t-value="doc.sudo()"/>
+                <t t-set="ar_lang" t-value="'ar_001'"/>
+                <t t-set="ar_doc" t-value="doc.with_context(dict(doc._context,lang=ar_lang))"/>
+                <style>
+                    table.invoice_table {
+                    width: 100%;
+                    background-color: #ffffff;
+                    border-collapse: collapse;
+                    border-width: 1px;
+                    border-color: #000000;
+                    border-style: solid;
+                    color: #000000;
+                    padding:5px;
+                    margin-top:5px
+                    }
+                    table.invoice_table td, table.invoice_table th {
+                    border-width: 1px;
+                    border-color: #000000;
+                    border-style: solid;
+                    padding: 0px;
+                    padding:5px;
+                    }
+
+                    table.invoice_table thead {
+                    background-color: #eeeeec;
+                    padding:5px;
+                    }
+                    .dot {
+                    height: 6px;
+                    width: 6px;
+                    background-color: black;
+                    border-radius: 50%;
+                    display: inline-block;
+                    }
+                    td.1st_left_td {
+                    background-color:#CAC9C8 !important;
+                    border-left:0px !important;
+
+                    }
+                    td.1st_right_td {
+                    background-color:#CAC9C8 !important;
+                    border-right:0px !important;
+
+                    }
+
+
+                </style>
+                <div style="border-top:2px solid black;border-bottom:2px solid black;border-right:2px solid black;border-left:2px solid black;">
+                    <!--                    <br/>-->
+                    <table class="invoice_table" style="border-right:0px;border-left:0px;margin-top:0px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white;">
+                                <th colspan="2" class="text-center">
+                                    Job Offer
+                                </th>
+                                <th colspan="2" class="text-center">
+                                    عرض وظيفي
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border-bottom:0px;border-left:0px;background-color:#CAC9C8 !important;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Date
+                                </td>
+                                <td style="border-bottom:0px;width:30%" class="text-center">
+                                    <span t-esc="datetime.date.today()"/>
+                                </td>
+                                <td style="border-bottom:0px;width:30%" class="text-center">
+                                    <span t-esc="datetime.date.today()"/>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    التاريخ
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;border-bottom:0px;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Dear Mr./Ms:
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.partner_name"/>
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-esc="doc.translate_to_arabic(doc.partner_name)"/>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    عزيزي الأستاذ./ة:
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Point of Hire:
+                                </td>
+                                <td style="border-top:0px;width:30%" class="text-center">
+                                    <span t-field="doc.job_id"/>
+                                </td>
+                                <td style="border-top:0px;width:30%" class="text-center">
+                                    <span t-field="ar_doc.job_id"/>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    نقطة التوظيف :
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table style="width:100%;margin-top:10px;">
+                        <tr>
+                            <td class="text-left" style="padding-left:5px;">
+                                <span t-esc="doc.company_id.name"/> is pleased to offer you an employment
+                                opportunity that is in full compliance with the Saudi Arabian Labor Law, and aligned
+                                with the company's policies and procedures. You may find the details of the offer
+                                presented below.
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="invoice_table" style="border-right:0px;border-left:0px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white;">
+                                <th colspan="2" class="text-center">
+                                    Job Details
+                                </th>
+                                <th colspan="2" class="text-center">
+                                    تفاصيل الوظيفة
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border-bottom:0px;border-left:0px;background-color:#CAC9C8 !important;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Job Title
+                                </td>
+                                <td style="border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.job_id"/>
+                                </td>
+                                <td style="border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="ar_doc.job_id"/>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    المسمى الوظيفي
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;border-bottom:0px;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Department:
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.department_id"/>
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="ar_doc.department_id.name"/>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    القسم:
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-bottom:0px;border-left:0px;background-color:#CAC9C8 !important;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Work Location:
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.work_location"/>
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="ar_doc.work_location"/>
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    مكان العمل :
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Contract Status:
+                                </td>
+                                <td style="border-top:0px;width:30%" class="text-center">
+                                    <span t-field="doc.marital_status"/>
+                                </td>
+                                <td style="border-top:0px;width:30%" class="text-center">
+                                    <span t-esc="doc.marital_status == 'single' and 'أعزب' or (doc.marital_status == 'married' and 'متزوج' or doc.marital_status)"/>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right 1st_right_td" dir="rtl">
+                                    الحالة الاجتماعية :
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="invoice_table" style="border-right:0px;border-left:0px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white;">
+                                <th colspan="4" class="text-center">
+                                    Monthly Salary Details
+                                </th>
+                                <th colspan="4" class="text-center">
+                                    تفاصيل الراتب الشهري
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="currency" t-value="doc.company_id.currency_id"/>
+                            <tr>
+                                <td style="border-bottom:0px;border-left:0px;width:5%"
+                                    class="text-left">
+                                </td>
+                                <td style="border-bottom:0px;width:36%;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    Basic Salary
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;width:5%" class="text-center">
+                                    <span t-esc="currency.name"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;border-right:0px;width:8%"
+                                    class="text-center" colspan="2">
+                                    <span t-esc="'{}'.format('{:,.2f}'.format(doc.basic_salary))"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;width:5%" class="text-center">
+                                    <span t-esc="doc.translate_to_arabic(currency.currency_unit_label)"/>
+                                </td>
+                                <td style="border-bottom:0px;width:36%;background-color:#CAC9C8 !important;"
+                                    class="text-left" dir="rtl">
+                                    الراتب الأساسي
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;width:5%;"
+                                >
+                                </td>
+                            </tr>
+                            <tr t-if="doc.allowances_ids" t-foreach="doc.allowances_ids" t-as="allow">
+                                <td style="border-bottom:0px;border-left:0px;"
+                                    class="text-left">
+                                </td>
+                                <td style="border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    <span t-field="allow.allowance_id.name"/>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;" class="text-center">
+                                    <span t-esc="currency.name"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;border-right:0px;"
+                                    class="text-center" colspan="2">
+                                    <span t-esc="'{}'.format('{:,.2f}'.format(allow.total))"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;" class="text-center">
+                                    <span t-esc="doc.translate_to_arabic(currency.currency_unit_label)"/>
+                                </td>
+                                <td style="border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left" dir="rtl">
+                                    <span dir="rtl">
+                                        <span t-field="allow.allowance_id.ar_name"/>
+                                    </span>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;"
+                                >
+                                </td>
+                            </tr>
+                            <tr t-if="doc.employee_gosi">
+                                <td style="border-bottom:0px;border-left:0px;"
+                                    class="text-left">
+                                </td>
+                                <td style="border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    Gross Salary
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;" class="text-center">
+                                    <span t-esc="currency.name"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;border-right:0px;"
+                                    class="text-center" colspan="2">
+                                    <span t-esc="'{}'.format('{:,.2f}'.format(doc.employee_total_salary))"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;" class="text-center">
+                                    <span t-esc="doc.translate_to_arabic(currency.currency_unit_label)"/>
+                                </td>
+                                <td style="border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left" dir="rtl">
+                                    <span dir="rtl">
+                                        الراتب الإجمالي
+                                    </span>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;"
+                                >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom:0px;border-left:0px;"
+                                    class="text-left">
+                                </td>
+                                <td style="border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    Net Salary
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;" class="text-center">
+                                    <span t-esc="currency.name"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;border-right:0px;"
+                                    class="text-center" colspan="2">
+                                    <span t-esc="'{}'.format('{:,.2f}'.format(doc.employee_net_salary))"/>
+                                </td>
+                                <td style="border-bottom:0px;border-left:0px;" class="text-center">
+                                    <span t-esc="doc.translate_to_arabic(currency.currency_unit_label)"/>
+                                </td>
+                                <td style="border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left" dir="rtl">
+                                    <span dir="rtl">
+                                        الراتب الصافي
+                                    </span>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;"
+                                >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="invoice_table" style="border-right:0px;border-left:0px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white;">
+                                <th colspan="3" class="text-center">
+                                    Other Benefits And Allowances
+                                </th>
+                                <th colspan="3" class="text-center">
+                                    الإمتيازات و البدلات الأخرى
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border-bottom:0px;border-left:0px;width:20%;background-color:#CAC9C8 !important;"
+                                    class="text-left">
+                                    Annual Leave
+                                </td>
+                                <td style="border-bottom:0px;width:20%;"
+                                    class="text-right">
+                                    Days
+                                </td>
+                                <td style=""
+                                    class="text-center" colspan="2">
+                                    <span t-field="doc.annual_leave"/>
+                                </td>
+                                <td style="border-bottom:1px solid white;width:20%;"
+                                    class="text-left">
+                                    يوم
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;width:20%;background-color:#CAC9C8 !important;"
+                                    class="text-right"
+                                >
+                                    الأجازات السنوية
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom:0px;border-top:0px;border-left:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left">
+                                    Working Hours
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;"
+                                    class="text-left" colspan="2">
+                                    <span t-field="doc.work_hours"/>
+                                    Hours
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px solid white;"
+                                    class="text-right" colspan="2">
+                                    <span dir="rtl">
+                                        <span t-field="doc.work_hours"/>
+                                        ساعات
+                                    </span>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right"
+                                >
+                                    ساعات العمل
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom:0px;border-top:0px;border-left:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left">
+                                    Air Tickets Policy
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;"
+                                    class="text-left" colspan="2">
+                                    <span t-field="doc.air_tickets_policy"/>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px solid white;"
+                                    class="text-right" colspan="2">
+                                    <span t-field="doc.air_tickets_policy"/>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right"
+                                >
+                                    تذاكر السفر
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom:0px;border-top:0px;border-left:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left">
+                                    Ticket Routes
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;"
+                                    class="text-left" colspan="2">
+                                    <span t-field="doc.ticket_routes"/>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px solid white;"
+                                    class="text-right" colspan="2">
+                                    <span t-field="doc.ticket_routes"/>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right"
+                                >
+                                    طرق التذاكر
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-bottom:0px;border-top:0px;border-left:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left">
+                                    Medical Services
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;"
+                                    class="text-left" colspan="2">
+                                    <span t-field="doc.medical_services"/>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px solid white;"
+                                    class="text-right" colspan="2">
+                                    <span t-field="doc.medical_services"/>
+                                </td>
+                                <td style="border-bottom:0px;border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right"
+                                >
+                                    الخدمات الطبية
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;"
+                                    class="text-left">
+                                    Job Offer Validity
+                                </td>
+                                <td style="border-top:0px;"
+                                    class="text-left" colspan="2">
+                                    <span t-field="doc.job_offer_validity"/>
+                                    Days
+                                </td>
+                                <td style="border-top:0px solid white;"
+                                    class="text-right" colspan="2">
+                                    <span dir="rtl">
+                                        <span t-field="doc.job_offer_validity"/>
+                                        يوم
+                                    </span>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right"
+                                >
+                                    مدة انتهاء العرض
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="invoice_table" style="border-right:0px;border-left:0px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white;">
+                                <th colspan="2" class="text-center">
+                                    Contract Details
+                                </th>
+                                <th colspan="2" class="text-center">
+                                    تفاصيل العقد
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="border-bottom:0px;border-left:0px;background-color:#CAC9C8 !important;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Contract Type
+                                </td>
+                                <td style="border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.contract_type"/>
+                                </td>
+                                <td style="border-bottom:0px;width:30%" class="text-center">
+                                    <span t-esc="doc.contract_type == 'limited' and 'محدود' or (doc.contract_type == 'unlimited' and 'غير محدود' or doc.contract_type)"/>
+                                </td>
+                                <td style="border-bottom:0px;border-right:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    نوع العقد
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;border-bottom:0px;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Probation Period
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.probation_period"/>
+                                    Days
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span dir="rtl">
+                                        <span t-field="doc.probation_period"/>
+                                        يوم
+                                    </span>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    فترة التجربة
+                                </td>
+                            </tr>
+                            <tr t-if="doc.contract_period_year">
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;border-bottom:0px;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Contract Period
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.contract_period_year"/>
+                                    Years
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span dir="rtl">
+                                        <span t-field="doc.contract_period_year"/>
+                                        سنة
+                                    </span>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    مدة العقد
+                                </td>
+                            </tr>
+                            <tr t-if="doc.contract_period_month">
+                                <td style="border-top:0px;border-left:0px;background-color:#CAC9C8 !important;border-bottom:0px;width:20%"
+                                    class="text-left 1st_left_td">
+                                    Contract Period
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span t-field="doc.contract_period_month"/>
+                                    Months
+                                </td>
+                                <td style="border-top:0px;border-bottom:0px;width:30%" class="text-center">
+                                    <span dir="rtl">
+                                        <span t-field="doc.contract_period_month"/>
+                                        شهور
+                                    </span>
+                                </td>
+                                <td style="border-top:0px;border-right:0px;border-bottom:0px;background-color:#CAC9C8 !important;"
+                                    class="text-right">
+                                    مدة العقد
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="invoice_table" style="width:92%;margin-left:4%;font-size:13px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white">
+                                <th class="text-left" style="width:17%;border-right:0px;">
+                                    Recruitment Dep.
+                                </th>
+                                <th class="text-right" style="width:16%;border-left:0px;">
+                                    قسم التوظيف
+                                </th>
+                                <th class="text-left" style="width:17%;border-right:0px;">
+                                    General Manager
+                                </th>
+                                <th class="text-right" style="width:17%;border-left:0px;">
+                                    المدير العام
+                                </th>
+                                <th class="text-left" style="width:1%;border-right:0px;">
+                                    CEO
+                                </th>
+                                <th class="text-right" style="width:17%;border-left:0px;">
+                                    المدير التنفيذي
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="height:30px;">
+                                <td class="text-center" colspan="2"></td>
+                                <td class="text-center" colspan="2"></td>
+                                <td class="text-center" colspan="2"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="invoice_table" style="width:92%;margin-left:4%;font-size:13px;">
+                        <thead>
+                            <tr style="background-color:#92ABC6;color:white">
+                                <th class="text-left" style="width:18%;border-right:0px;">
+                                    Joining Date.
+                                </th>
+                                <th class="text-right" style="width:24%;border-left:0px;">
+                                    تاريخ مباشرة العمل
+                                </th>
+                                <th class="text-left" style="width:15%;border-right:0px;">
+                                    Applicant
+                                </th>
+                                <th class="text-right" style="width:15%;border-left:0px;">
+                                    المتقدم
+                                </th>
+                                <th class="text-left" style="width:15%;border-right:0px;">
+                                    Applicant
+                                </th>
+                                <th class="text-right" style="width:15%;border-left:0px;">
+                                    المتقدم
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center" colspan="2">
+                                    <span t-field="doc.join_date"/>
+                                </td>
+                                <td class="text-center" colspan="2"></td>
+                                <td class="text-center" colspan="2">
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="invoice_table" style="margin-top:0px;">
+                        <tr>
+                            <td class="text-center" style="width:20%;background-color:black;color:white">
+                                Remarks
+                            </td>
+                            <td class="text-center" style="width:60%">
+                                <span t-field="doc.offer_notes"/>
+                            </td>
+                            <td class="text-center" style="width:20%;background-color:black;color:white">
+                                ملاحظات
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="invoice_table"
+                           style="margin-top:0px;border-left:0px;border-top:0px;border-top:0px;border-bottom:0px;">
+                        <tr style="height:40px;">
+                            <td style="width:50%;border-left:0px;border-top:0px;border-bottom:0px;"
+                                class="text-left"></td>
+                            <td style="width:50%;border-right:0px;border-top:0px;border-bottom:0px;"
+                                class="text-right"></td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

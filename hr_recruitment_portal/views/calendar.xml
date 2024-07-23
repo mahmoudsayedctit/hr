@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- This Menu Item must have a parent and an action -->
+        <record id="att_test_cal_action" model="ir.actions.act_window">
+            <field name="name">attendees</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">calendar.attendee</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="att_test_cal_menu" name="attendees" parent="calendar.mail_menu_calendar" action="att_test_cal_action" sequence="100" />
+
+    </data>
+</odoo>

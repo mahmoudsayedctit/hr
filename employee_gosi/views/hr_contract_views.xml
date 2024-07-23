@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <record id="hr_contract_hour_price_view_form" model="ir.ui.view">
+            <field name="name">hr.contract.form</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//group[@name='top_info_left']" position="inside">
+                    <field name="age"/>
+                </xpath>
+                <xpath expr="//group[@name='salary_info']" position="inside">
+                    <group colspan="8">
+                        <group>
+                            <field name="employee_net_salary"/>
+                        </group>
+                        <group>
+
+                        </group>
+                    </group>
+                    <group colspan="8" col="8">
+                        <group>
+                            <field name="employee_gosi"/>
+                        </group>
+                        <group>
+                            <field name="gosi" invisible="employee_gosi == False"
+                                   class="oe_inline"/>
+                        </group>
+                        <group>
+                            <field name="saned" invisible="employee_gosi == False"
+                                   class="oe_inline"/>
+                        </group>
+                    </group>
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <record id="view_hr_allowance_form" model="ir.ui.view">
+            <field name="name">hr.allowance.form</field>
+            <field name="model">hr.allowance</field>
+            <field name="inherit_id" ref="hr_contract_allowances.view_hr_allowance_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//group" position="after">
+                    <group>
+                        <group>
+                            <field name="type"/>
+                        </group>
+                        <group>
+                            <field name="gosi_rate" invisible="type != 'housing'"/>
+                            <field name="saned_rate" invisible="type != 'housing'"/>
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

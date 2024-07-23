@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_recruitment.stage_job1" model="hr.recruitment.stage">
+            <field name="sequence">1</field>
+            <field name="is_initail_qualify" eval="True"/>
+            <field name="stage_type_help">is_initail_qualify</field>
+        </record>
+        <record id="hr_recruitment.stage_job2" model="hr.recruitment.stage">
+            <field name="sequence">2</field>
+            <field name="is_first_interview" eval="True"/>
+            <field name="stage_type_help">is_first_interview</field>
+        </record>
+        <record id="hr_recruitment.stage_job3" model="hr.recruitment.stage">
+            <field name="sequence">3</field>
+            <field name="is_second_interview" eval="True"/>
+            <field name="stage_type_help">is_second_interview</field>
+        </record>
+
+        <record id="hr_recruitment.stage_job4" model="hr.recruitment.stage">
+            <field name="sequence">4</field>
+            <field name="is_job_offer_state" eval="True"/>
+            <field name="stage_type_help">is_job_offer_state</field>
+            <field name="template_id" eval="ref('mail_template_data_job_offer_portal')"/>
+        </record>
+        <record model="hr.recruitment.stage" id="stage_job_accept">
+            <field name="name">Accepted</field>
+            <field name="is_accept_state" eval="True"/>
+            <field name="stage_type_help">is_accept_state</field>
+            <field name="sequence">5</field>
+        </record>
+        <record model="hr.recruitment.stage" id="stage_job_reject">
+            <field name="name">Rejected</field>
+            <field name="is_reject_state" eval="True"/>
+            <field name="stage_type_help">is_reject_state</field>
+            <field name="sequence">6</field>
+        </record>
+        <record model="hr.recruitment.stage" id="stage_job_expire">
+            <field name="name">Expired</field>
+            <field name="is_expire_state" eval="True"/>
+            <field name="stage_type_help">is_expire_state</field>
+            <field name="sequence">7</field>
+        </record>
+    </data>
+</odoo>

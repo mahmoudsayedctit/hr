@@ -1,0 +1,369 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hr_contract_allowances
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0-20221205\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-09-30 11:59+0000\n"
+"PO-Revision-Date: 2023-09-30 11:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: hr_contract_allowances
+
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: hr_contract_allowances
+#: model:ir.model,name:hr_contract_allowances.model_hr_allowance
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__allowance_id
+msgid "Allowance"
+msgstr "البدل"
+
+#. module: hr_contract_allowances
+#: code:addons/hr_contract_allowances/models/hr_contract.py:0
+#: model:ir.model.constraint,message:hr_contract_allowances.constraint_hr_allowance_unique_code
+#, python-format
+msgid "Allowance Code must be unique!"
+msgstr "يجب أن يكون رمز البدل فريدًا!"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__name
+msgid "Allowance Name"
+msgstr "اسم البدل"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__allowance_type
+msgid "Allowance Type"
+msgstr "نوع البدل"
+
+#. module: hr_contract_allowances
+#: model:ir.actions.act_window,name:hr_contract_allowances.action_hr_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract__allowances_ids
+#: model:ir.ui.menu,name:hr_contract_allowances.hr_menu_allowances
+msgid "Allowances"
+msgstr "البدلات"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract__allowances_amount
+msgid "Allowances Amount"
+msgstr "مبلغ البدلات"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__amount
+
+#: model:ir.model.fields.selection,name:hr_contract_allowances.selection__hr_contract_allowance_line__allowance_type__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: hr_contract_allowances
+#: model_terms:ir.actions.act_window,help:hr_contract_allowances.action_hr_allowances
+msgid "Click to add new allowance type"
+msgstr "انقر لإضافة نوع بدل جديد"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__code
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__contract_id
+msgid "Contract"
+msgstr "العقد"
+
+#. module: hr_contract_allowances
+#: model:ir.model,name:hr_contract_allowances.model_hr_contract_allowance_line
+msgid "Contract Allowance Line"
+msgstr "سطر بدل العقد"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__create_uid
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__create_date
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__display_name
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: hr_contract_allowances
+#: model:ir.model,name:hr_contract_allowances.model_hr_contract
+msgid "Employee Contract"
+msgstr "عقد الموظف"
+
+#. module: hr_contract_allowances
+#: code:addons/hr_contract_allowances/models/hr_contract.py:0
+#, python-format
+msgid "Employee Must Have Only One Running Contract"
+msgstr "يجب أن يكون لدى الموظف عقد واحد فقط ساري المفعول"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة رائعة مثل fa-tasks"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__has_message
+msgid "Has Message"
+msgstr "له رسالة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__id
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_needaction
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_unread
+
+msgid "If checked, new messages require your attention."
+msgstr "إذا تم تحديدها، فإن الرسائل الجديدة تتطلب انتباهك."
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_has_error
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا تم تحديده، فإن بعض الرسائل لديها خطأ في التسليم."
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance____last_update
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line____last_update
+msgid "Last Modified on"
+msgstr "آخر تعديل في"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__write_uid
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__write_date
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__write_date
+
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "المرفق الرئيسي"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract__employee_total_salary
+
+msgid "Gross Salary "
+msgstr "إجمالي الراتب"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__message_unread_counter
+msgid "Number of unread messages"
+msgstr "عدد الرسائل غير المقروءة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__percent
+#: model:ir.model.fields.selection,name:hr_contract_allowances.selection__hr_contract_allowance_line__allowance_type__percent
+msgid "Percentage"
+msgstr "النسبة المئوية"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل القصيرة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract__structure_id
+msgid "Salary Structure"
+msgstr "هيكلة الراتب"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"المتأخرة: تاريخ الاستحقاق مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"المخططة: الأنشطة المستقبلية"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_contract_allowance_line__total
+#: model_terms:ir.ui.view,arch_db:hr_contract_allowances.hr_contract_hour_price_view_form
+msgid "Total"
+msgstr "المجموع"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع نشاط الاستثناء المسجل."
+
+#. module: hr_contract_allowances
+#: model_terms:ir.ui.view,arch_db:hr_contract_allowances.view_hr_allowance_form
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_unread
+msgid "Unread Messages"
+msgstr "الرسائل غير المقروءة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "عداد الرسائل غير المقروءة"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,field_description:hr_contract_allowances.field_hr_allowance__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: hr_contract_allowances
+#: model:ir.model.fields,help:hr_contract_allowances.field_hr_allowance__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: hr_contract_allowances
+#: code:addons/hr_contract_allowances/models/hr_contract.py:0
+#, python-format
+msgid "You can not delete that allowance is it used in employee contracts"
+msgstr "لا يمكنك حذف هذا البدل لأنه مستخدم في عقود الموظفين"
+
+#. module: hr_contract_allowances
+#: model_terms:ir.ui.view,arch_db:hr_contract_allowances.view_hr_allowance_form
+msgid "e.g. Retail"
+msgstr "مثلا: البيع بالتجزئة"

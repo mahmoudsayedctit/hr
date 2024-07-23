@@ -1,0 +1,26 @@
+
+.o_base_settings .o_setting_container .settings_tab{background: #D7E4E2 !important;}
+.o_base_settings .o_setting_container .settings_tab .selected{background-color: #80646C !important;}
+.o_base_settings .o_setting_container .settings_tab .tab{color:#000000 !important;}
+.o_base_settings .o_setting_container .settings_tab .icon{width: 30px !important;}
+.o_base_settings .o_setting_container .settings_tab .tab.selected {color: white !important;}
+
+
+.button {
+                height: 100px;
+                width: 100px;
+                padding-top: 20px !important;
+                border-radius: 50%;
+//                 border: 5px solid #3D9EFE;
+//                 border: 7px solid #955076;
+                border: 7px solid #009688;
+                vertical-align:middle !important;
+                text-align:center !important;
+                font-size:80px;
+                color:#9FA6AD;
+}
+
+.ctit_saas_base_video video {
+  width: 1000px;
+  height: 480px;
+}

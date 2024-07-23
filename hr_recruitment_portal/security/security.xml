@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+
+        <record id="can_edit_application_after_create_employee" model="res.groups">
+            <field name="name">Can Edit Application After Create Employee</field>
+            <field name="users" eval="[(4, ref('base.user_root')),(4, ref('base.user_admin')),]"/>
+        </record>
+
+
+    </data>
+</odoo>

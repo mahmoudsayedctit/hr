@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* employee_gosi
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0-20221205\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-22 12:41+0000\n"
+"PO-Revision-Date: 2023-11-22 12:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_contract__age
+msgid "Age"
+msgstr "العمر"
+
+#. module: employee_gosi
+#: model:ir.model,name:employee_gosi.model_hr_allowance
+msgid "Allowance"
+msgstr "البدل"
+
+#. module: employee_gosi
+#: model:ir.model,name:employee_gosi.model_hr_contract
+msgid "Employee Contract"
+msgstr "عقد الموظف"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_contract__employee_gosi
+msgid "Employee Gosi"
+msgstr "التأمينات ألاجتماعية للموظف"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_contract__gosi
+msgid "Gosi"
+msgstr "التأمينات ألاجتماعية"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_allowance__gosi_rate
+msgid "Gosi Rate"
+msgstr "معدل التأمينات ألاجتماعية"
+
+#. module: employee_gosi
+#: model:ir.model.fields.selection,name:employee_gosi.selection__hr_allowance__type__housing
+msgid "Housing"
+msgstr "السكن"
+
+#. module: employee_gosi
+#: model:ir.model.fields.selection,name:employee_gosi.selection__hr_allowance__type__mobile
+msgid "Mobile"
+msgstr "المحمول"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_contract__employee_net_salary
+msgid "Net Salary"
+msgstr "صافي الراتب"
+
+#. module: employee_gosi
+#: model:ir.model.fields.selection,name:employee_gosi.selection__hr_allowance__type__other
+msgid "Other"
+msgstr "اخري"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_allowance__saned_rate
+msgid "SANED Rate"
+msgstr "معدل سنيد"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_contract__saned
+msgid "Saned"
+msgstr "سنيد"
+
+#. module: employee_gosi
+#: model:ir.model.fields.selection,name:employee_gosi.selection__hr_allowance__type__transportation
+msgid "Transportation"
+msgstr "المواصلات"
+
+#. module: employee_gosi
+#: model:ir.model.fields,field_description:employee_gosi.field_hr_allowance__type
+msgid "Type"
+msgstr "النوع"

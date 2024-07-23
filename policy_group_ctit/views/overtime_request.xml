@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="overtime_request_form_view" model="ir.ui.view">
+            <field name="name">overtime.request.form</field>
+            <field name="model">overtime.request</field>
+            <field name="arch" type="xml">
+                <form string="Overtime Request">
+                    <header>
+                        <button name="action_approve" type="object" class="oe_highlight" invisible="state != 'draft'"
+                                string="Approve"/>
+                        <button name="get_attendances" type="object" invisible="state != 'draft'" string="Get Attendances"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"  readonly="state != 'draft'"/>
+                                <field name="start_date"  readonly="state != 'draft'"/>
+                                <field name="end_date"  readonly="state != 'draft'"/>
+                            </group>
+                            <group>
+                                <field name="department_id"/>
+                                <field name="department_manager_id"/>
+                                <field name="working_days_id"/>
+                                <field name="days_off_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="sessions" string="Sessions">
+                                <field name="request_lines">
+                                    <tree editable="bottom">
+                                        <field name="date_from"/>
+                                        <field name="date_to"/>
+                                        <field name="compensation"/>
+                                        <field name="day_type"/>
+                                        <field name="emp_hours"/>
+                                        <field name="hour_type"/>
+                                        <field name="manager_hours"  readonly="parent.state != 'draft'"/>
+                                        <field name="rate"/>
+                                        <field name="total" force_save="1" sum="Total"/>
+                                        <field name="is_manager_approved"/>
+                                        <button name="action_refuse" style="background-color:#F97F7F;color:white" type="object" string="Refuse"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="overtime_request_tree_view" model="ir.ui.view">
+            <field name="name">overtime.request.tree</field>
+            <field name="model">overtime.request</field>
+            <field name="arch" type="xml">
+                <tree string="Overtime Request">
+                    <field name="employee_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="overtime_request_search_view" model="ir.ui.view">
+            <field name="name">overtime.request.search</field>
+            <field name="model">overtime.request</field>
+            <field name="arch" type="xml">
+                <search string="Overtime Request">
+                    <field name="employee_id"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Employee" name="employee_id" domain="[]"
+                                context="{'group_by':'employee_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="overtime_request_act_window" model="ir.actions.act_window">
+            <field name="name">Overtime Request</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">overtime.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Overtime Request.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Overtime Request" id="overtime_request_menu" parent="overtime_category"
+                  action="overtime_request_act_window" sequence="3"/>
+
+    </data>
+</odoo>

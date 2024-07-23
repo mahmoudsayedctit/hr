@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.hr.recruitment</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="75" />
+            <field name="inherit_id" ref="hr_recruitment.res_config_settings_view_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//block[@name='recruitment_process_div']" position="after">
+                    <h2>Departments Emails Configuration</h2>
+                    <div class="row mt16 o_settings_container" name="online_posting_setting_container">
+                        <div class="col-12 col-lg-6 o_setting_box" id="publish_available_jobs_setting">
+                            <div class="o_setting_right_pane">
+                                <label for="it_department_email" string="IT Department Email" />
+                                <div>
+                                    <field name="it_department_email" />
+                                </div>
+                                <div class="text-muted">
+                                    This Email For IT Department
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="hr_mail_conf">
+                            <div class="o_setting_right_pane">
+                                <label for="hr_department_email" string="HR Department Email" />
+                                <div>
+                                    <field name="hr_department_email" />
+                                </div>
+                                <div class="text-muted">
+                                    This Email For HR Department
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

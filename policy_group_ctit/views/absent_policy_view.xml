@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="absent_policy_form_view" model="ir.ui.view">
+            <field name="name">absent.policy.form</field>
+            <field name="model">absent.policy</field>
+            <field name="arch" type="xml">
+                <form string="Absent Policy">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Policy Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="emp_absent_rules" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="absent_rulers" string="Absent Rulers">
+                                <field name="absent_rulers_line">
+                                    <tree editable="bottom">
+                                        <field name="apply_when" width="25%"/>
+                                        <field name="action" width="25%"/>
+                                        <field name="amount" width="25%"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="absent_policy_tree_view" model="ir.ui.view">
+            <field name="name">absent.policy.tree</field>
+            <field name="model">absent.policy</field>
+            <field name="arch" type="xml">
+                <tree string="Absent Policy">
+                    <field name="name"/>
+                    <field name="emp_absent_rules" widget="many2many_tags"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="absent_policy_search_view" model="ir.ui.view">
+            <field name="name">absent.policy.search</field>
+            <field name="model">absent.policy</field>
+            <field name="arch" type="xml">
+                <search string="Absent Policy">
+                    <field name="name"/>
+                    <field name="emp_absent_rules"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Employee Absent Rulers" name="emp_absent_rules" domain="[]"
+                                context="{'group_by':'emp_absent_rules'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="absent_policy_act_window" model="ir.actions.act_window">
+            <field name="name">Absent Policy</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">absent.policy</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Absent Policy.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Absent Policy" id="absent_policy_menu" parent="policy_group_main_menu"
+                  action="absent_policy_act_window" sequence="2"/>
+
+    </data>
+</odoo>
