@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="structure_type_shift_attendance"
+                model="hr.payroll.structure.type">
+            <field name="name">Shift Attendance</field>
+            <field name="country_id" eval="False"/>
+        </record>
+
+        <record id="work_entry_type_shift_overtime"
+                model="hr.work.entry.type">
+            <field name="name">Shift Overtime</field>
+            <field name="code">SHOT</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="work_entry_type_shift_late"
+                model="hr.work.entry.type">
+            <field name="name">Shift Late</field>
+            <field name="code">SHLA</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="work_entry_type_shift_abs"
+                model="hr.work.entry.type">
+            <field name="name">Shift Absence</field>
+            <field name="code">SHABS</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="work_entry_type_shift_penalties"
+                model="hr.work.entry.type">
+            <field name="name">Shift Penalties</field>
+            <field name="code">SHPE</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
+        <record id="structure_shift_attendance" model="hr.payroll.structure">
+            <field name="name">Shift Attendance Salary Structure</field>
+            <field name="type_id"
+                   ref="shift_policy_group_ctit.structure_type_shift_attendance"/>
+            <field name="country_id" eval="False"/>
+            <field name="unpaid_work_entry_type_ids"
+                   eval="[
+                   (4, ref('shift_policy_group_ctit.work_entry_type_shift_overtime')),
+                   (4, ref('shift_policy_group_ctit.work_entry_type_shift_late')),
+                   (4, ref('shift_policy_group_ctit.work_entry_type_shift_abs')),
+                   (4, ref('shift_policy_group_ctit.work_entry_type_shift_penalties')),
+                   ]"/>
+        </record>
+
+        <record id="shift_policy_group_ctit.structure_type_shift_attendance"
+                model="hr.payroll.structure.type">
+            <field name="default_struct_id" ref="shift_policy_group_ctit.structure_shift_attendance"/>
+        </record>
+
+
+        <record id="hr_salary_rule_shift_overtime" model="hr.salary.rule">
+            <field name="code">SHOVT</field>
+            <field name="name">Shift Overtime</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="struct_id"
+                   ref="shift_policy_group_ctit.structure_shift_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHOT').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="30"/>
+            <field name="note">Over time</field>
+        </record>
+
+        <record id="hr_salary_rule_shift_late" model="hr.salary.rule">
+            <field name="code">SHLATE</field>
+            <field name="name">Shift Late In</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="shift_policy_group_ctit.structure_shift_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHLA').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="35"/>
+            <field name="note">deduction of late in</field>
+        </record>
+
+        <record id="hr_salary_rule_shift_abs" model="hr.salary.rule">
+            <field name="code">SHABS</field>
+            <field name="name">Shift Absence</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="shift_policy_group_ctit.structure_shift_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHABS').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="40"/>
+            <field name="note">deduction of absence</field>
+        </record>
+
+        <record id="hr_salary_rule_shift_penalties" model="hr.salary.rule">
+            <field name="code">SHPENALT</field>
+            <field name="name">Shift Penalties</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="shift_policy_group_ctit.structure_shift_attendance"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHPE').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="45"/>
+            <field name="note">deduction of Penalties</field>
+        </record>
+
+    </data>
+</odoo>

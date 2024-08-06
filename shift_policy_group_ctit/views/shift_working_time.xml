@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="shift_time_wizard_form_view" model="ir.ui.view">
+            <field name="name">shift.time.wizard.form.view</field>
+            <field name="model">shift.time.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Get Attendance data">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="month"/>
+                            </group>
+                            <group>
+                            </group>
+
+                        </group>
+                        <group>
+                            <group>
+                                <field name="work_from" widget="float_time"/>
+                            </group>
+                            <group>
+                                <field name="work_to" widget="float_time"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="create_shift_lines" string="Create Shift Lines" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_shift_time_wizard" model="ir.actions.act_window">
+            <field name="name">Create Shift Lines</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shift.time.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="shift_time_wizard_form_view"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_shift_time_form" model="ir.ui.view">
+            <field name="name">shift.time.form</field>
+            <field name="model">shift.working.time</field>
+            <field name="arch" type="xml">
+                <form string="Shift Working Time">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="month" force_save="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="department_ids" widget="many2many_tags"/>
+                            <field name="employee_ids" widget="many2many_tags"/>
+                            <field name="sequence"/>
+                            <field name="limit_after" widget="float_time"/>
+                            <field name="limit_before" widget="float_time"/>
+                        </group>
+
+                        <group>
+                            <group>
+                                <field name="average_hour" widget="float_time"/>
+                                <field name="tz_offset" invisible="1"/>
+                                <field name="tz" widget="timezone_mismatch"
+                                       options="{'tz_offset_field': 'tz_offset', 'mismatch_title': 'Timezone Mismatch : This timezone is different from that of your browser.\nPlease, be mindful of this when setting the working hours or the time off.'}"/>
+                            </group>
+
+                            <group>
+                                <label for="full_time" string="Full Time"/>
+                                <div class="o_row">
+                                    <field name="full_time" nolabel="1"/>
+                                    <span>hours/week</span>
+                                </div>
+                                <label for="work_time_rate" string="Work Time Rate"/>
+                                <div class="o_row">
+                                    <field name="work_time_rate" nolabel="1"/>
+                                    <span>day/month</span>
+                                </div>
+                            </group>
+                        </group>
+                        <button name="%(shift_policy_group_ctit.action_shift_time_wizard)d" type="action" string="Create Shift Lines" class="oe_highlight"/>
+                        <notebook>
+                            <page string="Working Hours" name="Working Hours">
+                                <field name="working_hours_ids">
+                                    <tree editable="bottom">
+                                        <field name="day" width="14%"/>
+                                        <field name="day_of_week" width="14%"/>
+                                        <field name="day_period" width="14%"/>
+                                        <field name="work_from" width="14%" widget="float_time"/>
+                                        <field name="work_to" width="14%" widget="float_time"/>
+                                        <field name="is_broken" width="14%"/>
+                                        <field name="start_from" optional="hide"/>
+                                        <field name="end_to" optional="hide"/>
+                                        <field name="work_entry_type_id" width="14%"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_shift_time_list" model="ir.ui.view">
+            <field name="name">shift.time.list</field>
+            <field name="model">shift.working.time</field>
+            <field eval="8" name="priority"/>
+            <field name="arch" type="xml">
+                <tree string="Shift Working Time">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="open_view_shift_time_form" model="ir.actions.act_window">
+            <field name="name">Shift Working Time</field>
+            <field name="res_model">shift.working.time</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem
+                id="shift_time_main_menu"
+                name="Shifts"
+                parent="hr.menu_hr_root"
+                sequence="14"/>
+
+        <menuitem
+                id="menu_view_shift_time_form"
+                name="Shift Time"
+                action="open_view_shift_time_form"
+                parent="shift_time_main_menu"
+                sequence="1"/>
+
+
+    </data>
+</odoo>

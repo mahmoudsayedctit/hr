@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="penalties_deduction_policy_form_view" model="ir.ui.view">
+            <field name="name">shift.penalties.deduction.form</field>
+            <field name="model">shift.penalties.deduction</field>
+            <field name="arch" type="xml">
+                <form string="Penalties Deduction">
+                    <header>
+                        <button name="action_approve" type="object" class="oe_highlight" invisible="state != 'draft'"
+                                string="Approve"/>
+                        <button name="action_cancel" type="object" invisible="state != 'draft'" string="Cancel"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"  readonly="state != 'draft'"/>
+                                <field name="date" readonly="state != 'draft'"/>
+                            </group>
+                            <group>
+                                <field name="penalties_id" readonly="state != 'draft'"/>
+                                <field name="action" readonly="state != 'draft'"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="description" string="Description">
+                                <field name="description" placeholder="Description Penalties" readonly="state != 'draft'"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="penalties_deduction_policy_tree_view" model="ir.ui.view">
+            <field name="name">shift.penalties.deduction.tree</field>
+            <field name="model">shift.penalties.deduction</field>
+            <field name="arch" type="xml">
+                <tree string="Penalties Deduction">
+                    <field name="employee_id"/>
+                    <field name="penalties_id"/>
+                    <field name="action"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="penalties_deduction_policy_search_view" model="ir.ui.view">
+            <field name="name">shift.penalties.deduction.search</field>
+            <field name="model">shift.penalties.deduction</field>
+            <field name="arch" type="xml">
+                <search string="Penalties Deduction">
+                    <field name="employee_id"/>
+                    <field name="penalties_id"/>
+                    <field name="action"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                    <filter string="Draft" name="by_draft" domain="[('state','=','draft')]"/>
+                    <filter string="Approved" name="by_approved" domain="[('state','=','approved')]"/>
+                    <filter string="Canceled" name="by_cancel" domain="[('state','=','cancel')]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Employee" name="employee_id" domain="[]"
+                                context="{'group_by':'employee_id'}"/>
+                        <filter string="Penalties" name="penalties_id" domain="[]"
+                                context="{'group_by':'penalties_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="penalties_deduction_policy_act_window" model="ir.actions.act_window">
+            <field name="name">Penalties</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shift.penalties.deduction</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Penalties.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Penalties" id="penalties_deduction_policy_menu" parent="shift_penalties_policies_category"
+                  sequence="2" action="penalties_deduction_policy_act_window"/>
+
+    </data>
+</odoo>

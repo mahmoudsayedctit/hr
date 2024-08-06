@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="attendance_report_wizard_form_view" model="ir.ui.view">
+            <field name="name">shift.attendance.report.form.view</field>
+            <field name="model">shift.attendance.report</field>
+            <field name="arch" type="xml">
+                <form string="Get Attendance data">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                            </group>
+                            <group>
+                            </group>
+
+                        </group>
+                        <group>
+                            <group>
+                                <field name="date_from"/>
+                            </group>
+                            <group>
+                                <field name="date_to"/>
+                            </group>
+
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="get_attendance_report" string="Get Attendance Data" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        <record id="action_get_att_data" model="ir.actions.act_window">
+            <field name="name">Get Attendance data</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shift.attendance.report</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="attendance_report_wizard_form_view"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="attendance_sheet_report_tree_view" model="ir.ui.view">
+            <field name="name">shift.attendance.report.line.tree</field>
+            <field name="model">shift.attendance.report.line</field>
+            <field name="arch" type="xml">
+                <tree create="0" edit="0" js_class="wiz_create_shift_button">
+                    <field name="employee_id" optional="show"/>
+                    <field name="date" optional="show"/>
+                    <field name="day" string="Day" optional="show"/>
+                    <field name="status" optional="show"/>
+                    <field name="pl_sign_in" widget="float_time" optional="show"/>
+                    <field name="max_sign_in" widget="float_time" optional="show"/>
+                    <field name="ac_sign_in" widget="float_time" sum="Total" optional="hide"/>
+                    <field name="ac_sign_out" widget="float_time" sum="Total" optional="hide"/>
+                    <field name="is_late"/>
+                    <field name="early_overtime" widget="float_time" sum="Total" optional="show"/>
+                    <field name="late_in" widget="float_time" sum="Total" optional="show"/>
+                    <field name="rule_name"/>
+                    <field name="pl_sign_out" widget="float_time" optional="show"/>
+                    <field name="pl_worked_hours" widget="float_time" optional="show"/>
+                    <field name="worked_hours" widget="float_time" sum="Total" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="attendance_sheet_report_search_view" model="ir.ui.view">
+            <field name="name">shift.attendance.report.line.search</field>
+            <field name="model">shift.attendance.report.line</field>
+            <field name="arch" type="xml">
+                <search string="Attendance Report">
+                    <field name="employee_id" optional="show"/>
+                    <field name="date" optional="show"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Employee" name="employee_id" domain="[]"
+                                context="{'group_by':'employee_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="shift_attendance_sheet_report_act_window" model="ir.actions.act_window">
+            <field name="name">Attendance Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shift.attendance.report.line</field>
+            <field name="view_mode">tree</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Attendance Report.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Reporting" id="attendance_sheet_report_categ" parent="shift_policy_group_main_menu" sequence="10"/>
+        <menuitem name="Shift Attendance Report" id="attendance_sheet_report_menu" parent="attendance_sheet_report_categ"
+                  action="shift_attendance_sheet_report_act_window" sequence="1"/>
+    </data>
+</odoo>

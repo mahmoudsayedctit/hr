@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="overtime_days_off_form_view" model="ir.ui.view">
+            <field name="name">shift.overtime.days.off.form</field>
+            <field name="model">shift.overtime.days.off</field>
+            <field name="arch" type="xml">
+                <form string="Overtime Days Off">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="emp_rules" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="rules" string="Overtime Rules">
+                                <field name="overtime_leave_rules">
+                                    <tree editable="bottom">
+                                        <field name="compensation" width="25%;"/>
+                                        <field name="day_type" width="25%;"/>
+                                        <field name="rate_per" width="25%;"/>
+                                        <field name="rate" width="25%;"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="overtime_days_off_tree_view" model="ir.ui.view">
+            <field name="name">shift.overtime.days.off.tree</field>
+            <field name="model">shift.overtime.days.off</field>
+            <field name="arch" type="xml">
+                <tree string="Overtime Days Off">
+                    <field name="name"/>
+                    <field name="emp_rules"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="overtime_days_off_search_view" model="ir.ui.view">
+            <field name="name">shift.overtime.days.off.search</field>
+            <field name="model">shift.overtime.days.off</field>
+            <field name="arch" type="xml">
+                <search string="Overtime Days Off">
+                    <group expand="1" string="Group By">
+                        <filter string="Employee Rules" name="emp_rules" domain="[]"
+                                context="{'group_by':'emp_rules'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="overtime_days_off_act_window" model="ir.actions.act_window">
+            <field name="name">Overtime Days Off</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shift.overtime.days.off</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Overtime Days Off.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Overtime Days Off" id="overtime_days_off_menu" parent="shift_overtime_category"
+                  action="overtime_days_off_act_window" sequence="2"/>
+
+    </data>
+</odoo>
