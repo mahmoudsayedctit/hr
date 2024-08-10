@@ -11,6 +11,8 @@ class ShiftAttendanceLines(models.Model):
     number = fields.Char(string='No Of Days', )
     code = fields.Char(string='Code', related='work_entry_type_id.code')
     amount = fields.Float(string='Value', )
+    edit_amount = fields.Float(string='Edit Value', store=True)
+
 
 
 class HrPayslip(models.Model):
@@ -20,14 +22,14 @@ class HrPayslip(models.Model):
                                          string='Shift Attendance Lines')
 
 
-    def set_approved_overtime_lines(self):
+    def set_approved_shift_overtime_lines(self):
         for rec in self:
             work_entry_obj = self.env['hr.work.entry.type']
             overtime_work_entry = work_entry_obj.search([('code', '=', 'SHOT')])
             if not overtime_work_entry:
                 raise ValidationError(_(
                     'Please Add Work Entry Type For Attendance Sheet Overtime With Code SHOT'))
-            attendance_line_ids = self.env["shift.attendance.lines"]
+            attendance_line_ids = rec.shift_attendance_line_ids
             approved_requests = self.env['shift.overtime.request'].search([
                 '&', '&', '&', ('state', '=', 'approved'),
                 ('employee_id', '=', rec.employee_id.id),
@@ -56,18 +58,18 @@ class HrPayslip(models.Model):
                 attendance_line_ids.create(overtime_line)
 
 
-    def get_late_amount(self):
+    def get_shift_late_amount(self):
         for rec in self:
             work_entry_obj = self.env['hr.work.entry.type']
             late_in_work_entry = work_entry_obj.search([('code', '=', 'SHLA')])
             if not late_in_work_entry:
                 raise ValidationError(_(
                     'Please Add Work Entry Type For Attendance Sheet Overtime With Code SHLA'))
-            attendance_line_ids = self.env["shift.attendance.lines"]
+            attendance_line_ids = rec.shift_attendance_line_ids
             emp = rec.employee_id
             from_date = rec.date_from
             to_date = rec.date_to
-            late_amount, late_dayes = emp.contract_id.get_attendances(emp=emp, from_date=from_date, to_date=to_date)
+            late_amount, late_dayes = emp.contract_id.get_shift_attendances(emp=emp, from_date=from_date, to_date=to_date)
             if late_amount and late_dayes:
                 late_line = {
                     'name': "Late In",
@@ -82,7 +84,39 @@ class HrPayslip(models.Model):
                 else:
                     attendance_line_ids.create(late_line)
 
-    def get_abs_amount(self):
+    def get_shift_check_out_amount(self):
+        for rec in self:
+            work_entry_obj = self.env['hr.work.entry.type']
+            check_out_work_entry = work_entry_obj.search([('code', '=', 'SHCHO')])
+            if not check_out_work_entry:
+                raise ValidationError(_(
+                    'Please Add Work Entry Type For Attendance Sheet Overtime With Code SHCHO'))
+            attendance_line_ids = rec.shift_attendance_line_ids
+            check_out_line = attendance_line_ids.filtered(lambda l: l.code == 'SHCHO')
+            print('ediiiit', check_out_line.edit_amount)
+            edit_amount = 0
+            if check_out_line.edit_amount:
+                edit_amount = check_out_line.edit_amount
+            emp = rec.employee_id
+            from_date = rec.date_from
+            to_date = rec.date_to
+            check_out_amount, check_out_dayes = emp.contract_id.get_shift_check_out_attendances(emp=emp, from_date=from_date, to_date=to_date)
+            if check_out_amount and check_out_dayes:
+                check_line = {
+                    'name': "Check Out Early",
+                    'work_entry_type_id': check_out_work_entry[0].id,
+                    'number': check_out_dayes,
+                    'edit_amount': edit_amount,
+                    'amount': check_out_amount,
+                    'hr_payslip_id': rec.id,
+                }
+                if check_out_line.ids:
+                    check_out_line.sudo().write(check_line)
+                else:
+                    attendance_line_ids.create(check_line)
+
+
+    def get_shift_abs_amount(self):
         for rec in self:
             work_entry_obj = self.env['hr.work.entry.type']
             abs_work_entry = work_entry_obj.search([('code', '=', 'SHABS')])
@@ -93,7 +127,7 @@ class HrPayslip(models.Model):
             emp = rec.employee_id
             from_date = rec.date_from
             to_date = rec.date_to
-            abs_amount, abs_dayes = emp.contract_id.get_absence_attendances(emp=emp, from_date=from_date, to_date=to_date)
+            abs_amount, abs_dayes = emp.contract_id.get_shift_absence_attendances(emp=emp, from_date=from_date, to_date=to_date)
             if abs_amount and abs_dayes:
                 late_line = {
                     'name': "Absence",
@@ -108,7 +142,7 @@ class HrPayslip(models.Model):
                 else:
                     attendance_line_ids.create(late_line)
 
-    def _get_penalties_lines(self):
+    def _get_shift_penalties_lines(self):
         for rec in self:
             work_entry_obj = self.env['hr.work.entry.type']
             penalties_work_entry = work_entry_obj.search([('code', '=', 'SHPE')])
@@ -119,7 +153,7 @@ class HrPayslip(models.Model):
             emp = rec.employee_id
             from_date = rec.date_from
             to_date = rec.date_to
-            amount, no_penalties = emp.contract_id.get_penalties(employee=emp, day_start=from_date, day_end=to_date)
+            amount, no_penalties = emp.contract_id.get_shift_penalties(employee=emp, day_start=from_date, day_end=to_date)
             if amount and no_penalties:
                 penalties = {
                     'name': "Penalties",
@@ -136,10 +170,11 @@ class HrPayslip(models.Model):
 
     def compute_sheet(self):
         for rec in self:
-            rec.get_abs_amount()
-            rec.get_late_amount()
-            rec.set_approved_overtime_lines()
-            rec._get_penalties_lines()
+            rec.get_shift_abs_amount()
+            rec.get_shift_late_amount()
+            rec.get_shift_check_out_amount()
+            rec.set_approved_shift_overtime_lines()
+            rec._get_shift_penalties_lines()
         res = super(HrPayslip, self).compute_sheet()
 
         return res

@@ -4,6 +4,7 @@ from . import models
 from . import policy_mixin
 from . import resource
 from . import late_policy
+from . import check_out_policy
 from . import absent_policy
 from . import penalties_policy
 from . import penalties_deduction

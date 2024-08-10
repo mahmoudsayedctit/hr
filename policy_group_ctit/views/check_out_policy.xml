@@ -11,6 +11,7 @@
                             <field name="name"/>
                             <field name="check_out_rule" widget="many2many_tags"/>
                             <field name="allow_sign_out"/>
+                            <field name="repeat_count"/>
                         </group>
                         <notebook>
                             <page string="Check Out Policy">

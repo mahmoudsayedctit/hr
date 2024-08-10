@@ -57,6 +57,7 @@
                     <field name="ac_sign_in" widget="float_time" sum="Total" optional="hide"/>
                     <field name="ac_sign_out" widget="float_time" sum="Total" optional="hide"/>
                     <field name="is_late"/>
+                    <field name="is_check_out" optional="hide"/>
                     <field name="early_overtime" widget="float_time" sum="Total" optional="show"/>
                     <field name="late_in" widget="float_time" sum="Total" optional="show"/>
                     <field name="rule_name"/>
@@ -75,6 +76,8 @@
                 <search string="Attendance Report">
                     <field name="employee_id" optional="show"/>
                     <field name="date" optional="show"/>
+                    <filter name="is_late" string="Is Late" domain="[('is_late', '=', True)]"/>
+                    <filter name="is_check_out" string="Is Check Out Early" domain="[('is_check_out', '=', True)]"/>
                     <group expand="1" string="Group By">
                         <filter string="Employee" name="employee_id" domain="[]"
                                 context="{'group_by':'employee_id'}"/>
@@ -95,10 +98,10 @@
             </field>
         </record>
 
-<!--
-        <menuitem name="Attendance Report" id="attendance_sheet_report_menu" parent="hr_attendance.menu_hr_attendance_reporting"
-                  action="attendance_sheet_report_act_window" sequence="1"/>
--->
+        <!--
+                <menuitem name="Attendance Report" id="attendance_sheet_report_menu" parent="hr_attendance.menu_hr_attendance_reporting"
+                          action="attendance_sheet_report_act_window" sequence="1"/>
+        -->
 
         <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_reporting">
             <field name="action" ref="attendance_sheet_report_act_window"/>

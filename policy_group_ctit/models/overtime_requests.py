@@ -171,19 +171,30 @@ class OvertimeRequests(models.Model):
                                                 seconds=00)
                             overtime = timedelta(hours=00, minutes=00,
                                                  seconds=00)
-                            for j, att_interval in enumerate(
-                                    attendance_intervals):
-                                if max(work_interval[0], att_interval[0]) < min(
-                                        work_interval[1], att_interval[1]):
-
-                                    pl_working_hours = (work_interval[1] - work_interval[0]).seconds /3600
-                                    ac_working_hours = (att_interval[1] - att_interval[0]).seconds /3600
-
+                            for j, att_interval in enumerate(attendance_intervals):
+                                if max(work_interval[0], att_interval[0]) < min(work_interval[1], att_interval[1]):
                                     current_att_interval = att_interval
+                                    if i + 1 < len(work_intervals):
+                                        next_work_interval = work_intervals[i + 1]
+                                        if max(next_work_interval[0],current_att_interval[0]) < min(next_work_interval[1],current_att_interval[1]):
+                                            split_att_interval = (next_work_interval[0],current_att_interval[1])
+                                            current_att_interval = (current_att_interval[0],next_work_interval[0])
+                                            attendance_intervals[j] = current_att_interval
+                                            attendance_intervals.insert(j + 1,split_att_interval)
+                                    att_work_intervals.append(current_att_interval)
+                                    reserved_intervals += att_work_intervals
+
+                                    pl_working_hours = (work_intervals[1][1] - work_intervals[0][0]).seconds /3600
+                                    ac_working_hours = (att_interval[1] - att_interval[0]).seconds /3600
+                                    print('att_work_intervals', att_work_intervals)
                                     if ac_working_hours > pl_working_hours:
                                         ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0],tz=tz)
                                         acc_sign_in = ac_sign_in + relativedelta(hours=-1)
                                         ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1],tz=tz)
+                                        print('work_interval[0]',work_interval[0])
+                                        print('acc_sign_in',acc_sign_in)
+                                        print('ac_working_hours',ac_working_hours)
+                                        print('pl_working_hours',pl_working_hours)
                                         if work_interval[0] > acc_sign_in:
                                             wd_type = 'be'
                                         else:

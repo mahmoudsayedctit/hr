@@ -88,7 +88,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'OTATT').mapped("amount")) if payslip.attendance_line_ids else 0
+                'OTATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'OTATT').edit_amount else sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'OTATT').mapped("amount"))
             </field>
             <field name="sequence" eval="30"/>
             <field name="note">Over time</field>
@@ -104,7 +105,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'LAATT').mapped("amount")) if payslip.attendance_line_ids else 0
+                'LAATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'LAATT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'LAATT').mapped("amount"))
             </field>
             <field name="sequence" eval="35"/>
             <field name="note">deduction of late in</field>
@@ -120,7 +122,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'CHOATT').mapped("amount")) if payslip.attendance_line_ids else 0
+                'CHOATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'CHOATT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'CHOATT').mapped("amount"))
             </field>
             <field name="sequence" eval="35"/>
             <field name="note">deduction of check out early</field>
@@ -136,7 +139,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'ABSENT').mapped("amount")) if payslip.attendance_line_ids else 0
+                'ABSENT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'ABSENT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ABSENT').mapped("amount"))
             </field>
             <field name="sequence" eval="40"/>
             <field name="note">deduction of absence</field>
@@ -151,7 +155,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'ATTPE').mapped("amount")) if payslip.attendance_line_ids else 0
+                'ATTPE').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'ATTPE').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ATTPE').mapped("amount"))
             </field>
             <field name="sequence" eval="45"/>
             <field name="note">deduction of Penalties</field>

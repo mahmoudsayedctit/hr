@@ -9,6 +9,7 @@ class LateAttendancePolicy(models.Model):
     employee_late = fields.Many2many('hr.salary.rule', domain="[('category_id.code','!=','DED')]",
                                      string='Employee Late', required=True)
     allow_sign_in = fields.Float(string='Allow Sign In(minutes)')
+    repeat_count = fields.Boolean(string='Repeat Count')
     late_policy_ids = fields.One2many('shift.late.policy', 'policy_id', string='Late Policy', required=True)
 
 
@@ -27,6 +28,7 @@ class LatePolicy(models.Model):
         ('warning', 'Warning')
     ], string='Action')
     amount = fields.Float(string='Amount')
+    ded_late_hours = fields.Boolean(string='Deduction Late Hours')
     policy_id = fields.Many2one('shift.late.attendance.policy', string='Policy')
 
 

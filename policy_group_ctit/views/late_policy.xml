@@ -10,8 +10,9 @@
                     <sheet>
                         <group>
                             <field name="name"/>
-                            <field name="employee_late"  widget="many2many_tags"/>
+                            <field name="employee_late" widget="many2many_tags"/>
                             <field name="allow_sign_in"/>
+                            <field name="repeat_count"/>
                         </group>
                         <notebook>
                             <page string="Late Policy">
@@ -22,6 +23,7 @@
                                         <field name="to_time"/>
                                         <field name="apply"/>
                                         <field name="action"/>
+                                        <field name="ded_late_hours"/>
                                         <field name="amount"/>
                                     </tree>
                                 </field>
@@ -31,17 +33,17 @@
                 </form>
             </field>
         </record>
-  <!-- Late Attendance Policy Actions -->
+        <!-- Late Attendance Policy Actions -->
         <record id="action_late_attendance_policy_form" model="ir.actions.act_window">
             <field name="name">Late Policy</field>
             <field name="res_model">late.attendance.policy</field>
             <field name="view_mode">tree,form</field>
-         </record>
+        </record>
         <!-- Late Attendance Policy Menus -->
-        <menuitem id="policy_group_main_menu" name="Policy Group" web_icon="policy_group_ctit,static/description/icon.png"   sequence="10"/>
+        <menuitem id="policy_group_main_menu" name="Policy Group"
+                  web_icon="policy_group_ctit,static/description/icon.png" sequence="10"/>
         <menuitem id="menu_late_attendance_policy_form" name="Late Policy" parent="policy_group_main_menu"
                   action="action_late_attendance_policy_form" sequence="1"/>
-
 
 
     </data>

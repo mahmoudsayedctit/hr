@@ -11,6 +11,7 @@ class AttendanceLines(models.Model):
     number = fields.Char(string='No Of Days', )
     code = fields.Char(string='Code', related='work_entry_type_id.code')
     amount = fields.Float(string='Value', )
+    edit_amount = fields.Float(string='Edit Value', store=True)
 
 
 class HrPayslip(models.Model):
@@ -151,7 +152,11 @@ class HrPayslip(models.Model):
                     'amount': att_amount,
                     'hr_payslip_id': rec.id,
                 }
-                attendance_line_ids.create(att_line)
+                att_lines = rec.attendance_line_ids.filtered(lambda l: l.code == 'WORK100')
+                if att_lines.ids:
+                    att_lines.sudo().write(att_line)
+                else:
+                    attendance_line_ids.create(att_line)
 
     def _get_penalties_lines(self):
         for rec in self:
@@ -181,7 +186,6 @@ class HrPayslip(models.Model):
 
     def compute_sheet(self):
         for rec in self:
-            rec.attendance_line_ids.unlink()
             rec.get_att_amount()
             rec.get_abs_amount()
             rec.get_late_amount()

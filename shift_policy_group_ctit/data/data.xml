@@ -28,6 +28,16 @@
             <field name="round_days_type">DOWN</field>
         </record>
 
+        <record id="work_entry_type_shift_check"
+                model="hr.work.entry.type">
+            <field name="name">Shift Check Out</field>
+            <field name="code">SHCHO</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
         <record id="work_entry_type_shift_abs"
                 model="hr.work.entry.type">
             <field name="name">Shift Absence</field>
@@ -57,6 +67,7 @@
                    eval="[
                    (4, ref('shift_policy_group_ctit.work_entry_type_shift_overtime')),
                    (4, ref('shift_policy_group_ctit.work_entry_type_shift_late')),
+                   (4, ref('shift_policy_group_ctit.work_entry_type_shift_check')),
                    (4, ref('shift_policy_group_ctit.work_entry_type_shift_abs')),
                    (4, ref('shift_policy_group_ctit.work_entry_type_shift_penalties')),
                    ]"/>
@@ -78,7 +89,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
-                'SHOT').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+                'SHOT').mapped("edit_amount")) if payslip.shift_attendance_line_ids.filtered(lambda l:l.code == 'SHOT').edit_amount else sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHOT').mapped("amount"))
             </field>
             <field name="sequence" eval="30"/>
             <field name="note">Over time</field>
@@ -94,11 +106,29 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
-                'SHLA').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+                'SHLA').mapped("edit_amount")) if payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHLA').edit_amount else -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHLA').mapped("amount"))
             </field>
             <field name="sequence" eval="35"/>
             <field name="note">deduction of late in</field>
         </record>
+
+        <record id="hr_salary_rule_shift_check_out" model="hr.salary.rule">
+            <field name="code">SHCHECK</field>
+            <field name="name">Shift Check Out Early</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="shift_policy_group_ctit.structure_shift_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code == 'SHCHO').mapped("edit_amount")) if payslip.shift_attendance_line_ids.filtered(lambda l:l.code == 'SHCHO').edit_amount else -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code == 'SHCHO').mapped("amount"))
+            </field>
+            <field name="sequence" eval="35"/>
+            <field name="note">deduction of check out early</field>
+        </record>
+
 
         <record id="hr_salary_rule_shift_abs" model="hr.salary.rule">
             <field name="code">SHABS</field>
@@ -110,7 +140,9 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
-                'SHABS').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+                'SHABS').mapped("edit_amount")) if payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHABS').edit_amount else -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHABS').mapped("amount"))
             </field>
             <field name="sequence" eval="40"/>
             <field name="note">deduction of absence</field>
@@ -125,7 +157,9 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
-                'SHPE').mapped("amount")) if payslip.shift_attendance_line_ids else 0
+                'SHPE').mapped("edit_amount")) if payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHPE').edit_amount else -sum(payslip.shift_attendance_line_ids.filtered(lambda l:l.code ==
+                'SHPE').mapped("amount"))
             </field>
             <field name="sequence" eval="45"/>
             <field name="note">deduction of Penalties</field>

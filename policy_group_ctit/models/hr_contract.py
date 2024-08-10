@@ -28,7 +28,8 @@ class HrContract(models.Model):
     def get_late(self, period, cnt):
         res = 0
         flag = False
-        no = cnt
+        # no = cnt
+        late_counts = cnt
         emp = self.employee_id
         # wage = self.wage
         # daily_wage = wage / 30
@@ -54,40 +55,64 @@ class HrContract(models.Model):
                     amount += sum(
                         self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped('total'))
             daily_wage = amount / 30
+            hour_wage = daily_wage / (self.resource_calendar_id.hours_per_day or 8)
             time_ids = self.policy_group_id.late_policy_id.late_policy_ids.sorted(
                 key=lambda r: r.from_time, reverse=True)
             for line in time_ids:
                 if line.to_time >= period >= line.from_time:
                     flag = True
-                    if no >= line.apply:
+
+                    if late_counts[line.id] >= line.apply:
                         if line.action == 'fixed':
                             res = line.amount
                         elif line.action == 'percentage':
                             res = (line.amount / 100) * daily_wage
                         elif line.action == 'days':
                             res = line.amount * daily_wage
+                        print('no:', late_counts[line.id], 'period:', period, 'value:', res)
+
+                    if line.ded_late_hours and late_counts[line.id] >= line.apply:
+                        res += hour_wage * period /60
             if not flag:
                 res = 0
         return res, cnt
+
     def get_check_out_early(self, period, cnt):
         res = 0
         flag = False
         no = cnt
-        emp = self.employee_id
-        wage = self.wage
-        daily_wage = wage / 30
         if period <= 0:
             return 0, cnt
         # if not self.policy_group_id.late_policy_id:
         #     raise ValidationError(_(
         #         'Please add Late policy to the %s `s contract ' % emp.name))
+
+        check_out_counts = cnt
+        emp = self.employee_id
+        amount = 0
+        check_out_policy = self.policy_group_id.check_out_policy_id
+        salary_checkout_rules = check_out_policy.check_out_rule
+        for rule in salary_checkout_rules:
+            if rule.code == 'BASIC':
+                amount += self.wage
+            if rule.code == 'HOUS':
+                amount += sum(
+                    self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'housing').mapped('total'))
+            if rule.code == 'TRAN':
+                amount += sum(
+                    self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'transportation').mapped('total'))
+            if rule.code == 'OTHRALLO':
+                amount += sum(
+                    self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped('total'))
+        daily_wage = amount / 30
+
         if self.policy_group_id.check_out_policy_id:
             time_ids = self.policy_group_id.check_out_policy_id.check_out_policy_ids.sorted(
                 key=lambda r: r.from_time, reverse=True)
             for line in time_ids:
                 if line.to_time >= period >= line.from_time:
                     flag = True
-                    if no >= line.apply:
+                    if check_out_counts[line.id] >= line.apply:
                         if line.action == 'fixed':
                             res = line.amount
                         elif line.action == 'percentage':
@@ -201,6 +226,7 @@ class HrContract(models.Model):
                          range((to_date - from_date).days + 1)]
 
             abs_cnt = 0
+            late_counts = {}
             late_amount = 0
             late_dayes = 0
             late_cnt = 0
@@ -217,6 +243,8 @@ class HrContract(models.Model):
                                                                      tz)
                 leaves = self._get_emp_leave_intervals(emp, day_start, day_end)
                 public_holiday = self.get_public_holiday(date, emp)
+                late_policy = self.policy_group_id.late_policy_id
+
                 if work_intervals:
                     if not public_holiday and not leaves:
                         for i, work_interval in enumerate(work_intervals):
@@ -235,14 +263,30 @@ class HrContract(models.Model):
                                     print('work_interval[0]',work_interval[0])
                                     print('acc_sign_in',acc_sign_in)
                                     if work_interval[0] < acc_sign_in:
-                                        late_cnt += 1
                                         late_in = acc_sign_in - work_interval[0]
                                         float_late = late_in.total_seconds() / 60
                                         if float_late:
-                                            print('day:',day,'time:',float_late)
-                                            policy_late_amount, late_cnt = att_sheet.get_late(float_late, late_cnt)
-                                            late_amount += policy_late_amount
-                                            late_dayes += 1
+                                            if float_late > late_policy.allow_sign_in:
+                                                time_ids = late_policy.late_policy_ids.sorted(key=lambda r: r.from_time, reverse=True)
+                                                for line in time_ids:
+                                                    if line.to_time >= float_late >= line.from_time:
+                                                        last_late_lines = late_policy.late_policy_ids.filtered(
+                                                            lambda l: l.name == line.name)
+
+                                                        if line.id in late_counts:
+                                                            late_counts[line.id] += 1
+                                                        else:
+                                                            late_counts[line.id] = 1
+
+                                                        if late_policy.repeat_count and late_counts[line.id] > last_late_lines[-1].apply:
+                                                            late_counts[line.id] = 1
+                                                            print('lllllllllllllll', last_late_lines[-1].apply)
+
+                                                late_cnt += 1
+                                                policy_late_amount, late_counts = att_sheet.get_late(float_late, late_counts)
+                                                late_amount += policy_late_amount
+                                                late_dayes += 1
+                                                print('day:',day,'time:',float_late,'policy_late_amount:',policy_late_amount)
             return late_amount, late_dayes
 
     def get_check_out_attendances(self, emp, from_date, to_date):
@@ -262,6 +306,7 @@ class HrContract(models.Model):
             check_out_amount = 0
             check_out_dayes = 0
             check_out_cnt = 0
+            check_out_counts = {}
             for day in all_dates:
                 day_start = datetime(day.year, day.month, day.day)
                 day_end = day_start.replace(hour=23, minute=59,
@@ -275,6 +320,8 @@ class HrContract(models.Model):
                                                                      tz)
                 leaves = self._get_emp_leave_intervals(emp, day_start, day_end)
                 public_holiday = self.get_public_holiday(date, emp)
+                check_out_policy = self.policy_group_id.check_out_policy_id
+
                 if work_intervals:
                     if not public_holiday and not leaves:
                         for i, work_interval in enumerate(work_intervals):
@@ -297,9 +344,26 @@ class HrContract(models.Model):
                                         check_out = work_interval[1] - acc_sign_out
                                         float_check_out = check_out.total_seconds() / 60
                                         if float_check_out:
-                                            policy_check_amount, check_out_cnt = att_sheet.get_check_out_early(float_check_out, check_out_cnt)
-                                            check_out_amount += policy_check_amount
-                                            check_out_dayes += 1
+                                            if float_check_out > check_out_policy.allow_sign_out:
+                                                time_ids = check_out_policy.check_out_policy_ids.sorted(key=lambda r: r.from_time, reverse=True)
+                                                for line in time_ids:
+                                                    if line.to_time >= float_check_out >= line.from_time:
+                                                        check_out_lines = check_out_policy.check_out_policy_ids.filtered(
+                                                            lambda l: l.name == line.name)
+
+                                                        if line.id in check_out_counts:
+                                                            check_out_counts[line.id] += 1
+                                                        else:
+                                                            check_out_counts[line.id] = 1
+
+                                                        if check_out_policy.repeat_count and check_out_counts[line.id] > check_out_lines[-1].apply:
+                                                            check_out_counts[line.id] = 1
+                                                            print('oooooooooooo', check_out_lines[-1].apply)
+
+                                                check_out_cnt += 1
+                                                policy_check_amount, check_out_counts = att_sheet.get_check_out_early(float_check_out, check_out_counts)
+                                                check_out_amount += policy_check_amount
+                                                check_out_dayes += 1
             return check_out_amount, check_out_dayes
 
     def get_absence_attendances(self, emp, from_date, to_date):

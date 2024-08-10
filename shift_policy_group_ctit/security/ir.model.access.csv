@@ -20,3 +20,5 @@ access_shift_attendance_report,shift_attendance_report,model_shift_attendance_re
 access_shift_working_time,shift_time,model_shift_working_time,base.group_user,1,1,1,1
 access_shift_working_hours,working_hours,model_working_hours,base.group_user,1,1,1,1
 access_shift_time_wizard,shift_time_wizard,model_shift_time_wizard,base.group_user,1,1,1,1
+access_shift_check_out_early,shift_check_out_early,model_shift_check_out_early,base.group_user,1,1,1,1
+access_shift_check_out_lines,shift_check_out_lines,model_shift_check_out_lines,base.group_user,1,1,1,1

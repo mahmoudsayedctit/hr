@@ -63,6 +63,7 @@
                     <field name="pl_sign_out" widget="float_time" optional="show"/>
                     <field name="pl_worked_hours" widget="float_time" optional="show"/>
                     <field name="worked_hours" widget="float_time" sum="Total" optional="show"/>
+                    <field name="value" sum="Total" optional="show"/>
                 </tree>
             </field>
         </record>
@@ -74,6 +75,7 @@
                 <search string="Attendance Report">
                     <field name="employee_id" optional="show"/>
                     <field name="date" optional="show"/>
+                    <filter name="is_late" string="Is Late" domain="[('is_late', '=', True)]"/>
                     <group expand="1" string="Group By">
                         <filter string="Employee" name="employee_id" domain="[]"
                                 context="{'group_by':'employee_id'}"/>
@@ -82,7 +84,7 @@
             </field>
         </record>
 
-        <record id="shift_attendance_sheet_report_act_window" model="ir.actions.act_window">
+        <record id="shift_attendance_report_act_window" model="ir.actions.act_window">
             <field name="name">Attendance Report</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">shift.attendance.report.line</field>
@@ -94,8 +96,10 @@
             </field>
         </record>
 
-        <menuitem name="Reporting" id="attendance_sheet_report_categ" parent="shift_policy_group_main_menu" sequence="10"/>
-        <menuitem name="Shift Attendance Report" id="attendance_sheet_report_menu" parent="attendance_sheet_report_categ"
-                  action="shift_attendance_sheet_report_act_window" sequence="1"/>
+        <menuitem name="Reporting" id="attendance_sheet_report_categ" parent="shift_policy_group_main_menu"
+                  sequence="10"/>
+        <menuitem name="Shift Attendance Report" id="attendance_sheet_report_menu"
+                  parent="attendance_sheet_report_categ"
+                  action="shift_attendance_report_act_window" sequence="1"/>
     </data>
 </odoo>
