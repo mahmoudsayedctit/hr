@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="outgoing_request_form_view" model="ir.ui.view">
+            <field name="name">outgoing.request.form</field>
+            <field name="model">outgoing.request</field>
+            <field name="arch" type="xml">
+                <form string="Outgoing Request">
+                    <header>
+                        <button name="action_sent" type="object" invisible="state != 'draft'" string="Send" class="oe_highlight"/>
+                        <button name="action_cancel" type="object" invisible="state != 'draft'" string="Cancel" class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="subject"/>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="request_from"/>
+                                <field name="document_type_id"/>
+                                <field name="doc_num"/>
+                            </group>
+                            <group>
+                                <field name="request_to" widget="many2many_tags"/>
+                                <field name="request_cc" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="description" string="Description">
+                                <field name="description" nolabel="1" placeholder="Description..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="outgoing_request_tree_view" model="ir.ui.view">
+            <field name="name">outgoing.request.tree</field>
+            <field name="model">outgoing.request</field>
+            <field name="arch" type="xml">
+                <tree string="Outgoing Request">
+                    <field name="doc_num"/>
+                    <field name="request_from"/>
+                    <field name="request_to" widget="many2many_tags"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="outgoing_request_search_view" model="ir.ui.view">
+            <field name="name">outgoing.request.search</field>
+            <field name="model">outgoing.request</field>
+            <field name="arch" type="xml">
+                <search string="Outgoing Request">
+                    <group expand="1" string="Group By">
+                        <filter string="Request From" name="request_from" domain="[]"
+                                context="{'group_by':'request_from'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="outgoing_request_act_window" model="ir.actions.act_window">
+            <field name="name">Outgoing Request</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">outgoing.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Outgoing Request.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Archives" id="archive_main_menu" sequence="50" web_icon="hr_archive_management,static/description/icon.png"/>
+        <menuitem name="Outgoing Requests" id="outgoing_request_menu" parent="archive_main_menu"
+                  action="outgoing_request_act_window" sequence="1"/>
+
+    </data>
+</odoo>
