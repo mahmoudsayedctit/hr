@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.module.category" id="module_archive_management">
+            <field name="name">Archive</field>
+            <field name="sequence">12</field>
+        </record>
+
+        <record id="group_archive_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="category_id" ref="module_archive_management"/>
+        </record>
+
+        <record id="group_archive_user_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_archive_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_archive_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="outgoing_archive_manager_rule" model="ir.rule">
+            <field name="name">Outgoing Archive Manager</field>
+            <field name="model_id" ref="model_outgoing_request"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4, ref('hr_archive_management.group_archive_user_manager'))]"/>
+        </record>
+
+        <record id="outgoing_archive_rule" model="ir.rule">
+            <field name="name">Outgoing Archive User</field>
+            <field name="model_id" ref="model_outgoing_request"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('users_ids','in',user.id)]</field>
+            <field name="groups" eval="[(4, ref('hr_archive_management.group_archive_user'))]"/>
+        </record>
+
+        <record id="incoming_archive_manager_rule" model="ir.rule">
+            <field name="name">Incoming Archive Manager</field>
+            <field name="model_id" ref="model_incoming_request"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4, ref('hr_archive_management.group_archive_user_manager'))]"/>
+        </record>
+
+        <record id="incoming_archive_rule" model="ir.rule">
+            <field name="name">Incoming Archive User</field>
+            <field name="model_id" ref="model_incoming_request"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">[('users_ids','in',user.id)]</field>
+            <field name="groups" eval="[(4, ref('hr_archive_management.group_archive_user'))]"/>
+        </record>
+
+    </data>
+
+</odoo>
