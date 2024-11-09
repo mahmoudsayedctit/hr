@@ -170,7 +170,7 @@ class HrContract(models.Model):
         # if not penalties_id:
         #     raise ValidationError(_(
         #         'Please add Penalties policy to the %s `s contract ' % employee.name))
-        penalties = self.env['penalties.deduction'].sudo().search(
+        penalties = self.env['shift.penalties.deduction'].sudo().search(
             [('employee_id', '=', employee.id),
              ('penalties_id', '=', penalties_id.id),
              ('state', '=', 'approved'),

@@ -14,6 +14,6 @@ from . import overtime_requests
 from . import hr_contract
 from . import hr_payslip
 from . import attendance_report
-from . import hr_attendance
+# from . import hr_attendance
 # from . import base
 from . import shift_working_time

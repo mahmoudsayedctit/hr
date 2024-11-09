@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_outgoing_request,outgoing_request,model_outgoing_request,base.group_user,1,1,1,1
+access_incoming_request,incoming_request,model_incoming_request,base.group_user,1,1,1,1
+access_archive_document_type,archive_document_type,model_archive_document_type,base.group_user,1,1,1,1

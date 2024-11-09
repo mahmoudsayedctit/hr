@@ -89,6 +89,7 @@ odoo app Loan functionality for employee | employee loan Integrated with Payroll
     'website': 'http://www.devintellecs.com',    
     'maintainer': 'DevIntelle Consulting Service Pvt.Ltd', 
     'support': 'devintelle@gmail.com',
+    'license': 'LGPL-3',
     'price':45.0,
     'currency':'EUR',
     #'live_test_url':'https://youtu.be/A5kEBboAh_k',

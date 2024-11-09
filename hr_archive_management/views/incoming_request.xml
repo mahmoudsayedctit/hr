@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="incoming_request_form_view" model="ir.ui.view">
+            <field name="name">incoming.request.form</field>
+            <field name="model">incoming.request</field>
+            <field name="arch" type="xml">
+                <form string="Incoming Request">
+                    <header>
+                        <button name="action_receive" type="object" invisible="state != 'draft'" string="Receive"
+                                class="oe_highlight"/>
+                        <button name="action_assign" type="object" invisible="state != 'receive'" string="Assign To"
+                                class="oe_highlight"/>
+                        <button name="action_approve" type="object" invisible="state != 'receive'" string="Approve"
+                                class="oe_highlight"/>
+                        <button name="action_cancel" type="object" invisible="state == 'approve'" string="Cancel"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,receive,assign,approve"/>/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" name="action_view_outgoing_requests" icon="fa-pencil-square-o"
+                                    class="oe_stat_button">
+                                <field name="outgoing_count" widget="statinfo" string="Outgoing Requests"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="subject"/>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="request_from"
+                                       context="{'form_view_ref': 'hr_archive_management.hr_department_archive_form_view'}"/>
+                                <field name="outgoing_num"/>
+                                <field name="incoming_num"/>
+                                <field name="allowed_users" widget="many2many_tags" invisible="1"/>
+                                <field name="users_ids" widget="many2many_tags" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="request_to"
+                                       context="{'form_view_ref': 'hr_archive_management.hr_department_archive_form_view'}"/>
+                                <field name="assign_to" readonly="state != 'receive'"
+                                       context="{'form_view_ref': 'hr_archive_management.hr_department_archive_form_view'}"/>
+                                <field name="document_type_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="description" string="Description">
+                                <field name="description" nolabel="1" placeholder="Description..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="incoming_request_tree_view" model="ir.ui.view">
+            <field name="name">incoming.request.tree</field>
+            <field name="model">incoming.request</field>
+            <field name="arch" type="xml">
+                <tree string="Incoming Request">
+                    <field name="name"/>
+                    <field name="request_from"/>
+                    <field name="request_to"/>
+                    <field name="assign_to" optional="hide"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="incoming_request_search_view" model="ir.ui.view">
+            <field name="name">incoming.request.search</field>
+            <field name="model">incoming.request</field>
+            <field name="arch" type="xml">
+                <search string="Incoming Request">
+                    <field name="name"/>
+                    <field name="outgoing_num"/>
+                    <field name="incoming_num"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="receive" string="Received" domain="[('state', '=', 'receive')]"/>
+                    <filter name="assign" string="Assigned To" domain="[('state', '=', 'assign')]"/>
+                    <filter name="approve" string="Approved" domain="[('state', '=', 'approve')]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Status" name="by_state" domain="[]"
+                                context="{'group_by':'state'}"/>
+                        <filter string="Request From" name="request_from" domain="[]"
+                                context="{'group_by':'request_from'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="incoming_request_act_window" model="ir.actions.act_window">
+            <field name="name">Incoming Request</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">incoming.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Incoming Request.
+                </p>
+            </field>
+        </record>
+
+
+        <menuitem name="Incoming Requests" id="incoming_request_menu" parent="archive_main_menu"
+                  action="incoming_request_act_window" sequence="2"/>
+
+    </data>
+</odoo>

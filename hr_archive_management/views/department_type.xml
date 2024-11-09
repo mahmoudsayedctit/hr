@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="archive_document_type_form_view" model="ir.ui.view">
+            <field name="name">archive.document.type.form</field>
+            <field name="model">archive.document.type</field>
+            <field name="arch" type="xml">
+                <form string="Document Type">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Document Type Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="report_id"/>
+                            </group>
+                            <group>
+                                <field name="allowed_department_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="archive_document_type_tree_view" model="ir.ui.view">
+            <field name="name">archive.document.type.tree</field>
+            <field name="model">archive.document.type</field>
+            <field name="arch" type="xml">
+                <tree string="Document Type">
+                    <field name="name"/>
+                    <field name="report_id"/>
+                    <field name="allowed_department_ids" widget="many2many_tags"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="archive_document_type_search_view" model="ir.ui.view">
+            <field name="name">archive.document.type.search</field>
+            <field name="model">archive.document.type</field>
+            <field name="arch" type="xml">
+                <search string="Document Type">
+                    <field name="name"/>
+                    <field name="report_id"/>
+                    <field name="allowed_department_ids"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Print Out" name="report_id" domain="[]"
+                                context="{'group_by':'report_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="archive_document_type_act_window" model="ir.actions.act_window">
+            <field name="name">Document Type</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">archive.document.type</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Document Type.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Document Type" id="archive_document_type_menu" parent="archive_config_menu"
+                  action="archive_document_type_act_window" sequence="2"/>
+
+    </data>
+</odoo>

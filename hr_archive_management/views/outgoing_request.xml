@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="outgoing_request_form_view" model="ir.ui.view">
+            <field name="name">outgoing.request.form</field>
+            <field name="model">outgoing.request</field>
+            <field name="arch" type="xml">
+                <form string="Outgoing Request">
+                    <header>
+                        <button name="action_sent" type="object" invisible="state != 'draft'" string="Send"
+                                class="oe_highlight"/>
+                        <button name="action_cancel" type="object" invisible="state != 'draft'" string="Cancel"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" name="action_view_incoming_requests" icon="fa-pencil-square-o" class="oe_stat_button">
+                                <field name="incoming_count" widget="statinfo" string="Incoming Requests"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="subject" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="request_from" readonly="state != 'draft'" context="{'form_view_ref': 'hr_archive_management.hr_department_archive_form_view'}"/>
+                                <field name="document_type_id" readonly="state != 'draft'"/>
+                                <field name="doc_num"/>
+                                <field name="allowed_users" widget="many2many_tags" invisible="1"/>
+                                <field name="users_ids" widget="many2many_tags" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="request_to" widget="many2many_tags" readonly="state != 'draft'"/>
+                                <field name="request_cc" widget="many2many_tags" readonly="state != 'draft'"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="description" string="Description" readonly="state != 'draft'">
+                                <field name="description" nolabel="1" placeholder="Description..."
+                                       readonly="state != 'draft'"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="outgoing_request_tree_view" model="ir.ui.view">
+            <field name="name">outgoing.request.tree</field>
+            <field name="model">outgoing.request</field>
+            <field name="arch" type="xml">
+                <tree string="Outgoing Request">
+                    <field name="name"/>
+                    <field name="doc_num"/>
+                    <field name="request_from"/>
+                    <field name="request_to" widget="many2many_tags"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="outgoing_request_search_view" model="ir.ui.view">
+            <field name="name">outgoing.request.search</field>
+            <field name="model">outgoing.request</field>
+            <field name="arch" type="xml">
+                <search string="Outgoing Request">
+                    <field name="name"/>
+                    <field name="doc_num"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                    <group expand="1" string="Group By">
+                        <filter string="Status" name="by_state" domain="[]"
+                                context="{'group_by':'state'}"/>
+                        <filter string="Request From" name="request_from" domain="[]"
+                                context="{'group_by':'request_from'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="outgoing_request_act_window" model="ir.actions.act_window">
+            <field name="name">Outgoing Request</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">outgoing.request</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new Outgoing Request.
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="Archives" id="archive_main_menu" sequence="50"
+                  web_icon="hr_archive_management,static/description/icon.png"/>
+        <menuitem name="Outgoing Requests" id="outgoing_request_menu" parent="archive_main_menu"
+                  action="outgoing_request_act_window" sequence="1"/>
+
+    </data>
+</odoo>
