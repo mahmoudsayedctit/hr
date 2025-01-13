@@ -179,6 +179,7 @@ class HrContract(models.Model):
              ('date', '>=', day_start),
              ('date', '<=', day_end)],
             order="date")
+        result = []
         total_amount = 0.0
         amount = 0
         tot_count = len(penalties)
@@ -210,7 +211,8 @@ class HrContract(models.Model):
                     total_amount += daily_wage * (amount / 100)
                 elif action_type == 'days':
                     total_amount += daily_wage * amount
-            return total_amount, tot_count
+            result = [total_amount,tot_count]
+            return result
 
     def get_attendances(self, emp, from_date, to_date):
         for att_sheet in self:

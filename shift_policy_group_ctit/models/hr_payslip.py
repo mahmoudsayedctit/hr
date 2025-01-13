@@ -153,13 +153,14 @@ class HrPayslip(models.Model):
             emp = rec.employee_id
             from_date = rec.date_from
             to_date = rec.date_to
-            amount, no_penalties = emp.contract_id.get_shift_penalties(employee=emp, day_start=from_date, day_end=to_date)
-            if amount and no_penalties:
+            result = emp.contract_id.get_shift_penalties(employee=emp, day_start=from_date, day_end=to_date)
+
+            if result:
                 penalties = {
                     'name': "Penalties",
                     'work_entry_type_id': penalties_work_entry[0].id,
-                    'number': no_penalties,
-                    'amount': amount,
+                    'number': result[1],
+                    'amount': result[0],
                     'hr_payslip_id': rec.id,
                 }
                 penalties_line = rec.shift_attendance_line_ids.filtered(lambda l: l.code == 'SHPE')

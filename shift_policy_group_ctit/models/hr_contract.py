@@ -177,9 +177,10 @@ class HrContract(models.Model):
              ('date', '>=', day_start),
              ('date', '<=', day_end)],
             order="date")
+        result = []
         total_amount = 0.0
         amount = 0
-        tot_count = len(penalties)
+        tot_count = len(penalties) or 0
         contracts = employee._get_contracts(day_start, day_end)
         if contracts:
             # wage = contracts[0].wage
@@ -208,7 +209,9 @@ class HrContract(models.Model):
                     total_amount += daily_wage * (amount / 100)
                 elif action_type == 'days':
                     total_amount += daily_wage * amount
-            return total_amount, tot_count
+            result = [total_amount,tot_count]
+            print('total_amount',result)
+            return result
 
     def get_shift_attendances(self, emp, from_date, to_date):
         for att_sheet in self:

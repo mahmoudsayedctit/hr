@@ -272,7 +272,7 @@ class HrApplicant(models.Model):
             })
             print(declare_mail_temp.body_html)
             print(declare_mail_temp.email_to)
-            self.message_post_with_template(declare_mail_temp.id)
+            self.message_post_with_source(declare_mail_temp)
             declare_mail_temp.sudo().write(main_temp_vals)
 
     def write(self, values):
@@ -300,7 +300,7 @@ class HrApplicant(models.Model):
                 if stage_obj.extra_mail_temps.ids:
                     for temp in stage_obj.extra_mail_temps:
                         print('temptemptemptemp', temp)
-                        self.message_post_with_template(temp.id)
+                        self.message_post_with_source(temp)
                 # elif any(stage_obj[f] for f in declare_stage_fields):
                 #     self.send_declare_stage_mail(values=values, stage_obj=stage_obj)
         return super(HrApplicant, self).write(values)
@@ -434,10 +434,10 @@ class HrApplicant(models.Model):
         it_temp = self.env.ref('hr_recruitment_portal.it_mail_template_data_employee_hiring')
         dep_manager_temp = self.env.ref('hr_recruitment_portal.department_manager_mail_employee_hiring')
         work_policy_temp = self.env.ref('hr_recruitment_portal.work_policy_nda_mail_template_data')
-        self.message_post_with_template(hir_temp.id)
-        self.message_post_with_template(it_temp.id)
-        self.message_post_with_template(dep_manager_temp.id)
-        self.message_post_with_template(work_policy_temp.id)
+        self.message_post_with_source(hir_temp)
+        self.message_post_with_source(it_temp)
+        self.message_post_with_source(dep_manager_temp)
+        self.message_post_with_source(work_policy_temp)
 
     def get_or_create_applicant_user_id(self):
         self = self.sudo()
