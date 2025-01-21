@@ -9,12 +9,17 @@
                 <form>
                     <sheet>
                         <group>
-                            <field name="name"/>
-                            <field name="employee_late" widget="many2many_tags"/>
-                            <field name="allow_sign_in"/>
-                            <field name="repeat_count"/>
+                            <group>
+                                <field name="name"/>
+                                <field name="allow_sign_in"/>
+                                <field name="repeat_count" invisible="deduction_on_late_minutes"/>
+                            </group>
+                            <group>
+                                <field name="employee_late" widget="many2many_tags"/>
+                                <field name="deduction_on_late_minutes"/>
+                            </group>
                         </group>
-                        <notebook>
+                        <notebook invisible="deduction_on_late_minutes">
                             <page string="Late Policy">
                                 <field name="late_policy_ids" mode="tree,kanban">
                                     <tree editable="bottom">

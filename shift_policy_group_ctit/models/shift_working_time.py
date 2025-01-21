@@ -104,7 +104,6 @@ class ShiftWorkingTime(models.Model):
         for rec in self:
             if rec.department_ids:
                 employees = self.env['hr.employee'].search([('department_id', 'in', rec.department_ids.ids)])
-                print('emploooooo', [employees.ids])
                 if employees:
                     rec.employee_ids = employees.ids
 

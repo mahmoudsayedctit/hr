@@ -8,12 +8,17 @@
                 <form string="check_out_form">
                     <sheet>
                         <group>
-                            <field name="name"/>
-                            <field name="check_out_rule" widget="many2many_tags"/>
-                            <field name="allow_sign_out"/>
-                            <field name="repeat_count"/>
+                            <group>
+                                <field name="name"/>
+                                <field name="allow_sign_out"/>
+                                <field name="repeat_count" invisible="deduction_on_check_minutes"/>
+                            </group>
+                            <group>
+                                <field name="check_out_rule" widget="many2many_tags"/>
+                                <field name="deduction_on_check_minutes"/>
+                            </group>
                         </group>
-                        <notebook>
+                        <notebook invisible="deduction_on_check_minutes">
                             <page string="Check Out Policy">
                                 <field name="check_out_policy_ids" mode="tree,kanban">
                                     <tree editable="bottom">

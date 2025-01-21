@@ -10,6 +10,7 @@ class LateAttendancePolicy(models.Model):
                                      string='Employee Late', required=True)
     allow_sign_in = fields.Float(string='Allow Sign In(minutes)')
     repeat_count = fields.Boolean(string='Repeat Count')
+    deduction_on_late_minutes = fields.Boolean(string='Apply Deduction On Late Minutes')
     late_policy_ids = fields.One2many('shift.late.policy', 'policy_id', string='Late Policy', required=True)
 
 

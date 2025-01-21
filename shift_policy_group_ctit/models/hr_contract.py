@@ -56,6 +56,10 @@ class HrContract(models.Model):
                         self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped('total'))
             daily_wage = amount / 30
             hour_wage = daily_wage / (self.resource_calendar_id.hours_per_day or 8)
+            if late_policy.deduction_on_late_minutes:
+                if period > late_policy.allow_sign_in:
+                    res = ((amount / 240)/60) * period
+                return res,cnt
             time_ids = self.shift_policy_group_id.late_policy_id.late_policy_ids.sorted(
                 key=lambda r: r.from_time, reverse=True)
             for line in time_ids:
@@ -104,6 +108,13 @@ class HrContract(models.Model):
                 amount += sum(
                     self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped('total'))
         daily_wage = amount / 30
+        if check_out_policy.deduction_on_check_minutes:
+            if period > check_out_policy.allow_sign_out:
+                res = ((amount / 240) / 60) * period
+                print('periodsss',period)
+                print('ressss',res)
+            return res, cnt
+
         if self.shift_policy_group_id.check_out_policy_id:
             time_ids = self.shift_policy_group_id.check_out_policy_id.check_out_policy_ids.sorted(
                 key=lambda r: r.from_time, reverse=True)
@@ -152,6 +163,9 @@ class HrContract(models.Model):
             time_ids = self.shift_policy_group_id.absent_policy_id.absent_rulers_line.sorted(
                 key=lambda r: r.apply_when, reverse=True)
             daily_wage = amount / 30
+            if absent_policy.deduction_on_abs_day:
+                res = daily_wage
+                return res, cnt
             for line in time_ids:
                 if no >= line.apply_when:
                     flag = True
@@ -210,7 +224,6 @@ class HrContract(models.Model):
                 elif action_type == 'days':
                     total_amount += daily_wage * amount
             result = [total_amount,tot_count]
-            print('total_amount',result)
             return result
 
     def get_shift_attendances(self, emp, from_date, to_date):
@@ -255,18 +268,10 @@ class HrContract(models.Model):
                                     current_att_interval = attendance_interval
                                     ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
                                     ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
-                                    print('shift[0]', shift[0])
-                                    print('shift[1]', shift[1])
-                                    print('shift[2]', shift[2])
-                                    print('ac_sign_in', attendance_interval[0])
-                                    print('ac_sign_out', attendance_interval[1])
                                     if shift[1] < attendance_interval[0]:
                                         late_in = attendance_interval[0] - shift[1]
                                         float_late = late_in.total_seconds() / 60
-                                        print('late_after', late_in)
-                                        print('float_late_after', float_late)
-                                        print('limit_after', limit_after)
-                                        if float_late > limit_after:
+                                        if float_late > limit_after or float_late > late_policy.allow_sign_in:
                                             time_ids = late_policy.late_policy_ids.sorted(key=lambda r: r.from_time,
                                                                                           reverse=True)
                                             for line in time_ids:
@@ -282,7 +287,6 @@ class HrContract(models.Model):
                                                     if late_policy.repeat_count and late_counts[line.id] > \
                                                             last_late_lines[-1].apply:
                                                         late_counts[line.id] = 1
-                                                        print('lllllllllllllll', last_late_lines[-1].apply)
 
                                             late_cnt += 1
                                             policy_late_amount, late_counts = att_sheet.get_shift_late(float_late,
@@ -333,17 +337,13 @@ class HrContract(models.Model):
                                     current_att_interval = attendance_interval
                                     ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
                                     ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
-                                    print('shift[0]', shift[0])
-                                    print('shift[1]', shift[1])
-                                    print('shift[2]', shift[2])
-                                    print('ac_sign_in', attendance_interval[0])
-                                    print('ac_sign_out', attendance_interval[1])
-                                    if shift[2] > attendance_interval[1]:
-                                        late_in = shift[2] - attendance_interval[1]
+                                    if shift[2] > ac_sign_out:
+                                        late_in = shift[2] - ac_sign_out
                                         float_check_out = late_in.total_seconds() / 60
-                                        print('late_in_before', late_in)
-                                        print('float_late_before', float_check_out)
-                                        if float_check_out > limit_before:
+                                        if float_check_out > limit_before or float_check_out > check_out_policy.allow_sign_out:
+                                            print('float_check_out',float_check_out)
+                                            print('shift[2]',shift[2])
+                                            print('ac_sign_out[2]',ac_sign_out)
                                             time_ids = check_out_policy.check_out_policy_ids.sorted(
                                                 key=lambda r: r.from_time, reverse=True)
                                             for line in time_ids:
@@ -359,7 +359,6 @@ class HrContract(models.Model):
                                                     if check_out_policy.repeat_count and check_out_counts[line.id] > \
                                                             check_out_lines[-1].apply:
                                                         check_out_counts[line.id] = 1
-                                                        print('oooooooooooo', check_out_lines[-1].apply)
 
                                             check_out_cnt += 1
                                             policy_check_amount, check_out_counts = att_sheet.get_shift_check_out_early(float_check_out, check_out_counts)

@@ -19,9 +19,10 @@
                                 <field name="emp_absent_rules" widget="many2many_tags"/>
                             </group>
                             <group>
+                                <field name="deduction_on_abs_day"/>
                             </group>
                         </group>
-                        <notebook>
+                        <notebook invisible="deduction_on_abs_day">
                             <page name="absent_rulers" string="Absent Rulers">
                                 <field name="absent_rulers_line">
                                     <tree editable="bottom">

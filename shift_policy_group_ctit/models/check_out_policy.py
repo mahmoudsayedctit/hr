@@ -9,6 +9,7 @@ class CheckOutEarly(models.Model):
     check_out_rule= fields.Many2many('hr.salary.rule', domain="[('category_id.code','!=','DED')]",
                                      string='Employee Check Out', required=True)
     allow_sign_out = fields.Float(string='Allow Sign Out')
+    deduction_on_check_minutes = fields.Boolean(string='Apply Deduction On Early Minutes')
     repeat_count = fields.Boolean(string='Repeat Count')
     check_out_policy_ids = fields.One2many('shift.check.out.lines', 'policy_id',copy=True, string='Check Out Policy',
                                            required=True)
