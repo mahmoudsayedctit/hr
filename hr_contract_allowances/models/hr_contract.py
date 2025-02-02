@@ -68,7 +68,7 @@ class ContractAllowanceLine(models.Model):
 
 
 class Contract(models.Model):
-    _name = "hr.contract"
+    # _name = "hr.contract"
     _inherit = 'hr.contract'
 
     @api.constrains('state')
