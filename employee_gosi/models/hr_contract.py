@@ -25,8 +25,7 @@ class HrContract(models.Model):
     saned = fields.Float('Saned', compute='_compute_gosi',store=True)
     employee_net_salary = fields.Float(string='Net Salary', required=False,compute='get_employee_net_salary')
 
-    # @api.depends('employee_total_salary','gosi','saned')
-    @api.depends('gosi','saned')
+    @api.depends('employee_total_salary','gosi','saned')
     def get_employee_net_salary(self):
         for rec in self:
             if rec.employee_gosi:
