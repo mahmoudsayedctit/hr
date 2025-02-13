@@ -39,10 +39,10 @@
         </record>
         <!-- Late Attendance Policy Menus -->
         <!--        <menuitem id="policy_group_main_menu" name="Policy Group"-->
-        <!--                  web_icon="policy_group_ctit,static/description/icon.png" sequence="10"/>-->
+        <!--                  web_icon="policy_group_ctit_1,static/description/icon.png" sequence="10"/>-->
         <menuitem id="menu_action_check_out"
                   name="Check Out Policy"
-                  parent="policy_group_ctit.policy_group_main_menu"
+                  parent="policy_group_ctit_1.policy_group_main_menu"
                   action="action_check_out"
                   sequence="3"/>
 

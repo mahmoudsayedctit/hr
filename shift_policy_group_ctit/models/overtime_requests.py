@@ -203,6 +203,9 @@ class OvertimeRequests(models.Model):
                                 overtime = attendance_interval[1] - \
                                            attendance_interval[0]
                                 float_overtime = overtime.total_seconds() / 3600
+                                print('attendance_interval11',attendance_interval[1])
+                                print('attendance_interval000',attendance_interval[0])
+                                print('float_overtime',float_overtime)
                                 if float_overtime:
                                     emp_hours = float_overtime
                                     manager_hours = emp_hours

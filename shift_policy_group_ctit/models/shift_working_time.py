@@ -51,6 +51,7 @@ class ShiftWorkingTime(models.Model):
         res = super(ShiftWorkingTime, self).default_get(fields)
         if not res.get('name') and res.get('company_id'):
             res['name'] = _('Working Hours of %s', self.env['res.company'].browse(res['company_id']).name)
+        res['month'] = str(date.today().month)
         return res
 
     name = fields.Char(required=True)
@@ -159,7 +160,8 @@ class WorkingHours(models.Model):
         for rec in self:
             rec.start_from = rec.end_to = False
             combine = datetime.combine
-            tz = rec.working_hour_id.tz
+            tz = self.env.user.tz
+            # tz = rec.working_hour_id.tz
             timezone = pytz.timezone(tz if tz else 'Africa/Cairo')
             day = rec.day
             work_from = rec.work_from
@@ -168,7 +170,7 @@ class WorkingHours(models.Model):
                 dt0 = combine(day, float_to_time(work_from))
                 dt0 = timezone.localize(dt0)
                 dt0 = dt0.astimezone(pytz.timezone("UTC")).replace(tzinfo=None)
-                rec.start_from = dt0 + relativedelta(hours=1)
+                rec.start_from = dt0
 
             if day and work_to:
                 if rec.is_broken:
@@ -176,12 +178,12 @@ class WorkingHours(models.Model):
                     dt1 = combine(new_day, float_to_time(work_to))
                     dt1 = timezone.localize(dt1)
                     dt1 = dt1.astimezone(pytz.timezone("UTC")).replace(tzinfo=None)
-                    rec.end_to = dt1 + relativedelta(hours=1)
+                    rec.end_to = dt1
                 else:
                     dt1 = combine(day, float_to_time(work_to))
                     dt1 = timezone.localize(dt1)
                     dt1 = dt1.astimezone(pytz.timezone("UTC")).replace(tzinfo=None)
-                    rec.end_to = dt1 + relativedelta(hours=1)
+                    rec.end_to = dt1
 
     @api.depends('day')
     def get_day_of_week(self):

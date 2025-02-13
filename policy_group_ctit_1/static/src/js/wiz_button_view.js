@@ -7,7 +7,7 @@ import { ButtonNearCreateButtonController as Controller } from './add_wiz_button
 export const ButtonNearCreateButtonView = {
     ...listView,
     Controller,
-    buttonTemplate: 'policy_group_ctit.ButtonNearCreateButtonView.Buttons',
+    buttonTemplate: 'policy_group_ctit_1.ButtonNearCreateButtonView.Buttons',
 };
 
 registry.category("views").add("wiz_create_button", ButtonNearCreateButtonView);

@@ -183,19 +183,19 @@ class OvertimeRequests(models.Model):
                                             attendance_intervals.insert(j + 1,split_att_interval)
                                     att_work_intervals.append(current_att_interval)
                                     reserved_intervals += att_work_intervals
-
-                                    pl_working_hours = (work_intervals[1][1] - work_intervals[0][0]).seconds /3600
+                                    print('work_intervals',work_interval)
+                                    pl_working_hours = (work_interval[1] - work_interval[0]).seconds /3600
                                     ac_working_hours = (att_interval[1] - att_interval[0]).seconds /3600
                                     print('att_work_intervals', att_work_intervals)
                                     if ac_working_hours > pl_working_hours:
                                         ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0],tz=tz)
-                                        acc_sign_in = ac_sign_in + relativedelta(hours=-1)
+                                        # acc_sign_in = ac_sign_in + relativedelta(hours=-1)
                                         ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1],tz=tz)
                                         print('work_interval[0]',work_interval[0])
-                                        print('acc_sign_in',acc_sign_in)
+                                        print('acc_sign_in',ac_sign_in)
                                         print('ac_working_hours',ac_working_hours)
                                         print('pl_working_hours',pl_working_hours)
-                                        if work_interval[0] > acc_sign_in:
+                                        if work_interval[0] > ac_sign_in:
                                             wd_type = 'be'
                                         else:
                                             wd_type = 'af'

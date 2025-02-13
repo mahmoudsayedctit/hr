@@ -130,6 +130,7 @@ class HrContract(models.Model):
                             res = line.amount * daily_wage
             if not flag:
                 res = 0
+        print('ress', res, 'ppp', period)
         return res, cnt
 
     def get_shift_absence(self, cnt):
@@ -271,6 +272,9 @@ class HrContract(models.Model):
                                     if shift[1] < attendance_interval[0]:
                                         late_in = attendance_interval[0] - shift[1]
                                         float_late = late_in.total_seconds() / 60
+                                        print('shift1',shift[1])
+                                        print('attendance_interval',attendance_interval[0])
+                                        print('float_late',float_late)
                                         if float_late > limit_after or float_late > late_policy.allow_sign_in:
                                             time_ids = late_policy.late_policy_ids.sorted(key=lambda r: r.from_time,
                                                                                           reverse=True)
@@ -336,14 +340,15 @@ class HrContract(models.Model):
 
                                     current_att_interval = attendance_interval
                                     ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
+                                    pl_sign_out = self.convert_date_to_my_tz(date=shift[2], tz=tz)
                                     ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
-                                    if shift[2] > ac_sign_out:
-                                        late_in = shift[2] - ac_sign_out
+                                    print('pl_sign_out[2]', pl_sign_out)
+                                    print('ac_sign_out[2]', ac_sign_out)
+                                    if pl_sign_out > ac_sign_out:
+                                        late_in = pl_sign_out - ac_sign_out
                                         float_check_out = late_in.total_seconds() / 60
                                         if float_check_out > limit_before or float_check_out > check_out_policy.allow_sign_out:
                                             print('float_check_out',float_check_out)
-                                            print('shift[2]',shift[2])
-                                            print('ac_sign_out[2]',ac_sign_out)
                                             time_ids = check_out_policy.check_out_policy_ids.sorted(
                                                 key=lambda r: r.from_time, reverse=True)
                                             for line in time_ids:

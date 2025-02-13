@@ -8,7 +8,7 @@ class Base(models.AbstractModel):
     _inherit = 'base'
 
     def action_get_attendance(self):
-        action = self.env.ref('policy_group_ctit.action_get_att_data').read()[0]
+        action = self.env.ref('policy_group_ctit_1.action_get_att_data').read()[0]
         return action
 
 

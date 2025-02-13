@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
-	<t t-name="policy_group_ctit.ButtonNearCreateButtonView.Buttons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary" owl="1">
+	<t t-name="policy_group_ctit_1.ButtonNearCreateButtonView.Buttons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary" owl="1">
 		<xpath expr="//div[@t-if='props.showButtons']" position="after">
 			<button type="button" t-on-click="onCreateProject" class="btn btn-primary">
 				Get Attendance
