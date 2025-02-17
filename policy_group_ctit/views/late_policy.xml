@@ -41,7 +41,7 @@
         </record>
         <!-- Late Attendance Policy Menus -->
         <menuitem id="policy_group_main_menu" name="Policy Group"
-                  web_icon="policy_group_ctit_1,static/description/icon.png" sequence="10"/>
+                  web_icon="policy_group_ctit,static/description/icon.png" sequence="10"/>
         <menuitem id="menu_late_attendance_policy_form" name="Late Policy" parent="policy_group_main_menu"
                   action="action_late_attendance_policy_form" sequence="1"/>
 

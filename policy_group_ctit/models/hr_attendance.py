@@ -38,7 +38,7 @@ class HrAttendance(models.Model):
     def create(self, vals):
         res = super(HrAttendance, self).create(vals)
         emp = 'employee_id' in vals and self.env['hr.employee'].browse(vals['employee_id'])
-        recipient_group = self.env.ref('policy_group_ctit_1.group_hr')
+        recipient_group = self.env.ref('policy_group_ctit.group_hr')
         subject = "Notification about end of employee vacation"
         body = f"The vacation of ({emp.name}) has been ended and he/she back to work again"
         check_in_date = datetime.strptime(str(vals.get('check_in')), '%Y-%m-%d %H:%M:%S').date()

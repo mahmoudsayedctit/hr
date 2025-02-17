@@ -3,9 +3,9 @@
 # from odoo import models, fields, api
 
 
-# class policy_group_ctit_1(models.Model):
-#     _name = 'policy_group_ctit_1.policy_group_ctit_1'
-#     _description = 'policy_group_ctit_1.policy_group_ctit_1'
+# class policy_group_ctit(models.Model):
+#     _name = 'policy_group_ctit.policy_group_ctit'
+#     _description = 'policy_group_ctit.policy_group_ctit'
 
 #     name = fields.Char()
 #     value = fields.Integer()

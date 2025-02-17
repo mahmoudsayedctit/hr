@@ -45,10 +45,10 @@
     ],
     'assets': {
         'web.assets_backend': [
-            '/policy_group_ctit_1/static/src/scss/style.scss',
-            '/policy_group_ctit_1/static/src/js/add_wiz_button.js',
-            'policy_group_ctit_1/static/src/js/wiz_button_view.js',
-            'policy_group_ctit_1/static/src/xml/tree_button.xml',
+            '/policy_group_ctit/static/src/scss/style.scss',
+            '/policy_group_ctit/static/src/js/add_wiz_button.js',
+            'policy_group_ctit/static/src/js/wiz_button_view.js',
+            'policy_group_ctit/static/src/xml/tree_button.xml',
 
         ],
     },

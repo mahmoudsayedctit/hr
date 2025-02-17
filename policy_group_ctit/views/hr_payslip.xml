@@ -15,7 +15,7 @@
                             <field name="name" readonly="1"/>
                             <field name="code" readonly="1"/>
                             <field name="number" readonly="1"/>
-                            <field name="edit_amount" force_save="1" groups="policy_group_ctit_1.group_hr"/>
+                            <field name="edit_amount" force_save="1" groups="policy_group_ctit.group_hr"/>
                             <field name="amount" readonly="1" force_save="1"/>
                         </tree>
                     </field>
