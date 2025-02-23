@@ -400,14 +400,17 @@ class employee_loan(models.Model):
                 lst.append(val)
 
             credit_account=False
+            debit_account=False
             if self.employee_id.address_home_id and self.employee_id.address_home_id.property_account_payable_id:
                 credit_account = self.employee_id.address_home_id.property_account_payable_id.id or False
+            if self.employee_id.address_home_id and self.employee_id.address_home_id.property_account_receivable_id:
+                debit_account = self.employee_id.address_home_id.property_account_receivable_id.id or False
 
             debit_amount = self.loan_amount
             if self.interest_amount:
                 debit_amount += self.interest_amount
             val = (0,0,{
-                            'account_id':credit_account or False,
+                            'account_id':debit_account or False,
                             'partner_id':self.employee_id.address_home_id and self.employee_id.address_home_id.id or False,
                             'name':'/',
                             'debit':debit_amount  or 0.0,
