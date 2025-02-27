@@ -56,6 +56,11 @@ class HrContract(models.Model):
                         self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped('total'))
             daily_wage = amount / 30
             hour_wage = daily_wage / (self.resource_calendar_id.hours_per_day or 8)
+            if late_policy.deduction_on_late_minutes:
+                if period > late_policy.allow_sign_in:
+                    res = ((amount / 240)/60) * period
+                return res,cnt
+
             time_ids = self.policy_group_id.late_policy_id.late_policy_ids.sorted(
                 key=lambda r: r.from_time, reverse=True)
             for line in time_ids:
@@ -105,6 +110,12 @@ class HrContract(models.Model):
                 amount += sum(
                     self.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped('total'))
         daily_wage = amount / 30
+        if check_out_policy.deduction_on_check_minutes:
+            if period > check_out_policy.allow_sign_out:
+                res = ((amount / 240) / 60) * period
+                print('periodsss',period)
+                print('ressss',res)
+            return res, cnt
 
         if self.policy_group_id.check_out_policy_id:
             time_ids = self.policy_group_id.check_out_policy_id.check_out_policy_ids.sorted(
@@ -154,6 +165,9 @@ class HrContract(models.Model):
             time_ids = self.policy_group_id.absent_policy_id.absent_rulers_line.sorted(
                 key=lambda r: r.apply_when, reverse=True)
             daily_wage = amount / 30
+            if absent_policy.deduction_on_abs_day:
+                res = daily_wage
+                return res, cnt
             for line in time_ids:
                 if no >= line.apply_when:
                     flag = True

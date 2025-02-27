@@ -17,6 +17,8 @@ class AbsentPolicy(models.Model):
         string='Absent Rulers',
         copy=True,
         required=True)
+    deduction_on_abs_day = fields.Boolean(string='Apply Deduction On Absent Day')
+
 
 
 class AbsentRulersLine(models.Model):
