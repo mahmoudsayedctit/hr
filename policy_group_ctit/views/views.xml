@@ -10,21 +10,32 @@
                 </xpath>
             </field>
         </record>
-<!--
-        <record id="hr_attendance_view_form_inherit" model="ir.ui.view">
-            <field name="name">hr.attendance.form</field>
-            <field name="model">hr.attendance</field>
-            <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <record id="edit_holiday_status_form_inherit" model="ir.ui.view">
+            <field name="name">hr.leave.type.form</field>
+            <field name="model">hr.leave.type</field>
+            <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//sheet" position="after">
-                    <div class="oe_chatter">
-                        <field name="message_follower_ids"/>
-                        <field name="activity_ids"/>
-                        <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
-                    </div>
+                <xpath expr="//group[@id='allocation_requests']" position="inside">
+                    <field name="calc_in_deduction"/>
                 </xpath>
             </field>
         </record>
--->
+
+        <!--
+                <record id="hr_attendance_view_form_inherit" model="ir.ui.view">
+                    <field name="name">hr.attendance.form</field>
+                    <field name="model">hr.attendance</field>
+                    <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+                    <field name="arch" type="xml">
+                        <xpath expr="//sheet" position="after">
+                            <div class="oe_chatter">
+                                <field name="message_follower_ids"/>
+                                <field name="activity_ids"/>
+                                <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                            </div>
+                        </xpath>
+                    </field>
+                </record>
+        -->
     </data>
 </odoo>

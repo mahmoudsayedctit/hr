@@ -47,6 +47,16 @@
             <field name="round_days_type">DOWN</field>
         </record>
 
+        <record id="work_entry_type_unpaid"
+                model="hr.work.entry.type">
+            <field name="name">Unpaid</field>
+            <field name="code">UNPAID</field>
+            <field name="color">3</field>
+            <field name="is_leave">False</field>
+            <field name="round_days">HALF</field>
+            <field name="round_days_type">DOWN</field>
+        </record>
+
         <record id="work_entry_type_penalties"
                 model="hr.work.entry.type">
             <field name="name">Penalties</field>
@@ -68,6 +78,7 @@
                    (4, ref('policy_group_ctit.work_entry_type_late')),
                    (4, ref('policy_group_ctit.work_entry_type_check')),
                    (4, ref('policy_group_ctit.work_entry_type_abs')),
+                   (4, ref('policy_group_ctit.work_entry_type_unpaid')),
                    (4, ref('policy_group_ctit.work_entry_type_penalties')),
                    ]"/>
         </record>
@@ -88,7 +99,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'OTATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'OTATT').edit_amount else sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'OTATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'OTATT').edit_amount else sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
                 'OTATT').mapped("amount"))
             </field>
             <field name="sequence" eval="30"/>
@@ -105,7 +117,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'LAATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'LAATT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'LAATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'LAATT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
                 'LAATT').mapped("amount"))
             </field>
             <field name="sequence" eval="35"/>
@@ -122,7 +135,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'CHOATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'CHOATT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'CHOATT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'CHOATT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
                 'CHOATT').mapped("amount"))
             </field>
             <field name="sequence" eval="35"/>
@@ -139,11 +153,28 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'ABSENT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'ABSENT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ABSENT').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ABSENT').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
                 'ABSENT').mapped("amount"))
             </field>
             <field name="sequence" eval="40"/>
             <field name="note">deduction of absence</field>
+        </record>
+
+        <record id="hr_salary_rule_unpaid" model="hr.salary.rule">
+            <field name="code">UNPAID</field>
+            <field name="name">Unpaid Time Off</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="struct_id"
+                   ref="policy_group_ctit.structure_attendance"/>
+
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'UNPAID').mapped("amount")) if payslip.attendance_line_ids else 0
+            </field>
+            <field name="sequence" eval="40"/>
+            <field name="note">deduction of Unpaid Time Off</field>
         </record>
 
         <record id="hr_salary_rule_penalties" model="hr.salary.rule">
@@ -155,7 +186,8 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'ATTPE').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code == 'ATTPE').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ATTPE').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'ATTPE').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
                 'ATTPE').mapped("amount"))
             </field>
             <field name="sequence" eval="45"/>

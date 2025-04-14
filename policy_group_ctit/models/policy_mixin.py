@@ -72,7 +72,7 @@ class PolicyMixin(models.AbstractModel):
             date_to = leave.date_to
             if start_datetime and date_to < start_datetime:
                 continue
-            leaves.append((date_from, date_to))
+            leaves.append((date_from, date_to,leave))
         return leaves
 
     def get_public_holiday(self, date, emp):
