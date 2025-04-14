@@ -2,6 +2,13 @@ from odoo import fields, models, api, _
 from odoo.exceptions import UserError, ValidationError
 
 
+class HrLeaveType(models.Model):
+    _inherit = 'hr.leave.type'
+
+    calc_in_deduction = fields.Boolean("Calc In Deduction")
+
+
+
 class ShiftAttendanceLines(models.Model):
     _name = 'shift.attendance.lines'
 
@@ -120,14 +127,19 @@ class HrPayslip(models.Model):
         for rec in self:
             work_entry_obj = self.env['hr.work.entry.type']
             abs_work_entry = work_entry_obj.search([('code', '=', 'SHABS')])
+            unpaid_work_entry = work_entry_obj.search([('code', '=', 'SHUNPAID')])
             if not abs_work_entry:
                 raise ValidationError(_(
                     'Please Add Work Entry Type For Attendance Sheet Overtime With Code SHABS'))
+            if not unpaid_work_entry:
+                raise ValidationError(_(
+                    'Please Add Work Entry Type For Attendance Sheet Unpaid With Code SHUNPAID'))
+
             attendance_line_ids = self.env["shift.attendance.lines"]
             emp = rec.employee_id
             from_date = rec.date_from
             to_date = rec.date_to
-            abs_amount, abs_dayes = emp.contract_id.get_shift_absence_attendances(emp=emp, from_date=from_date, to_date=to_date)
+            abs_amount, abs_dayes, unpaid_amount, unpaid_dayes = emp.contract_id.get_shift_absence_attendances(emp=emp, from_date=from_date, to_date=to_date)
             if abs_amount and abs_dayes:
                 late_line = {
                     'name': "Absence",
@@ -141,6 +153,20 @@ class HrPayslip(models.Model):
                     abs_line.sudo().write(late_line)
                 else:
                     attendance_line_ids.create(late_line)
+            if unpaid_amount and unpaid_dayes:
+                unpaid_line = {
+                    'name': "Unpaid Time Off",
+                    'work_entry_type_id': unpaid_work_entry[0].id,
+                    'number': unpaid_dayes,
+                    'amount': unpaid_amount,
+                    'hr_payslip_id': rec.id,
+                }
+                unp_line = rec.shift_attendance_line_ids.filtered(lambda l: l.code == 'SHUNPAID')
+                if unp_line.ids:
+                    unp_line.sudo().write(unpaid_line)
+                else:
+                    attendance_line_ids.create(unpaid_line)
+
 
     def _get_shift_penalties_lines(self):
         for rec in self:

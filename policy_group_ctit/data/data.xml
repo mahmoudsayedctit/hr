@@ -171,7 +171,9 @@
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute">result = -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
-                'UNPAID').mapped("amount")) if payslip.attendance_line_ids else 0
+                'UNPAID').mapped("edit_amount")) if payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'UNPAID').edit_amount else -sum(payslip.attendance_line_ids.filtered(lambda l:l.code ==
+                'UNPAID').mapped("amount"))
             </field>
             <field name="sequence" eval="40"/>
             <field name="note">deduction of Unpaid Time Off</field>

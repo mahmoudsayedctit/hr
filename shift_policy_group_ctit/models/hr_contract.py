@@ -384,7 +384,9 @@ class HrContract(models.Model):
                     'Please add working hours to the %s `s contract ' % emp.name))
             all_dates = [(from_date + timedelta(days=x)) for x in
                          range((to_date - from_date).days + 1)]
-
+            unpaid_cnt = 0
+            unpaid_amount = 0
+            unpaid_dayes = 0
             abs_cnt = 0
             abs_amount = 0
             abs_dayes = 0
@@ -400,10 +402,20 @@ class HrContract(models.Model):
                 leaves = self._get_emp_leave_intervals(emp, day_start, day_end)
                 public_holiday = self.get_public_holiday(date, emp)
                 if shift_intervals:
+                    if leaves:
+                        calc_in_deduction = leaves[0][2].filtered(lambda l:l.holiday_status_id.calc_in_deduction)
+                        if calc_in_deduction:
+                            if not attendance_intervals:
+                                unpaid_cnt += 1
+                                policy_unpaid_amount, unpaid_cnt_cnt = att_sheet.get_absence(unpaid_cnt)
+                                unpaid_amount += policy_unpaid_amount
+                                unpaid_dayes += 1
+                                print('leaves', leaves)
+
                     if not public_holiday and not leaves:
                         if not attendance_intervals:
                             abs_cnt += 1
                             policy_abs_amount, abs_cnt = att_sheet.get_shift_absence(abs_cnt)
                             abs_amount += policy_abs_amount
                             abs_dayes += 1
-            return abs_amount, abs_dayes
+            return abs_amount, abs_dayes, unpaid_amount, unpaid_dayes
