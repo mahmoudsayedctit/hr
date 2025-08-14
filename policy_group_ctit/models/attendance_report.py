@@ -215,47 +215,50 @@ class AttendanceReport(models.TransientModel):
                         salary_checkout_rules = check_out_policy.check_out_rule
                         for rule in salary_checkout_rules:
                             if rule.code == 'BASIC':
-                                amount += contract_id.wage
+                                early_amount += contract_id.wage
                             if rule.code == 'HOUS':
-                                amount += sum(
+                                early_amount += sum(
                                     contract_id.allowances_ids.filtered(lambda l: l.allowance_id.type == 'housing').mapped(
                                         'total'))
                             if rule.code == 'TRAN':
-                                amount += sum(
+                                early_amount += sum(
                                     contract_id.allowances_ids.filtered(
                                         lambda l: l.allowance_id.type == 'transportation').mapped('total'))
                             if rule.code == 'OTHRALLO':
-                                amount += sum(
+                                early_amount += sum(
                                     contract_id.allowances_ids.filtered(lambda l: l.allowance_id.type == 'other').mapped(
                                         'total'))
                         early_daily_wage = early_amount / 30
+                        print('early_daily_wage',early_daily_wage)
                         if float_check_out  > check_out_policy.allow_sign_out:
                             check_out_cnt += 1
-                            check_out_lines = check_out_policy.check_out_policy_ids
-                            for line in check_out_lines:
-                                if line.to_time >= float_check_out >= line.from_time:
-                                    is_check_out = True
-                                    rule_name = line.name
-                                    check_out_last_lines = check_out_policy.check_out_policy_ids.filtered(
-                                        lambda l: l.name == line.name)
+                            if check_out_policy.deduction_on_check_minutes:
+                                value = ((early_amount / 240) / 60) * float_check_out
+                            else:
+                                check_out_lines = check_out_policy.check_out_policy_ids
+                                for line in check_out_lines:
+                                    if line.to_time >= float_check_out >= line.from_time:
+                                        is_check_out = True
+                                        rule_name = line.name
+                                        check_out_last_lines = check_out_policy.check_out_policy_ids.filtered(
+                                            lambda l: l.name == line.name)
 
-                                    if line.id in check_out_counts:
-                                        check_out_counts[line.id] += 1
-                                    else:
-                                        check_out_counts[line.id] = 1
+                                        if line.id in check_out_counts:
+                                            check_out_counts[line.id] += 1
+                                        else:
+                                            check_out_counts[line.id] = 1
 
-                                    if check_out_policy.repeat_count and check_out_counts[line.id] > check_out_last_lines[-1].apply:
-                                        check_out_counts[line.id] = 1
-                                        print('oooooooooooo', check_out_last_lines[-1].apply)
+                                        if check_out_policy.repeat_count and check_out_counts[line.id] > check_out_last_lines[-1].apply:
+                                            check_out_counts[line.id] = 1
 
-                                    if check_out_counts[line.id] >= line.apply:
-                                        if line.action == 'fixed':
-                                            value = line.amount
-                                        elif line.action == 'percentage':
-                                            value = (line.amount / 100) * early_daily_wage
-                                        elif line.action == 'days':
-                                            value = line.amount * early_daily_wage
-                                        print('day:', day, 'no:', check_out_counts[line.id], 'float_check_out:', float_check_out, 'value:',value)
+                                        if check_out_counts[line.id] >= line.apply:
+                                            if line.action == 'fixed':
+                                                value = line.amount
+                                            elif line.action == 'percentage':
+                                                value = (line.amount / 100) * early_daily_wage
+                                            elif line.action == 'days':
+                                                value = line.amount * early_daily_wage
+                                            print('day:', day, 'no:', check_out_counts[line.id], 'float_check_out:', float_check_out, 'value:',value)
                         salary_rules = late_policy.employee_late
                         for rule in salary_rules:
                             if rule.code == 'BASIC':
@@ -280,31 +283,34 @@ class AttendanceReport(models.TransientModel):
                         float_pl_sign_in = self._get_float_from_time(work_intervals[0][0])
                         float_pl_sign_out = self._get_float_from_time(work_intervals[-1][1])
                         max_sign_in = float_pl_sign_in + late_policy.allow_sign_in / 60
+                        print('act_float_late',act_float_late)
                         if act_float_late * 60 > late_policy.allow_sign_in:
                             late_cnt += 1
-                            late_lines = late_policy.late_policy_ids
-                            for line in late_lines:
-                                if line.to_time >= act_float_late * 60 >= line.from_time:
-                                    is_late = True
-                                    rule_name = line.name
-                                    last_late_lines = late_policy.late_policy_ids.filtered(lambda l:l.name == line.name)
-                                    if line.id in late_counts:
-                                        late_counts[line.id] += 1
-                                    else:
-                                        late_counts[line.id] = 1
+                            if late_policy.deduction_on_late_minutes:
+                                value = ((amount / 240) / 60) * act_float_late * 60
+                            else:
+                                late_lines = late_policy.late_policy_ids
+                                for line in late_lines:
+                                    if line.to_time >= act_float_late * 60 >= line.from_time:
+                                        is_late = True
+                                        rule_name = line.name
+                                        last_late_lines = late_policy.late_policy_ids.filtered(lambda l:l.name == line.name)
+                                        if line.id in late_counts:
+                                            late_counts[line.id] += 1
+                                        else:
+                                            late_counts[line.id] = 1
 
-                                    if late_policy.repeat_count and late_counts[line.id] > last_late_lines[-1].apply:
-                                        late_counts[line.id] = 1
-                                        print('lllllllllllllll', last_late_lines[-1].apply)
+                                        if late_policy.repeat_count and late_counts[line.id] > last_late_lines[-1].apply:
+                                            late_counts[line.id] = 1
 
-                                    if late_counts[line.id] >= line.apply:
-                                        if line.action == 'fixed':
-                                            value = line.amount
-                                        elif line.action == 'percentage':
-                                            value = (line.amount / 100) * daily_wage
-                                        elif line.action == 'days':
-                                            value = line.amount * daily_wage
-                                        print('day:', day, 'no:', late_counts[line.id], 'act_float_late:', act_float_late, 'daily_wage:',daily_wage, 'value:',value)
+                                        if late_counts[line.id] >= line.apply:
+                                            if line.action == 'fixed':
+                                                value = line.amount
+                                            elif line.action == 'percentage':
+                                                value = (line.amount / 100) * daily_wage
+                                            elif line.action == 'days':
+                                                value = line.amount * daily_wage
+                                            print('day:', day, 'no:', late_counts[line.id], 'act_float_late:', act_float_late, 'daily_wage:',daily_wage, 'value:',value)
 
                         float_diff = diff_time.total_seconds() / 3600
                         values = {
