@@ -274,7 +274,7 @@ class HrContract(models.Model):
 
                                     current_att_interval = att_interval
                                     ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
-                                    acc_sign_in = ac_sign_in + relativedelta(hours=-1)
+                                    acc_sign_in = ac_sign_in
                                     ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
                                     print('work_interval[0]',work_interval[0])
                                     print('acc_sign_in',acc_sign_in)
@@ -352,7 +352,7 @@ class HrContract(models.Model):
                                     current_att_interval = att_interval
                                     ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
                                     ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
-                                    acc_sign_out = ac_sign_out + relativedelta(hours=-1)
+                                    acc_sign_out = ac_sign_out
                                     print('work_interval[1]',work_interval[1])
                                     print('acc_sign_out',acc_sign_out)
                                     if work_interval[1] > acc_sign_out:

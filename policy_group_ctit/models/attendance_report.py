@@ -86,7 +86,7 @@ class AttendanceReport(models.TransientModel):
                                 if float_overtime:
                                     ac_sign_in = pytz.utc.localize(
                                         attendance_interval[0]).astimezone(tz)
-                                    acc_sign_in = ac_sign_in + relativedelta(hours=-1)
+                                    acc_sign_in = ac_sign_in
                                     float_ac_sign_in = self._get_float_from_time(
                                         acc_sign_in)
                                     ac_sign_out = pytz.utc.localize(
@@ -140,8 +140,8 @@ class AttendanceReport(models.TransientModel):
                                     0]).total_seconds() / 3600
                                 ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
                                 ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
-                                acc_sign_in = ac_sign_in + relativedelta(hours=-1)
-                                acc_sign_out = ac_sign_out + relativedelta(hours=-1)
+                                acc_sign_in = ac_sign_in
+                                acc_sign_out = ac_sign_out
                                 att_work_intervals.append(current_att_interval)
                         reserved_intervals += att_work_intervals
                         if att_work_intervals:
@@ -369,8 +369,8 @@ class AttendanceReport(models.TransientModel):
                             worked_hours = attendance_interval[1] - \
                                            attendance_interval[0]
                             float_worked_hours = worked_hours.total_seconds() / 3600
-                            acc_sign_in = ac_sign_in + relativedelta(hours=-1)
-                            acc_sign_out = ac_sign_out + relativedelta(hours=-1)
+                            acc_sign_in = ac_sign_in
+                            acc_sign_out = ac_sign_out
                             values = {
                                 'employee_id': emp.id,
                                 'date': date,
