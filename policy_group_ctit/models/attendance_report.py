@@ -232,13 +232,13 @@ class AttendanceReport(models.TransientModel):
                         print('early_daily_wage',early_daily_wage)
                         if float_check_out  > check_out_policy.allow_sign_out:
                             check_out_cnt += 1
+                            is_check_out = True
                             if check_out_policy.deduction_on_check_minutes:
                                 value = ((early_amount / 240) / 60) * float_check_out
                             else:
                                 check_out_lines = check_out_policy.check_out_policy_ids
                                 for line in check_out_lines:
                                     if line.to_time >= float_check_out >= line.from_time:
-                                        is_check_out = True
                                         rule_name = line.name
                                         check_out_last_lines = check_out_policy.check_out_policy_ids.filtered(
                                             lambda l: l.name == line.name)
@@ -286,13 +286,13 @@ class AttendanceReport(models.TransientModel):
                         print('act_float_late',act_float_late)
                         if act_float_late * 60 > late_policy.allow_sign_in:
                             late_cnt += 1
+                            is_late = True
                             if late_policy.deduction_on_late_minutes:
                                 value = ((amount / 240) / 60) * act_float_late * 60
                             else:
                                 late_lines = late_policy.late_policy_ids
                                 for line in late_lines:
                                     if line.to_time >= act_float_late * 60 >= line.from_time:
-                                        is_late = True
                                         rule_name = line.name
                                         last_late_lines = late_policy.late_policy_ids.filtered(lambda l:l.name == line.name)
                                         if line.id in late_counts:
