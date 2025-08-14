@@ -157,86 +157,45 @@ class OvertimeRequests(models.Model):
                                     }
                                     att_line.create(values)
                     else:
-                        for i, work_interval in enumerate(work_intervals):
-                            float_worked_hours = 0
-                            att_work_intervals = []
-                            diff_intervals = []
-                            late_in_interval = []
-                            pl_sign_in = None
-                            pl_sign_out = None
-                            wd_type = ''
-                            diff_time = timedelta(hours=00, minutes=00,
-                                                  seconds=00)
-                            late_in = timedelta(hours=00, minutes=00,
-                                                seconds=00)
-                            overtime = timedelta(hours=00, minutes=00,
-                                                 seconds=00)
-                            for j, att_interval in enumerate(attendance_intervals):
-                                if max(work_interval[0], att_interval[0]) < min(work_interval[1], att_interval[1]):
-                                    current_att_interval = att_interval
-                                    if i + 1 < len(work_intervals):
-                                        next_work_interval = work_intervals[i + 1]
-                                        if max(next_work_interval[0],current_att_interval[0]) < min(next_work_interval[1],current_att_interval[1]):
-                                            split_att_interval = (next_work_interval[0],current_att_interval[1])
-                                            current_att_interval = (current_att_interval[0],next_work_interval[0])
-                                            attendance_intervals[j] = current_att_interval
-                                            attendance_intervals.insert(j + 1,split_att_interval)
-                                    att_work_intervals.append(current_att_interval)
-                                    reserved_intervals += att_work_intervals
-                                    print('work_intervals',work_interval)
-                                    pl_working_hours = (work_interval[1] - work_interval[0]).seconds /3600
-                                    ac_working_hours = (att_interval[1] - att_interval[0]).seconds /3600
-                                    print('att_work_intervals', att_work_intervals)
-                                    if ac_working_hours > pl_working_hours:
-                                        ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0],tz=tz)
-                                        # acc_sign_in = ac_sign_in + relativedelta(hours=-1)
-                                        ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1],tz=tz)
-                                        print('work_interval[0]',work_interval[0])
-                                        print('acc_sign_in',ac_sign_in)
-                                        print('ac_working_hours',ac_working_hours)
-                                        print('pl_working_hours',pl_working_hours)
-                                        if work_interval[0] > ac_sign_in:
-                                            wd_type = 'be'
-                                        else:
-                                            wd_type = 'af'
-                                        overtime = ac_working_hours - pl_working_hours
-                                        if overtime:
-                                            rate = 0
-                                            day_type = ''
-                                            hour_type = ''
-                                            if wd_type == 'af':
-                                                rate = overtime_policy['wd_af_rate']
-                                                day_type = 'Working Day'
-                                                hour_type = 'After Working Hours'
-                                            if wd_type == 'be':
-                                                rate = overtime_policy['wd_be_rate']
-                                                day_type = 'Working Day'
-                                                hour_type = 'Before Working Hours'
-                                            emp_hours = overtime
-                                            manager_hours = emp_hours
-                                            total = manager_hours * rate * hour_wage
-                                            values = {
-                                                'date_from': att_interval[0],
-                                                'date_to': att_interval[1],
-                                                'compensation': "Financial",
-                                                'day_type': day_type,
-                                                'emp_hours': emp_hours,
-                                                'hour_type': hour_type,
-                                                'manager_hours': manager_hours,
-                                                'rate': rate,
-                                                'total': total,
-                                                'request_id': self.id
-                                            }
-                                            att_line.create(values)
+                        if attendance_intervals:
+                            pl_working_hours = (work_intervals[-1][1] - work_intervals[0][0]).seconds /3600
+                            ac_working_hours = (attendance_intervals[-1][1] - attendance_intervals[0][0]).seconds /3600
+                            if ac_working_hours > pl_working_hours:
+                                ac_sign_in = self.convert_date_to_my_tz(date=attendance_intervals[0][0],tz=tz)
+                                if work_intervals[0][0] > ac_sign_in:
+                                    wd_type = 'be'
+                                else:
+                                    wd_type = 'af'
+                                overtime = ac_working_hours - pl_working_hours
+                                if overtime:
+                                    rate = 0
+                                    day_type = ''
+                                    hour_type = ''
+                                    if wd_type == 'af':
+                                        rate = overtime_policy['wd_af_rate']
+                                        day_type = 'Working Day'
+                                        hour_type = 'After Working Hours'
+                                    if wd_type == 'be':
+                                        rate = overtime_policy['wd_be_rate']
+                                        day_type = 'Working Day'
+                                        hour_type = 'Before Working Hours'
+                                    emp_hours = overtime
+                                    manager_hours = emp_hours
+                                    total = manager_hours * rate * hour_wage
+                                    values = {
+                                        'date_from': attendance_intervals[0][0],
+                                        'date_to': attendance_intervals[-1][1],
+                                        'compensation': "Financial",
+                                        'day_type': day_type,
+                                        'emp_hours': emp_hours,
+                                        'hour_type': hour_type,
+                                        'manager_hours': manager_hours,
+                                        'rate': rate,
+                                        'total': total,
+                                        'request_id': self.id
+                                    }
+                                    att_line.create(values)
 
-                                    # if i + 1 < len(work_intervals):
-                                    #     next_work_interval = work_intervals[
-                                    #         i + 1]
-                                    #     print('next_work_interval',next_work_interval)
-                                    #     if max(next_work_interval[0],
-                                    #            current_att_interval[0]) < min(
-                                    #         next_work_interval[1],
-                                    #         current_att_interval[1]):
                 else:
                     if attendance_intervals:
                         # print "thats weekend be over time "

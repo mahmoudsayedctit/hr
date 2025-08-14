@@ -131,13 +131,10 @@ class AttendanceReport(models.TransientModel):
                                             seconds=00)
                         overtime = timedelta(hours=00, minutes=00,
                                              seconds=00)
-                        for j, att_interval in enumerate(
-                                attendance_intervals):
-                            if max(work_intervals[0][0], att_interval[0]) < min(
-                                    work_intervals[-1][1], att_interval[1]):
+                        for j, att_interval in enumerate(attendance_intervals):
+                            if max(work_intervals[0][0], att_interval[0]) < min(work_intervals[-1][1], att_interval[1]):
                                 current_att_interval = att_interval
-                                float_worked_hours += (current_att_interval[1] - current_att_interval[
-                                    0]).total_seconds() / 3600
+                                float_worked_hours += (current_att_interval[1] - current_att_interval[0]).total_seconds() / 3600
                                 ac_sign_in = self.convert_date_to_my_tz(date=current_att_interval[0], tz=tz)
                                 ac_sign_out = self.convert_date_to_my_tz(date=current_att_interval[1], tz=tz)
                                 acc_sign_in = ac_sign_in
